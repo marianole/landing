@@ -24,4 +24,5 @@ Rama: <nombre>
 Cambios: <archivo — qué cambió, en una línea>
 Fuera del plan: <cosas que aparecieron y no hiciste>   (o "nada")
 Bloqueos: <lo que necesita decisión de la persona>   (o "ninguno")
+Siguiente: ⑤ Verificar   (o "③ Proponer" si hay bloqueos)
 ```

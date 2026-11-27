@@ -30,6 +30,7 @@ Reglas que aplican: <3 a 8 viñetas, cada una con su guía>
 Archivos a tocar o crear: <lista>
 Falta saber: <preguntas para la persona>   (o "nada")
 Riesgos: <lista>   (o "ninguno")
+Siguiente: ③ Proponer   (o "① Entender" si hay algo en "Falta saber")
 ```
 
 No pegues código ni guías enteras. No propongas el plan: eso lo hace la conversación principal en ③.

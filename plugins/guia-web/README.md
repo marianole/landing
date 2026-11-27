@@ -21,6 +21,8 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
 
     Las fases son de cada pedido, no del proyecto: cada cosa nueva arranca en la 1.
 
+    Funcionan como un **grafo**, no como una línea: cada fase puede volver a una anterior. Por ejemplo, si falla la verificación vuelve a construir; si falta un dato al explorar vuelve a preguntarte; si cambiás de idea vuelve a la 1. Claude avisa cada salto ("⑤ → ④: falla el build"), y si el mismo arreglo falla 3 veces te lo consulta. El diagrama y la tabla de saltos están en `skills/tarea/SKILL.md`.
+
 - **Agentes (`agents/`):** las fases 2, 4 y 5 las hace un agente aparte, que trabaja en su propio contexto y devuelve solo un resumen. Así la conversación principal no se llena de archivos leídos ni de logs.
   - `explorador` (fase 2): solo lee y devuelve qué reusar y qué reglas aplican.
   - `constructor` (fase 4): implementa el plan aprobado en una rama. No commitea.

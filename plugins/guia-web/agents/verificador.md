@@ -23,6 +23,7 @@ Devolvé **solo** esto:
 | ... | | |
 Capturas: <rutas>   (o "no aplica")
 Para arreglar: <lista concreta>   (o "nada")
+Siguiente: ⑥ Entregar si todo da ✔ · ④ Construir si lo de "Para arreglar" entra en el plan · ③ Proponer si arreglarlo obliga a cambiar el plan
 ```
 
 No pegues logs enteros: como mucho las 5 líneas que explican cada falla.
