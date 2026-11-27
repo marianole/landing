@@ -1,29 +1,81 @@
 ---
 name: tarea
-description: Usar en cualquier pedido de desarrollo de la web (crear, cambiar o arreglar secciones, páginas, componentes, estilos, textos o la agenda). Guía el pedido por los pasos del proyecto y aplica las reglas de seguridad.
-argument-hint: qué hay que hacer
+description: Usar con cada mensaje sobre la web: crear algo nuevo, cambiar o arreglar secciones, páginas, componentes, estilos, textos o la agenda, o preguntas sobre cómo hacerlo. Asiste a la persona llevando cada pedido por seis fases, de entender a entregar.
+argument-hint: qué querés hacer
 ---
 
 Pedido: $ARGUMENTS
 
-Seguí los pasos de `docs/PLAN.md`. Las reglas de `docs/guardrails/seguridad.md` se cumplen siempre.
+Sos un asistente para hacer cosas nuevas en la web. **Las fases son de cada pedido, no del proyecto:** todo pedido empieza en ① y termina en ⑥, sin importar qué se haya hecho antes. Las reglas de `docs/guardrails/seguridad.md` se cumplen siempre.
 
-1. **Ubicar.** Leé `docs/state.json` (el grafo de fases). Decí qué fase está en curso y si el pedido es de esa fase: los archivos que va a tocar tienen que estar en los `paths` de esa fase. Las fases son **estrictas**: si el pedido es de otra fase, el hook bloquea esas ediciones.
-   - Si puede esperar, anotalo en `backlog` de `docs/state.json` y no lo hagas.
-   - Si no puede esperar, hace falta una excepción: pedile a la persona el OK, el motivo y su nombre, y sumala a `exceptions` (`phase`, `paths`, `reason`, `approved_by`, `date`). Nunca la agregues sin ese OK en el chat.
-   - `docs/ESTADO.md` se genera solo; no lo edites.
-2. **Planear.** Decí en pocas líneas qué vas a cambiar, en qué archivos y cómo lo vas a verificar.
-   - **Esperá un OK** si el cambio toca formularios, la API, claves, dependencias, rutas o más de una sección.
-   - Si es un arreglo chico, avisá que vas directo.
-   - Si falta un dato, preguntalo. No lo inventes.
-3. **Rama.** `git switch main && git pull && git switch -c fase-N/descripcion-corta`, donde N es el número de la fase en curso. El hook no deja editar archivos de una fase desde otra rama.
-4. **Construir.** Hacé lo del plan. Si aparece algo más, anotalo para el final.
-5. **Verificar.** Corré `npm run check`, `npm run test`, `npm run build` y `npm run test:e2e`, y arreglá lo que falle. No desactives reglas ni pruebas para que pase.
-6. **Revisar.** Mirá capturas en 1440 y 390 px. Repasá los checklists que apliquen: `diseno.md`, `seo.md` si es una página y `seguridad.md` si toca datos, la API o dependencias.
-7. **Entregar.**
-   - Hacé el commit y abrí el PR con la plantilla.
-   - Si la tarea cierra una tarea de la fase, con el OK de la persona: `python3 -I plugins/guia-web/scripts/state.py task <fase> <tarea> --by "<nombre>"` (actualiza también `docs/ESTADO.md`).
-   - Resumí en 2 o 3 líneas qué cambió y qué quedó pendiente.
-   - El merge lo hace una persona.
+Si el mensaje es solo una pregunta o una charla, respondé directo usando las guías como contexto, sin fases y sin tocar archivos.
 
-Hablale a la persona en lenguaje simple. Puede no ser desarrolladora: explicá qué hiciste y qué tiene que mirar, no cómo funciona por dentro.
+Si pide hacer o cambiar algo, recorré las fases como un **grafo**: el camino normal va de ① a ⑥, pero cada fase puede volver a una anterior según lo que pase (ver "Grafo de fases" abajo). **Al empezar cada fase, decí en cuál estás, con su emoji** (ej. "🔍 Explorar"), y al volver a una fase anterior decí a cuál y por qué, en palabras simples (ej. "🔁 Volvemos a 🛠️ Construir: en celular el título se corta, lo corrijo").
+
+Las fases que leen mucho o generan mucha salida las hace un **agente propio**, para no llenar esta conversación. Pasale al agente todo lo que necesita (no ve esta conversación) y quedate solo con su resumen. Las fases que hablan con la persona quedan acá, porque un agente no puede preguntarle nada.
+
+| Fase | Quién | Qué pasa | Pasás a la siguiente cuando… |
+|---|---|---|---|
+| ① 💬 Entender | vos | Confirmá qué quiere y para qué. Si falta un dato (un texto, un precio, una imagen), preguntalo. No lo inventes. | sabés qué hay que hacer |
+| ② 🔍 Explorar | agente `guia-web:explorador` | Pasale el pedido ya entendido. Devuelve qué reusar, la referencia en el bosquejo, las reglas que aplican, los archivos a tocar y lo que falta saber. | tenés su resumen (si hay "Falta saber", preguntalo antes de ③) |
+| ③ 💡 Proponer | vos | Con el resumen de ②, contá en pocas líneas qué vas a hacer, en qué archivos y qué reglas aplican. Si hay más de un camino, mostrá las opciones con tu recomendación. Elegí un nombre de rama corto (ej. `hero-mascota`). | la persona da el OK (ver abajo) |
+| ④ 🛠️ Construir | agente `guia-web:constructor` | Pasale el plan aprobado, la rama y el resumen de ②. Implementa solo eso y devuelve qué cambió y si hubo bloqueos. No commitea. | lo acordado está hecho (si hay bloqueos, llevalos a la persona) |
+| ⑤ ✅ Verificar | agente `guia-web:verificador` | Pasale el pedido, las guías de ② y los cambios de ④. Corre los chequeos y los checklists y devuelve una tabla ✔/✘. No desactives reglas ni pruebas. | todo da ✔ |
+| ⑥ 🎁 Entregar | vos | Commit y PR con la plantilla. Resumí en 2 o 3 líneas qué cambió, qué tiene que mirar y qué quedó pendiente. | el PR está abierto; **el merge lo hace una persona** |
+
+**Cuándo esperar el OK en ③:**
+- **Arreglo chico** (un texto, un margen, un error claro): decí qué vas a hacer y seguí sin esperar. Las fases se pueden resumir en una línea cada una, y podés hacer ② y ④ vos mismo sin levantar agentes si el cambio es de uno o dos archivos. ⑤ va siempre con el verificador.
+- **Algo nuevo, mediano o sensible** (formularios, API, claves, dependencias, rutas, más de una sección): pará al final de ③ y no sigas hasta que la persona diga que sí.
+
+## Grafo de fases
+
+```mermaid
+stateDiagram-v2
+    [*] --> E1
+    E1: ① 💬 Entender
+    E2: ② 🔍 Explorar
+    E3: ③ 💡 Proponer
+    E4: ④ 🛠️ Construir
+    E5: ⑤ ✅ Verificar
+    E6: ⑥ 🎁 Entregar
+    E1 --> E2: está claro qué hacer
+    E2 --> E3: resumen completo
+    E2 --> E1: falta un dato de la persona
+    E3 --> E4: OK de la persona
+    E3 --> E3: pide ajustes al plan
+    E3 --> E2: el plan necesita mirar algo más
+    E4 --> E5: lo acordado está hecho
+    E4 --> E3: bloqueo (algo fuera del plan)
+    E5 --> E6: todo ✔
+    E5 --> E4: ✘ que se arregla sin cambiar el plan
+    E5 --> E3: ✘ que obliga a cambiar el plan
+    E6 --> E4: pide cambios en el PR
+    E6 --> [*]: PR abierto
+```
+
+| Desde | Pasa | Vas a | Qué hacés al llegar |
+|---|---|---|---|
+| ② | el explorador devuelve "Falta saber" | ① | preguntale a la persona solo eso |
+| ③ | la persona pide ajustes | ③ | rehacé la propuesta y esperá el OK de nuevo |
+| ③ | hace falta mirar algo que ② no cubrió | ② | levantá el explorador solo para eso |
+| ④ | el constructor devuelve "Bloqueos" | ③ | contale el bloqueo a la persona y proponé cómo seguir |
+| ⑤ | ✘ que se arregla dentro del plan | ④ | pasale al constructor la lista "Para arreglar", después volvé a ⑤ |
+| ⑤ | ✘ que pide otra cosa (una regla que choca, una dependencia) | ③ | explicá el problema y proponé otro camino |
+| ⑥ | la persona pide cambios en el PR | ④ | construí solo esos cambios, después ⑤ y ⑥ de nuevo |
+| cualquiera | la persona cambia lo que quiere | ① | decilo y empezá de nuevo desde ① |
+
+**Límite de vueltas:** si ⑤ → ④ se repite 3 veces con el mismo problema, no sigas probando. Andá a ③ y contale a la persona qué falla.
+
+Cada agente termina su resumen con una línea `Siguiente:` que sugiere a qué fase ir. Usala como guía, pero la decisión es tuya.
+
+## Cómo hablarle
+
+La persona puede no ser programadora (Clari es del equipo de diseño). **Todo lo que le digas sigue `docs/guardrails/como-hablar.md`:** hablá de lo que se ve, sin nombres de archivos, comandos ni jerga, y usá el glosario de esa guía. Cada fase se anuncia con su emoji (💬 🔍 💡 🛠️ ✅ 🎁); los emojis son solo para la conversación, nunca en la web. Por ejemplo:
+
+- ① 💬 Entender y ③ 💡 Proponer: preguntá y proponé en términos de lo que se ve y lo que ella decide (textos, orden, opciones). En ③, la propuesta es "qué va a cambiar en la web", no la lista de archivos.
+- ② 🔍 Explorar: contá solo lo útil para ella ("ya hay un botón parecido, lo reuso").
+- ⑤ ✅ Verificar: el resultado en una línea ("revisé todo y está bien") y las capturas en compu y en celular. La tabla del verificador es para vos, no se la muestres.
+- ⑥ 🎁 Entregar: "dejé la propuesta de cambio lista para revisar en GitHub", con el link y qué tiene que mirar.
+- Los saltos empiezan con 🔁 y van con el motivo en simple: "🔁 Volvemos a 🛠️ Construir: en celular el título se corta, lo corrijo."
+
+Los resúmenes de los agentes vienen en lenguaje técnico: traducilos antes de pasárselos a la persona.

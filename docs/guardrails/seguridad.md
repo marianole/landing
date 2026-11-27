@@ -14,7 +14,7 @@ Lo más importante del proyecto: el sitio recibe datos de personas (en la agenda
 
 - Pedir solo lo necesario: nombre, WhatsApp, email y, si quiere, qué tiene en mente.
 - Los datos personales no viajan en la URL ni se escriben en logs. Si hace falta registrar algo, se registra el error, no lo que escribió la persona.
-- Se guardan solo donde se definió en la Fase 0, y se borran cuando ya no hacen falta.
+- Se guardan solo donde se defina (todavía está por decidir), y se borran cuando ya no hacen falta.
 - Hay un texto de privacidad visible junto al formulario. Lo revisa una persona antes de publicar.
 
 ## Formularios y API

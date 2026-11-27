@@ -1,0 +1,76 @@
+.seccion {
+  position: relative;
+  padding-block: var(--sec-pad);
+}
+
+.contenedor {
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Tonos de fondo */
+.tono-crema {
+  background: var(--crema);
+  color: var(--tinta);
+}
+
+.tono-blanco {
+  background: var(--blanco);
+  color: var(--tinta);
+}
+
+.tono-violeta {
+  background: var(--violeta);
+  color: var(--blanco);
+}
+
+.tono-tinta {
+  background: var(--tinta);
+  color: var(--arena);
+}
+
+.tono-lima-suave {
+  background: var(--lima-suave);
+  color: var(--tinta);
+}
+
+.tono-lima {
+  background: var(--lima);
+  color: var(--tinta);
+}
+
+/* Franja superior */
+.franja-lima {
+  box-shadow: inset 0 var(--franja) 0 var(--lima);
+}
+
+.franja-violeta {
+  box-shadow: inset 0 var(--franja) 0 var(--violeta);
+}
+
+.franja-tinta {
+  box-shadow: inset 0 var(--franja) 0 var(--tinta);
+}
+
+/* Alturas mínimas */
+.alto-inicio {
+  min-height: var(--alto-inicio);
+  padding-top: calc(var(--cabecera-arriba) + var(--cabecera-alto) + var(--sec-pad));
+}
+
+.alto-chico {
+  min-height: var(--alto-chico);
+}
+
+.alto-medio {
+  min-height: var(--alto-medio);
+}
+
+.alto-grande {
+  min-height: var(--alto-grande);
+}
+
+.alto-extra {
+  min-height: var(--alto-extra);
+}

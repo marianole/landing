@@ -7,7 +7,7 @@
 - **CSS Modules** más las variables de `src/styles/tokens.css`. Nada de Tailwind ni librerías de componentes: el diseño es propio y tiene que verse igual al bosquejo.
 - Validación con **Zod**, con el mismo esquema en el formulario y en la API.
 - Pruebas con **Vitest** (lógica) y **Playwright** (navegador, más axe para accesibilidad).
-- Hosting en **Vercel** (a confirmar en la Fase 0).
+- Hosting en **Vercel** (a confirmar).
 
 ## Estructura
 
@@ -39,6 +39,6 @@ tests/                 e2e de Playwright
 
 ## Git
 
-- Ramas `fase-N/descripcion-corta`, que salen de `main`.
+- Ramas cortas y descriptivas (ej. `hero-mascota`), que salen de `main`.
 - Commits en castellano y en presente: `agrega sección Experiencia`, `corrige foco del botón`.
-- Un PR por tarea, con la plantilla completa. El CI tiene que pasar. El merge lo hace una persona.
+- Un PR por cambio, con la plantilla completa. El CI tiene que pasar. El merge lo hace una persona.

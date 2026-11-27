@@ -1,18 +1,15 @@
 ## Qué cambia
 
-<!-- 2 o 3 líneas -->
+<!-- 2 o 3 líneas en lenguaje simple, para alguien que no programa: qué se ve distinto en la web y qué hay que mirar -->
 
-**Fase:** <!-- ej. 3 · Portada -->
-**Tarea de docs/state.json:** <!-- id de la tarea -->
-
-## Verificación (paso 5)
+## Verificación
 
 - [ ] `npm run check`
 - [ ] `npm run test`
 - [ ] `npm run build`
 - [ ] `npm run test:e2e`
 
-## Revisión (paso 6)
+## Revisión
 
 - [ ] Capturas en 1440 y 390 px adjuntas abajo
 - [ ] Checklist de `diseno.md` cumplido

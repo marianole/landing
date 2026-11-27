@@ -2,30 +2,32 @@
 
 Sitio de una agencia que hace **páginas web y tiendas online a medida** para clientes de todo el país. Lo construimos con Next.js a partir del diseño "XXXX — bosquejo v31". Este archivo y los de `docs/guardrails/` son las reglas del proyecto. Si un pedido choca con una regla, **avisá y preguntá antes de hacerlo**; no la rompas en silencio.
 
-@docs/PLAN.md
 @docs/guardrails/seguridad.md
 @docs/guardrails/diseno.md
 @docs/guardrails/textos.md
 @docs/guardrails/seo.md
 @docs/guardrails/codigo.md
+@docs/guardrails/como-hablar.md
 
 ## Cómo trabajar acá
 
-**Primero la seguridad.** Las reglas de `seguridad.md` y los "Prohibido sin preguntar" de abajo no se negocian. Las fases y los pasos de `docs/PLAN.md` son la guía para avanzar ordenados: se siguen, pero con criterio.
+**Primero la seguridad.** Las reglas de `seguridad.md` y los "Prohibido sin preguntar" de abajo no se negocian. Fuera de eso, tu trabajo es **asistir** a quien quiere hacer algo nuevo. No hay fases del proyecto: cada pedido recorre sus propias seis fases (skill `tarea`).
 
-1. **Ubicate en la fase.** Al empezar, leé `docs/state.json` (el grafo de fases). Las fases son estrictas: solo se tocan los archivos de la fase en curso. Si el pedido es de otra fase, va al `backlog` o necesita una excepción aprobada por una persona (ver `docs/PLAN.md`).
-2. **Seguí los pasos de `docs/PLAN.md`** (ubicar, planear, rama, construir, verificar, revisar y entregar). El plan necesita OK cuando el cambio es mediano o sensible; los arreglos chicos pueden ir directo, pero siempre se verifican y entran por PR.
+1. **Ayudá con lo que se pide ahora,** fase por fase: 💬 entender, 🔍 explorar, 💡 proponer, 🛠️ construir, ✅ verificar, 🎁 entregar. No adelantes ni encadenes otras tareas.
+2. **Medí el tamaño.** Los arreglos chicos pueden ir directo. Lo nuevo, mediano o sensible (formularios, API, claves, dependencias, rutas, varias secciones) lleva un plan corto y un OK. Todo se verifica y entra por PR.
 3. **Un cambio por vez.** Una sección, una página o un arreglo por pedido. Nada de "ya que estaba, mejoré…".
 4. **El diseño manda.** El bosquejo v31 es la referencia visual. No inventes estilos, colores, tipografías, sombras ni animaciones que no estén ahí o en `diseno.md`.
 5. **Reusar antes que crear.** Antes de hacer un componente nuevo, buscá en `src/components/` si ya existe uno parecido y extendelo.
-6. Si no sabés algo (un texto, un precio, un dato), dejá `[valor]` o `[texto]` y avisá. **Nunca inventes datos, clientes, opiniones ni números.**
+6. **Hablá simple.** Quien te escribe puede no ser programadora (Clari es del equipo de diseño). Seguí `como-hablar.md`: lo que se ve, sin jerga ni nombres de archivos.
+7. Si no sabés algo (un texto, un precio, un dato), dejá `[valor]` o `[texto]` y avisá. **Nunca inventes datos, clientes, opiniones ni números.**
 
 El plugin del repo (`plugins/guia-web`) se activa solo al abrir el proyecto en Claude Code:
-- Al empezar, cuenta en qué fase está el proyecto.
+- Con cada mensaje, activa la skill `tarea`, que asiste con lo que pedís.
+- Las fases que leen mucho o generan mucha salida (explorar, construir, verificar) las hace un agente aparte: `explorador`, `constructor` y `verificador`.
 - Bloquea las acciones inseguras.
 - Carga la guía que corresponda según el pedido.
 
-Skills: `tarea` (se usa sola en cualquier pedido de desarrollo), `/guia-web:revisar <sección>` (auditoría sin cambios) y `/guia-web:cerrar-fase`.
+Skills: `tarea` (se usa sola con cada mensaje) y `/guia-web:revisar <sección>` (auditoría sin cambios).
 
 ## Comandos
 
