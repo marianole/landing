@@ -3,7 +3,7 @@
 <!-- 2 o 3 líneas -->
 
 **Fase:** <!-- ej. 3 · Portada -->
-**Tarea de ESTADO.md:** <!-- cuál -->
+**Tarea de docs/state.json:** <!-- id de la tarea -->
 
 ## Verificación (paso 5)
 

@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "always_allowed": [
+    "docs/**",
+    "plugins/**",
+    ".claude/**",
+    ".claude-plugin/**",
+    ".github/**",
+    "CLAUDE.md",
+    "README.md"
+  ],
+  "phases": [
+    {
+      "id": "decisions",
+      "number": 0,
+      "name": "Decisions",
+      "status": "in_progress",
+      "requires": [],
+      "paths": [],
+      "tasks": [
+        { "id": "hosting", "title": "Hosting", "status": "open" },
+        { "id": "booking-backend", "title": "Backend de la agenda", "status": "open" },
+        { "id": "analytics", "title": "Analítica y conversiones", "status": "open" }
+      ],
+      "gates": []
+    },
+    {
+      "id": "foundation",
+      "number": 1,
+      "name": "Foundation",
+      "status": "locked",
+      "requires": ["decisions"],
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "next.config.ts",
+        "eslint.config.mjs",
+        ".prettierrc.json",
+        ".prettierignore",
+        "playwright.config.ts",
+        "vitest.config.ts",
+        ".gitignore",
+        ".env.example",
+        "src/app/layout.tsx",
+        "src/app/page.tsx",
+        "src/app/not-found.tsx",
+        "src/app/sitemap.ts",
+        "src/app/robots.ts",
+        "src/config/**",
+        "src/styles/**",
+        "src/fonts/**",
+        "tests/**"
+      ],
+      "tasks": [
+        { "id": "tooling", "title": "Next.js, TypeScript estricto, ESLint, Prettier, Vitest y Playwright", "status": "open" },
+        { "id": "ci", "title": "npm run check y CI en GitHub Actions", "status": "open" },
+        { "id": "site-config", "title": "src/config/site.ts", "status": "open" },
+        { "id": "fonts", "title": "Tipografías locales con next/font", "status": "open" },
+        { "id": "tokens", "title": "Tokens en src/styles/tokens.css", "status": "open" },
+        { "id": "seo-base", "title": "metadata, sitemap.ts, robots.ts y 404 propia", "status": "open" }
+      ],
+      "gates": [
+        { "id": "check", "kind": "auto", "command": "npm run check" },
+        { "id": "build", "kind": "auto", "command": "npm run build" },
+        { "id": "ci-main", "kind": "human", "description": "CI en verde en main" },
+        { "id": "pagespeed", "kind": "human", "description": "PageSpeed en celular de 90 o más en las cuatro categorías, sobre el deploy de prueba" }
+      ]
+    },
+    {
+      "id": "design-system",
+      "number": 2,
+      "name": "Design system",
+      "status": "locked",
+      "requires": ["foundation"],
+      "paths": ["src/components/ui/**", "src/app/dev/**", "public/img/**", "src/styles/**", "tests/**"],
+      "tasks": [
+        { "id": "components", "title": "Piezas del sistema de diseño", "status": "open" },
+        { "id": "showcase", "title": "/dev/componentes con todos los estados", "status": "open" }
+      ],
+      "gates": [
+        { "id": "check", "kind": "auto", "command": "npm run check" },
+        { "id": "e2e-axe", "kind": "auto", "command": "npm run test:e2e" },
+        { "id": "design-approval", "kind": "human", "description": "El equipo de diseño aprueba /dev/componentes contra el bosquejo v31" },
+        { "id": "tokens-only", "kind": "human", "description": "Ninguna pieza usa colores ni medidas fuera de los tokens" }
+      ]
+    },
+    {
+      "id": "homepage",
+      "number": 3,
+      "name": "Homepage",
+      "status": "locked",
+      "requires": ["design-system"],
+      "paths": ["src/components/secciones/**", "src/content/**", "src/app/page.tsx", "public/img/**", "tests/**"],
+      "tasks": [
+        { "id": "header", "title": "Encabezado y navegación", "status": "open" },
+        { "id": "hero", "title": "Hero", "status": "open" },
+        { "id": "benefits", "title": "Franja de beneficios", "status": "open" },
+        { "id": "about", "title": "Conocenos", "status": "open" },
+        { "id": "services", "title": "Qué podemos hacer por tu marca", "status": "open" },
+        { "id": "process", "title": "Así arranca tu proyecto", "status": "open" },
+        { "id": "experience", "title": "Experiencia", "status": "open" },
+        { "id": "faq", "title": "Preguntas frecuentes", "status": "open" },
+        { "id": "contact", "title": "Contacto (agenda visual sin conectar)", "status": "open" },
+        { "id": "footer", "title": "Pie de página", "status": "open" }
+      ],
+      "gates": [
+        { "id": "check", "kind": "auto", "command": "npm run check" },
+        { "id": "build", "kind": "auto", "command": "npm run build" },
+        { "id": "e2e", "kind": "auto", "command": "npm run test:e2e" },
+        { "id": "design-approval", "kind": "human", "description": "El equipo de diseño aprueba la portada completa" },
+        { "id": "pagespeed", "kind": "human", "description": "PageSpeed en celular sigue en 90 o más" },
+        { "id": "single-h1", "kind": "human", "description": "Hay un solo H1" }
+      ]
+    },
+    {
+      "id": "booking",
+      "number": 4,
+      "name": "Booking",
+      "status": "locked",
+      "requires": ["homepage"],
+      "paths": ["src/components/agenda/**", "src/app/api/**", "src/lib/**", "tests/**"],
+      "tasks": [
+        { "id": "calendar", "title": "Calendario y horarios (componente de cliente)", "status": "open" },
+        { "id": "api", "title": "API de horarios libres y reservas", "status": "open" },
+        { "id": "validation", "title": "Esquema Zod compartido, anti-spam y límite de pedidos", "status": "open" },
+        { "id": "states", "title": "Estados: cargando, sin horarios, error, tomado y confirmación", "status": "open" },
+        { "id": "notifications", "title": "Aviso al equipo y confirmación a la persona", "status": "open" }
+      ],
+      "gates": [
+        { "id": "check", "kind": "auto", "command": "npm run check" },
+        { "id": "test", "kind": "auto", "command": "npm run test" },
+        { "id": "e2e", "kind": "auto", "command": "npm run test:e2e" },
+        { "id": "audit", "kind": "auto", "command": "npm audit --audit-level=high" },
+        { "id": "security-checklist", "kind": "human", "description": "Checklist de seguridad.md cumplido" },
+        { "id": "conversion", "kind": "human", "description": "La reserva cuenta como conversión en la analítica" }
+      ]
+    },
+    {
+      "id": "seo-pages",
+      "number": 5,
+      "name": "SEO pages",
+      "status": "locked",
+      "requires": ["booking"],
+      "paths": ["src/app/contacto/**", "src/app/servicios/**", "src/app/rubros/**", "src/app/sitemap.ts", "src/content/**", "tests/**"],
+      "tasks": [
+        { "id": "contact-page", "title": "/contacto", "status": "open" },
+        { "id": "service-pages", "title": "Páginas de servicio confirmadas por el Planificador", "status": "open" },
+        { "id": "psychologists", "title": "/rubros/pagina-web-para-psicologos", "status": "open" }
+      ],
+      "gates": [
+        { "id": "build", "kind": "auto", "command": "npm run build" },
+        { "id": "seo-checklist", "kind": "human", "description": "Cada página pasa el checklist de seo.md" },
+        { "id": "rich-results", "kind": "human", "description": "Datos estructurados validados en la prueba de resultados enriquecidos" }
+      ]
+    },
+    {
+      "id": "launch",
+      "number": 6,
+      "name": "Launch",
+      "status": "locked",
+      "requires": ["seo-pages"],
+      "paths": ["src/config/site.ts", "next.config.ts", "src/content/**", "public/**"],
+      "tasks": [
+        { "id": "domain", "title": "Nombre y dominio definitivos, HTTPS y redirección", "status": "open" },
+        { "id": "search-console", "title": "Search Console verificado con el sitemap", "status": "open" },
+        { "id": "headers", "title": "Cabeceras verificadas en securityheaders.com", "status": "open" },
+        { "id": "privacy", "title": "Texto de privacidad revisado", "status": "open" },
+        { "id": "placeholders", "title": "Sin [valor] ni [texto] pendientes", "status": "open" }
+      ],
+      "gates": [
+        { "id": "audit", "kind": "auto", "command": "npm audit --audit-level=high" },
+        { "id": "build", "kind": "auto", "command": "npm run build" },
+        { "id": "seo-prelaunch", "kind": "human", "description": "Checklist \"Antes de publicar\" del documento de SEO completo" }
+      ]
+    },
+    {
+      "id": "post-launch",
+      "number": 7,
+      "name": "Post-launch",
+      "status": "locked",
+      "requires": ["launch"],
+      "paths": ["src/**", "public/**", "tests/**"],
+      "tasks": [],
+      "gates": []
+    }
+  ],
+  "decisions": [
+    { "date": "2026-11-27", "decision": "Next.js (App Router) + TypeScript; sin Redux (ver codigo.md)", "by": "Mariano" },
+    { "date": "2026-11-27", "decision": "Diseño de referencia: \"XXXX — bosquejo v31\"", "by": "Mariano y Clari" }
+  ],
+  "backlog": [],
+  "exceptions": []
+}

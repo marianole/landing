@@ -1,0 +1,20 @@
+# Compuerta del grafo de fases: docs/state.json tiene que ser válido y docs/ESTADO.md estar al día.
+# Marcar también "state" como check obligatorio en la regla de main.
+name: state
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -I plugins/guia-web/scripts/state.py validate
+      - run: python3 -I plugins/guia-web/scripts/state.py render --check

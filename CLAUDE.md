@@ -13,7 +13,7 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 
 **Primero la seguridad.** Las reglas de `seguridad.md` y los "Prohibido sin preguntar" de abajo no se negocian. Las fases y los pasos de `docs/PLAN.md` son la guía para avanzar ordenados: se siguen, pero con criterio.
 
-1. **Ubicate en la fase.** Al empezar, leé `docs/ESTADO.md`. Si el pedido es de otra fase, avisalo y seguí solo si la persona confirma.
+1. **Ubicate en la fase.** Al empezar, leé `docs/state.json` (el grafo de fases). Las fases son estrictas: solo se tocan los archivos de la fase en curso. Si el pedido es de otra fase, va al `backlog` o necesita una excepción aprobada por una persona (ver `docs/PLAN.md`).
 2. **Seguí los pasos de `docs/PLAN.md`** (ubicar, planear, rama, construir, verificar, revisar y entregar). El plan necesita OK cuando el cambio es mediano o sensible; los arreglos chicos pueden ir directo, pero siempre se verifican y entran por PR.
 3. **Un cambio por vez.** Una sección, una página o un arreglo por pedido. Nada de "ya que estaba, mejoré…".
 4. **El diseño manda.** El bosquejo v31 es la referencia visual. No inventes estilos, colores, tipografías, sombras ni animaciones que no estén ahí o en `diseno.md`.

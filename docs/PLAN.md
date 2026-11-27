@@ -1,12 +1,26 @@
 # Plan por fases
 
-Una guía para avanzar ordenados y seguros: el proyecto va **por fases, en orden**, y cada pedido sigue los mismos pasos. La fase actual está en `docs/ESTADO.md`.
+Una guía para avanzar ordenados y seguros: el proyecto va **por fases, en orden**, y cada pedido sigue los mismos pasos.
 
-## Qué es fijo y qué es guía
+## El grafo de fases (`docs/state.json`)
 
-- **Fijo (seguridad):** las reglas de `docs/guardrails/seguridad.md`, los permisos de `.claude/settings.json`, que todo entre por PR con el CI en verde y que el merge lo haga una persona.
-- **Guía (orden):** las fases y los pasos. Si conviene adelantar algo de otra fase, se puede: Claude avisa, la persona confirma y queda anotado en `ESTADO.md`.
-- Al terminar una fase, `/guia-web:cerrar-fase` repasa sus chequeos para no olvidar nada antes de seguir.
+El estado del proyecto vive en `docs/state.json`, que es la fuente de verdad. Cada fase es un nodo con:
+
+- `status`: `locked` (bloqueada), `in_progress` (en curso) o `closed` (cerrada);
+- `requires`: las fases de las que depende (las flechas del grafo);
+- `paths`: los archivos que le pertenecen;
+- `tasks` y `gates`: lo que hay que hacer y los chequeos para cerrarla (`auto`, con un comando, o `human`, con quién lo aprobó).
+
+`docs/ESTADO.md` es la vista para leer, generada desde el JSON. No se edita a mano. Los ids de las fases son: `decisions` (0), `foundation` (1), `design-system` (2), `homepage` (3), `booking` (4), `seo-pages` (5), `launch` (6) y `post-launch` (7).
+
+## Qué es fijo
+
+- **Seguridad:** las reglas de `docs/guardrails/seguridad.md`, los permisos de `.claude/settings.json`, que todo entre por PR con el CI en verde y que el merge lo haga una persona.
+- **Fases (estrictas):** solo se editan los archivos de una fase en curso, desde una rama `fase-N/…` de esa fase. Una fase arranca cuando todas las que `requires` están cerradas, y se cierra cuando sus tareas están hechas y sus compuertas en ✔. Lo controlan los hooks del plugin y el CI (`state.py validate`).
+- **Excepciones:** si algo de otra fase no puede esperar, una persona lo aprueba y queda en `exceptions` con fase, archivos, motivo, quién y fecha. Lo que puede esperar va a `backlog`.
+- Para cerrar una fase, `/guia-web:cerrar-fase` lanza el agente `phase-auditor`, que revisa todo con evidencia. Con el OK de una persona, la cierra y abre las fases siguientes.
+
+Los pasos de cada tarea (abajo) siguen siendo la guía de cómo trabajar.
 
 ## Pasos de cada tarea
 
@@ -14,13 +28,13 @@ La skill `tarea` los guía y se activa sola. Los arreglos chicos (un texto, un m
 
 | Paso | Qué se hace | Listo cuando… |
 |---|---|---|
-| 1. Ubicar | Leer `ESTADO.md` y ver si el pedido es de la fase actual | se sabe a qué fase pertenece |
+| 1. Ubicar | Leer `docs/state.json` y ver si el pedido es de la fase en curso | se sabe a qué fase pertenece |
 | 2. Planear | Escribir qué cambia, en qué archivos y cómo se verifica | una persona responde OK (si es mediano o sensible) |
 | 3. Rama | Crear `fase-N/descripcion-corta` desde `main` | la rama existe |
 | 4. Construir | Hacer solo lo del plan | lo planeado está hecho, nada más |
 | 5. Verificar | `npm run check`, `npm run test`, `npm run build`, `npm run test:e2e` | todo pasa en verde |
 | 6. Revisar | Capturas en 1440 y 390 px, checklist de `diseno.md` (`seo.md` si es página, `seguridad.md` si toca datos, API o dependencias) | cada punto del checklist está cumplido |
-| 7. Entregar | Commit, PR con la plantilla completa y `ESTADO.md` actualizado | CI en verde; **el merge lo hace una persona** |
+| 7. Entregar | Commit, PR con la plantilla completa y `docs/state.json` actualizado | CI en verde; **el merge lo hace una persona** |
 
 Claude nunca hace merge a `main` ni empuja directo a `main`.
 
@@ -35,7 +49,7 @@ Lo que hay que definir antes de escribir código. Lo deciden personas; Claude so
 - [ ] Analítica: cuál se usa y qué cuenta como conversión (charla agendada y clic a WhatsApp).
 - [ ] Nombre y dominio: pueden seguir como "XXXX" hasta la Fase 6, pero viven en un solo lugar (`src/config/site.ts`).
 
-**Para cerrar:** cada decisión anotada en `ESTADO.md` con fecha y quién la tomó.
+**Para cerrar:** cada decisión anotada en `docs/state.json` con fecha y quién la tomó (`state.py task decisions <tarea> --by … --decision …`).
 
 ## Fase 1 · Base técnica
 
