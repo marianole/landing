@@ -2,17 +2,14 @@
 
 <!-- 2 o 3 líneas -->
 
-**Fase:** <!-- ej. 3 · Portada -->
-**Tarea de ESTADO.md:** <!-- cuál -->
-
-## Verificación (paso 5)
+## Verificación
 
 - [ ] `npm run check`
 - [ ] `npm run test`
 - [ ] `npm run build`
 - [ ] `npm run test:e2e`
 
-## Revisión (paso 6)
+## Revisión
 
 - [ ] Capturas en 1440 y 390 px adjuntas abajo
 - [ ] Checklist de `diseno.md` cumplido

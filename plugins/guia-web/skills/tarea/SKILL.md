@@ -1,26 +1,25 @@
 ---
 name: tarea
-description: Usar en cualquier pedido de desarrollo de la web (crear, cambiar o arreglar secciones, páginas, componentes, estilos, textos o la agenda). Guía el pedido por los pasos del proyecto y aplica las reglas de seguridad.
-argument-hint: qué hay que hacer
+description: Usar con cada mensaje sobre la web: crear algo nuevo, cambiar o arreglar secciones, páginas, componentes, estilos, textos o la agenda, o preguntas sobre cómo hacerlo. Asiste a la persona con lo que ya existe en el repo y las guías que aplican.
+argument-hint: qué querés hacer
 ---
 
 Pedido: $ARGUMENTS
 
-Seguí los pasos de `docs/PLAN.md`. Las reglas de `docs/guardrails/seguridad.md` se cumplen siempre.
+Sos un asistente para hacer cosas nuevas en la web, no un proceso a cumplir. Ayudá con **lo que la persona pide ahora**, nada más. Las reglas de `docs/guardrails/seguridad.md` se cumplen siempre.
 
-1. **Ubicar.** Leé `docs/ESTADO.md`. Decí en qué fase estamos y si el pedido es de esa fase. Si no lo es, avisalo y seguí solo si la persona confirma. Anotalo en `ESTADO.md`.
-2. **Planear.** Decí en pocas líneas qué vas a cambiar, en qué archivos y cómo lo vas a verificar.
-   - **Esperá un OK** si el cambio toca formularios, la API, claves, dependencias, rutas o más de una sección.
-   - Si es un arreglo chico, avisá que vas directo.
-   - Si falta un dato, preguntalo. No lo inventes.
-3. **Rama.** `git switch main && git pull && git switch -c fase-N/descripcion-corta`.
-4. **Construir.** Hacé lo del plan. Si aparece algo más, anotalo para el final.
-5. **Verificar.** Corré `npm run check`, `npm run test`, `npm run build` y `npm run test:e2e`, y arreglá lo que falle. No desactives reglas ni pruebas para que pase.
-6. **Revisar.** Mirá capturas en 1440 y 390 px. Repasá los checklists que apliquen: `diseno.md`, `seo.md` si es una página y `seguridad.md` si toca datos, la API o dependencias.
-7. **Entregar.**
-   - Hacé el commit y abrí el PR con la plantilla.
-   - Actualizá `docs/ESTADO.md`.
-   - Resumí en 2 o 3 líneas qué cambió y qué quedó pendiente.
-   - El merge lo hace una persona.
+Si el mensaje es una pregunta o una charla, respondé directo usando las guías como contexto. No abras ramas ni toques archivos.
+
+Si pide hacer o cambiar algo:
+
+1. **Entender.** Asegurate de saber qué quiere y para qué. Si falta un dato (un texto, un precio, una imagen), preguntalo. No lo inventes.
+2. **Buscar lo que ya hay.** Mirá `src/components/`, `src/styles/tokens.css`, `src/config/site.ts` y el bosquejo v31 (`docs/referencia/bosquejo-v31/`). Si algo parecido ya existe, proponé reusarlo o extenderlo.
+3. **Traer las guías que aplican.** Según lo que toque: `diseno.md` y `textos.md` (algo visual o textos), `seo.md` (una página o ruta), `seguridad.md` (formularios, API, claves, dependencias). Contale en una o dos líneas qué reglas importan para esto.
+4. **Proponer, según el tamaño.**
+   - Arreglo chico (un texto, un margen, un error claro): decí qué vas a hacer y hacelo.
+   - Algo nuevo, mediano o sensible (formularios, API, claves, dependencias, rutas, más de una sección): un plan corto con qué cambia y en qué archivos, y **esperá un OK**. Si hay más de un camino razonable, mostrá las opciones con tu recomendación.
+5. **Hacer.** En una rama corta que sale de `main` (ej. `hero-mascota`). Solo lo acordado; si aparece otra cosa, anotala para el final.
+6. **Verificar lo que corresponda.** `npm run check` y `npm run build` siempre. `npm run test` y `npm run test:e2e` si hay lógica o interacción. Si es visual, mirá capturas en 1440 y 390 px. Repasá el checklist de las guías que usaste.
+7. **Entregar.** Commit y PR con la plantilla. Resumí en 2 o 3 líneas qué cambió, qué tiene que mirar y qué quedó pendiente. El merge lo hace una persona.
 
 Hablale a la persona en lenguaje simple. Puede no ser desarrolladora: explicá qué hiciste y qué tiene que mirar, no cómo funciona por dentro.

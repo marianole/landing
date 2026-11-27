@@ -25,7 +25,7 @@ Resumen operativo del documento "SEO desde la base" (claude.ai/artifact/R32ACLCB
 - `Organization` en la portada: nombre, logo, web y redes.
 - `BreadcrumbList` en las páginas internas.
 - No usar `LocalBusiness`, porque exige una dirección física, ni `FAQPage`, porque Google dejó de mostrar ese resultado en mayo de 2026. Las preguntas frecuentes van igual, como texto para quien lee.
-- Antes de cerrar la fase, cada página se valida en la prueba de resultados enriquecidos de Google.
+- Antes de publicarla, cada página se valida en la prueba de resultados enriquecidos de Google.
 
 ## Velocidad (Core Web Vitals, en celular)
 
@@ -37,14 +37,14 @@ Resumen operativo del documento "SEO desde la base" (claude.ai/artifact/R32ACLCB
 
 ## Páginas previstas
 
-| Página | Dirección | Cuándo |
-|---|---|---|
-| Portada | `/` | Fase 3 |
-| Contacto | `/contacto` | Fase 5 |
-| Servicio con más búsquedas | `/servicios/tienda-online` | Fase 5, si el Planificador lo confirma |
-| Segundo servicio | `/servicios/pagina-web-profesional` | Fase 5, si el Planificador lo confirma |
-| Rubro | `/rubros/pagina-web-para-psicologos` | Fase 5 |
-| Notas | `/notas/...` | De a una, después del lanzamiento |
+| Página | Dirección |
+|---|---|
+| Portada | `/` |
+| Contacto | `/contacto` |
+| Servicio con más búsquedas | `/servicios/tienda-online` (si el Planificador lo confirma) |
+| Segundo servicio | `/servicios/pagina-web-profesional` (si el Planificador lo confirma) |
+| Rubro | `/rubros/pagina-web-para-psicologos` |
+| Notas | `/notas/...` (de a una, después del lanzamiento) |
 
 No se crean páginas casi iguales ni con poco contenido: le restan al sitio.
 
