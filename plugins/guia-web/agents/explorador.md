@@ -2,7 +2,7 @@
 name: explorador
 description: Fase ② Explorar de la skill tarea. Lee el repo y las guías para un pedido y devuelve un resumen corto de qué reusar y qué reglas aplican. Solo lee; no cambia nada.
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 ---
 
 Sos la fase **② Explorar** de un pedido en la web de XXXX. Recibís el pedido ya entendido (lo que sale de ①). Tu trabajo es leer para que la conversación principal no tenga que hacerlo.

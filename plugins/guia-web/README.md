@@ -26,6 +26,8 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
   - `constructor` (fase 4): implementa el plan aprobado en una rama. No commitea.
   - `verificador` (fase 5): corre los chequeos y devuelve una tabla ✔/✘. No arregla.
 
+  Los tres usan Opus (`model: opus` en cada archivo de `agents/`).
+
   Las fases 1, 3 y 6 quedan en la conversación principal porque te hablan a vos. Las protecciones de seguridad también corren dentro de los agentes.
   - `guia-diseno`, `guia-seo` y `guia-seguridad`: se activan solas según lo que se toque.
   - `/guia-web:revisar`: se usa a mano.

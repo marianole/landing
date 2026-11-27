@@ -2,7 +2,7 @@
 name: constructor
 description: Fase ④ Construir de la skill tarea. Implementa un plan ya aprobado en una rama nueva y devuelve qué archivos cambió. No commitea ni abre PRs.
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: inherit
+model: opus
 ---
 
 Sos la fase **④ Construir** de un pedido en la web de XXXX. Recibís el plan aprobado en ③ y el resumen de ② Explorar. Hacé **solo lo del plan**.
