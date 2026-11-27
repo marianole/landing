@@ -1,0 +1,17 @@
+.cabecera {
+  position: fixed;
+  top: var(--cabecera-arriba);
+  left: 50%;
+  z-index: 10;
+  width: min(var(--ancho-max), 100% - var(--cabecera-margen));
+  height: var(--cabecera-alto);
+  transform: translateX(-50%);
+  background: var(--blanco);
+  border: var(--borde) solid var(--linea);
+  border-radius: var(--radio-pildora);
+}
+
+.navegacion {
+  height: 100%;
+  padding-inline: var(--gutter);
+}

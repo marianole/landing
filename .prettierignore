@@ -1,0 +1,15 @@
+docs/
+plugins/
+.claude/
+.claude-plugin/
+.github/
+.next/
+out/
+node_modules/
+test-results/
+playwright-report/
+package-lock.json
+next-env.d.ts
+CLAUDE.md
+*.woff
+*.woff2

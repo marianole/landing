@@ -1,0 +1,54 @@
+:root {
+  /* Paleta Tropical */
+  --crema: #fcf8f0;
+  --violeta: #4b2e83;
+  --lima: #a8d91c;
+  --tinta: #2e1b55;
+  --arena: #f8efdd;
+  --lavanda: #cdbfea;
+  --violeta-gris: #5e5079;
+  --linea: #eae1d0;
+  --blanco: #ffffff;
+  --whatsapp: #25d366;
+
+  /* Derivados del bosquejo */
+  --lima-suave: color-mix(in srgb, var(--lima) 22%, var(--blanco));
+
+  /* Tipografías (las variables de next/font se cargan en <html>) */
+  --fuente-titulos: var(--fuente-hilo), system-ui, sans-serif;
+  --fuente-puntada: var(--fuente-hilo-puntada), var(--fuente-hilo), system-ui, sans-serif;
+  --fuente-texto: var(--fuente-barlow), system-ui, sans-serif;
+
+  /* Medidas */
+  --ancho-max: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --franja: 10px;
+  --sec-pad: 96px;
+
+  /* Cabecera fija */
+  --cabecera-alto: 64px;
+  --cabecera-arriba: 14px;
+  --cabecera-margen: 24px;
+  --radio-pildora: 999px;
+  --borde: 1px;
+
+  /* Altura mínima de las secciones (se completa con el contenido) */
+  --alto-inicio: 640px;
+  --alto-chico: 420px;
+  --alto-medio: 640px;
+  --alto-grande: 760px;
+  --alto-extra: 1120px;
+  --alto-pie: 180px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --sec-pad: 56px;
+    --alto-inicio: 560px;
+    --alto-chico: 320px;
+    --alto-medio: 480px;
+    --alto-grande: 560px;
+    --alto-extra: 840px;
+    --alto-pie: 160px;
+  }
+}
