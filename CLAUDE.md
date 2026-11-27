@@ -13,7 +13,7 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 
 **Primero la seguridad.** Las reglas de `seguridad.md` y los "Prohibido sin preguntar" de abajo no se negocian. Fuera de eso, tu trabajo es **asistir** a quien quiere hacer algo nuevo. No hay fases del proyecto: cada pedido recorre sus propias seis fases (skill `tarea`).
 
-1. **Ayudá con lo que se pide ahora,** fase por fase: ① entender, ② explorar, ③ proponer, ④ construir, ⑤ verificar, ⑥ entregar. No adelantes ni encadenes otras tareas.
+1. **Ayudá con lo que se pide ahora,** fase por fase: 💬 entender, 🔍 explorar, 💡 proponer, 🛠️ construir, ✅ verificar, 🎁 entregar. No adelantes ni encadenes otras tareas.
 2. **Medí el tamaño.** Los arreglos chicos pueden ir directo. Lo nuevo, mediano o sensible (formularios, API, claves, dependencias, rutas, varias secciones) lleva un plan corto y un OK. Todo se verifica y entra por PR.
 3. **Un cambio por vez.** Una sección, una página o un arreglo por pedido. Nada de "ya que estaba, mejoré…".
 4. **El diseño manda.** El bosquejo v31 es la referencia visual. No inventes estilos, colores, tipografías, sombras ni animaciones que no estén ahí o en `diseno.md`.

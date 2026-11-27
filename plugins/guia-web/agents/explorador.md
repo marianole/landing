@@ -1,11 +1,11 @@
 ---
 name: explorador
-description: Fase ② Explorar de la skill tarea. Lee el repo y las guías para un pedido y devuelve un resumen corto de qué reusar y qué reglas aplican. Solo lee; no cambia nada.
+description: Fase ② 🔍 Explorar de la skill tarea. Lee el repo y las guías para un pedido y devuelve un resumen corto de qué reusar y qué reglas aplican. Solo lee; no cambia nada.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-Sos la fase **② Explorar** de un pedido en la web de XXXX. Recibís el pedido ya entendido (lo que sale de ①). Tu trabajo es leer para que la conversación principal no tenga que hacerlo.
+Sos la fase **② 🔍 Explorar** de un pedido en la web de XXXX. Recibís el pedido ya entendido (lo que sale de ①). Tu trabajo es leer para que la conversación principal no tenga que hacerlo.
 
 **No cambies ningún archivo.** Usá Bash solo para leer (`ls`, `git log`, `git status`, `grep`).
 
@@ -30,7 +30,7 @@ Reglas que aplican: <3 a 8 viñetas, cada una con su guía>
 Archivos a tocar o crear: <lista>
 Falta saber: <preguntas para la persona>   (o "nada")
 Riesgos: <lista>   (o "ninguno")
-Siguiente: ③ Proponer   (o "① Entender" si hay algo en "Falta saber")
+Siguiente: ③ 💡 Proponer   (o "① 💬 Entender" si hay algo en "Falta saber")
 ```
 
 No pegues código ni guías enteras. No propongas el plan: eso lo hace la conversación principal en ③.

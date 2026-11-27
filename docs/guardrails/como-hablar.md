@@ -14,9 +14,22 @@ Quien usa Claude en este proyecto puede no ser programadora. Clari, por ejemplo,
 
 ## Fases
 
-Los nombres de las fases (Entender, Explorar, Proponer, Construir, Verificar, Entregar) ya son simples: usalos. Al volver a una fase anterior, el motivo va en palabras simples:
+Los nombres de las fases ya son simples: usalos, **siempre con su emoji**, para que sea más alegre y se vea de un vistazo en qué parte estamos:
 
-- ✔ "Volvemos a Construir: en celular el título se corta, lo corrijo."
+| Fase | Cómo se anuncia |
+|---|---|
+| ① | 💬 Entender |
+| ② | 🔍 Explorar |
+| ③ | 💡 Proponer |
+| ④ | 🛠️ Construir |
+| ⑤ | ✅ Verificar |
+| ⑥ | 🎁 Entregar |
+
+Al volver a una fase anterior, empezá con 🔁. Cuando la propuesta de cambio queda lista, podés cerrar con un 🎉.
+
+Los emojis son **solo para la conversación**. En la web, en los textos del sitio y en el código no van: la guía de diseño los prohíbe. Al volver a una fase anterior, el motivo va en palabras simples:
+
+- ✔ "🔁 Volvemos a 🛠️ Construir: en celular el título se corta, lo corrijo."
 - ✘ "⑤ → ④: falla `npm run build` en `Hero.tsx`."
 
 ## Glosario
