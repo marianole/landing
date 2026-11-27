@@ -21,7 +21,7 @@ Las fases que leen mucho o generan mucha salida las hace un **agente propio**, p
 | ③ 💡 Proponer | vos | Con el resumen de ②, contá en pocas líneas qué vas a hacer, en qué archivos y qué reglas aplican. Si hay más de un camino, mostrá las opciones con tu recomendación. Elegí un nombre de rama corto (ej. `hero-mascota`). | la persona da el OK (ver abajo) |
 | ④ 🛠️ Construir | agente `guia-web:constructor` | Pasale el plan aprobado, la rama y el resumen de ②. Implementa solo eso y devuelve qué cambió y si hubo bloqueos. No commitea. | lo acordado está hecho (si hay bloqueos, llevalos a la persona) |
 | ⑤ ✅ Verificar | agente `guia-web:verificador` | Pasale el pedido, las guías de ② y los cambios de ④. Corre los chequeos y los checklists y devuelve una tabla ✔/✘. No desactives reglas ni pruebas. | todo da ✔ |
-| ⑥ 🎁 Entregar | vos | Commit y PR con la plantilla. Resumí en 2 o 3 líneas qué cambió, qué tiene que mirar y qué quedó pendiente. | el PR está abierto; **el merge lo hace una persona** |
+| ⑥ 🎁 Entregar | vos + agente `guia-web:phase-auditor` | Primero el auditor revisa el recorrido y registra su veredicto: sin ✔ no se puede hacer commit. Después, commit y PR con la plantilla. Resumí en 2 o 3 líneas qué cambió, qué tiene que mirar y qué quedó pendiente. | el PR está abierto; **el merge lo hace una persona** |
 
 **Cuándo esperar el OK en ③:**
 - **Arreglo chico** (un texto, un margen, un error claro): decí qué vas a hacer y seguí sin esperar. Las fases se pueden resumir en una línea cada una, y podés hacer ② y ④ vos mismo sin levantar agentes si el cambio es de uno o dos archivos. ⑤ va siempre con el verificador.
@@ -67,6 +67,28 @@ stateDiagram-v2
 **Límite de vueltas:** si ⑤ → ④ se repite 3 veces con el mismo problema, no sigas probando. Andá a ③ y contale a la persona qué falla.
 
 Cada agente termina su resumen con una línea `Siguiente:` que sugiere a qué fase ir. Usala como guía, pero la decisión es tuya.
+
+## Estado estricto (`graph.json` + `.claude/task-state.json`)
+
+El grafo de arriba está también en `plugins/guia-web/graph.json`, y el CI revisa que coincidan. El pedido en curso se guarda en `.claude/task-state.json`, y **los hooks lo hacen cumplir**:
+
+- no se edita ningún archivo si no hay un pedido en ④ 🛠️ Construir, ni en `main`;
+- commit y PR solo en ⑥ 🎁 Entregar, con el auditor en ✔;
+- solo se aceptan los saltos del grafo, y ⑤ → ④ como mucho 3 veces seguidas.
+
+El estado se cambia **solo** con este script, nunca a mano (`S=plugins/guia-web/scripts/task_state.py`):
+
+| Momento | Comando |
+|---|---|
+| Arranca un pedido (en ①) | `python3 -I $S start "<pedido en una línea>" --size small\|large` |
+| Cada salto de fase, también los 🔁 | `python3 -I $S move <fase> --reason "<por qué>"` |
+| ③ → ④ en un pedido grande, **solo** con el sí de la persona en el chat | `python3 -I $S move build --approved-by "<nombre>" --reason "<qué aprobó>"` |
+| Termina ⑤ (con la tabla del verificador) | `python3 -I $S verify-result --result pass\|fail --evidence "<una línea>"` |
+| En ⑥, antes del commit | lanzá `guia-web:phase-auditor` con el pedido, el plan y la tabla de ⑤ |
+| PR abierto | `python3 -I $S finish --pr <link>` |
+| La persona deja el pedido | `python3 -I $S abandon --reason "<por qué>"` |
+
+Los ids de fase son `understand`, `explore`, `propose`, `build`, `verify` y `deliver`. `--size large` va para lo que en "Cuándo esperar el OK" es nuevo, mediano o sensible. Si el pedido crece, cambialo con `move propose --size large …`. Si el script rechaza un salto, no lo fuerces: hacé lo que dice el mensaje. Estos comandos son internos, no se los muestres a la persona.
 
 ## Cómo hablarle
 

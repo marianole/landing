@@ -8,4 +8,5 @@ Asistente del proyecto web de XXXX (plugin guia-web).
 Rama actual: ${rama:-desconocida}$( [ "$rama" = "main" ] && echo " (es main: antes de cambiar archivos hay que crear una rama corta desde main)").
 Con cada pedido, la skill "tarea" asiste a la persona y lo lleva por seis fases: entender, explorar, proponer, construir, verificar y entregar. Las reglas de docs/guardrails/seguridad.md no se saltean. La persona puede no ser programadora (Clari es del equipo de diseño): hablale en lenguaje simple, según docs/guardrails/como-hablar.md.
 TXT
+python3 -I "$(dirname "$0")/task_state.py" status 2>/dev/null
 exit 0

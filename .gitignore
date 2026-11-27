@@ -10,3 +10,4 @@ playwright-report/
 .claude/settings.local.json
 next-env.d.ts
 *.tsbuildinfo
+.claude/task-state.json
