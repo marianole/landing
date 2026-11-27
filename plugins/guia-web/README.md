@@ -11,7 +11,15 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
   - correr scripts bajados de internet;
   - hacer deploy a producción.
 - **Skills:**
-  - `tarea`: se activa con cada mensaje. No es un proceso por fases: entiende qué querés hacer, busca lo que ya existe, trae las guías que aplican y propone. Lo chico lo hace directo; lo nuevo o sensible lo planea y espera tu OK.
+  - `tarea`: se activa con cada mensaje y lleva cada pedido por seis fases, avisando en cuál está:
+    1. **Entender** qué querés y para qué.
+    2. **Explorar** lo que ya existe y las guías que aplican.
+    3. **Proponer** qué va a hacer, con opciones si hay más de un camino. Lo chico sigue directo; lo nuevo o sensible espera tu OK.
+    4. **Construir** solo lo acordado, en una rama.
+    5. **Verificar** con los chequeos y capturas.
+    6. **Entregar** en un PR con un resumen. El merge lo hacés vos.
+
+    Las fases son de cada pedido, no del proyecto: cada cosa nueva arranca en la 1.
   - `guia-diseno`, `guia-seo` y `guia-seguridad`: se activan solas según lo que se toque.
   - `/guia-web:revisar`: se usa a mano.
 

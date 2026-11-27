@@ -6,6 +6,6 @@ rama="$(git branch --show-current 2>/dev/null)"
 cat <<TXT
 Asistente del proyecto web de XXXX (plugin guia-web).
 Rama actual: ${rama:-desconocida}$( [ "$rama" = "main" ] && echo " (es main: antes de cambiar archivos hay que crear una rama corta desde main)").
-Con cada pedido, la skill "tarea" asiste a la persona: busca lo que ya existe y trae las guías de docs/guardrails/ que apliquen. Las reglas de docs/guardrails/seguridad.md no se saltean.
+Con cada pedido, la skill "tarea" asiste a la persona y lo lleva por seis fases: entender, explorar, proponer, construir, verificar y entregar. Las reglas de docs/guardrails/seguridad.md no se saltean.
 TXT
 exit 0
