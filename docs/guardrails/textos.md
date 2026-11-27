@@ -1,0 +1,26 @@
+# Textos
+
+El sitio le habla a alguien que **no sabe nada de tecnología** y quiere su web. Poco texto, claro y de vos a vos (español rioplatense).
+
+## Reglas
+
+- Hablamos de **páginas web y tiendas online**. No ofrecemos apps, kit de marca ni logos como servicio.
+- Se dice "hacemos tu web a medida", nunca "dibujamos" ni "programamos". Nada de jerga: ni SDK, framework, deploy, responsive ni SEO en los textos del sitio.
+- La agencia habla en plural ("hacemos", "te ayudamos"). La sección Experiencia habla de Mariano en tercera persona y del equipo de diseño sin nombres.
+- No suena a equipo chico ni a agencia gigante: es un equipo que te atiende directo.
+- Los botones dicen lo que pasa al tocarlos: "Agendá una charla", "Escribinos por WhatsApp".
+- Los errores dicen el problema y cómo se arregla: "Al email le falta la @", no "Dato inválido".
+- Prohibido: promesas genéricas ("potenciá tu negocio", "de clase mundial"), contrastes forzados ("No es una web. Es tu vendedor."), rayas largas para separar frases, y repetir la misma idea en dos lugares.
+
+## Datos que no se inventan
+
+- Precios: `[valor]`.
+- Opiniones de clientes: `[comentario real]`, hasta tener comentarios reales y su permiso.
+- Cantidades (proyectos, años, clientes): solo las que Mariano confirmó.
+- Marcas de clientes: nunca. Se describen por rubro ("una web de delivery", "un centro de salud").
+
+Ya confirmados: Mariano desarrolla desde 2020, tiene 8 o más desarrollos desde cero y pasó por MODO, PedidosYa, un servicio de emergencias médicas y Centro Psicosol. La primera charla es sin cargo. Trabajamos con todo el país, por videollamada.
+
+## Dónde viven los textos
+
+Todos en `src/content/` (un archivo por sección o página), no escritos dentro de los componentes. Así se pueden revisar y cambiar sin tocar el diseño.

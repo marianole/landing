@@ -1,0 +1,11 @@
+{
+  "name": "xxxx-local",
+  "owner": { "name": "Mariano y equipo" },
+  "plugins": [
+    {
+      "name": "guia-web",
+      "source": "./plugins/guia-web",
+      "description": "Guía de desarrollo de la web de XXXX: fases, pasos, diseño, SEO y seguridad. Se activa sola al abrir el repo."
+    }
+  ]
+}

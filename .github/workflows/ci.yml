@@ -1,0 +1,32 @@
+# Compuerta obligatoria: ningún PR entra a main si esto no pasa.
+# Activar en GitHub: Settings → Branches → regla para main →
+# "Require a pull request", "Require status checks to pass" (marcar "ci") y "Do not allow bypassing".
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    if: hashFiles('package.json') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm run test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-playwright
+          path: test-results/
+          retention-days: 14

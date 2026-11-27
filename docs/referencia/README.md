@@ -1,0 +1,15 @@
+# Referencia de diseño: bosquejo v31
+
+Una copia del diseño aprobado ("XXXX — bosquejo v31", del artifact de diseño) para usar mientras se construye:
+
+- `bosquejo-v31/index.html`: se abre en el navegador tal cual, con todas sus imágenes y tipografías.
+- `bosquejo-v31/captura-escritorio.png` y `captura-celular.png`: la página completa en 1440 y 390 px.
+- `bosquejo-v31/img/`: las imágenes y tipografías originales. En la Fase 2 se pasan a `public/img/` con nombres claros.
+
+**Es una referencia visual, no código para copiar.** La web se construye de nuevo con los componentes de Next.js, siguiendo `docs/guardrails/`.
+
+Diferencias que ya están decididas y mandan sobre el bosquejo:
+
+- El texto del hero dice "programamos". En la web va sin esa palabra (ver `textos.md`): por ejemplo, "Hacemos tu página web a medida, para que más gente te encuentre y te escriba".
+- Las opiniones de clientes son ejemplos (`[comentario real]`) hasta tener comentarios reales y su permiso.
+- Los datos de contacto (`[hola@xxxx.com.ar]`, `[@xxxx]`) y el nombre XXXX se toman de `src/config/site.ts`.

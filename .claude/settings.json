@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env*)",
+      "Edit(./.env*)",
+      "Write(./.env*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git rebase:*)",
+      "Bash(rm -rf:*)",
+      "Bash(vercel --prod:*)"
+    ],
+    "ask": [
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Edit(./package.json)",
+      "Edit(./next.config.*)",
+      "Edit(./.github/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./docs/guardrails/**)",
+      "Edit(./.claude/**)",
+      "Edit(./plugins/**)",
+      "Edit(./.claude-plugin/**)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "xxxx-local": {
+      "source": {
+        "source": "directory",
+        "path": "."
+      }
+    }
+  },
+  "enabledPlugins": {
+    "guia-web@xxxx-local": true
+  }
+}

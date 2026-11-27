@@ -1,0 +1,9 @@
+{
+  "name": "guia-web",
+  "version": "1.0.0",
+  "description": "Guía y protecciones para desarrollar la web de XXXX con Claude Code",
+  "author": {
+    "name": "Mariano Ledesma"
+  },
+  "license": "UNLICENSED"
+}
