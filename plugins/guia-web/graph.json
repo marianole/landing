@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "start": "understand",
+  "end": "deliver",
+  "nodes": [
+    { "id": "understand", "number": 1, "emoji": "💬", "label": "Entender", "mermaid": "E1", "who": "main" },
+    { "id": "explore", "number": 2, "emoji": "🔍", "label": "Explorar", "mermaid": "E2", "who": "guia-web:explorador" },
+    { "id": "propose", "number": 3, "emoji": "💡", "label": "Proponer", "mermaid": "E3", "who": "main" },
+    { "id": "build", "number": 4, "emoji": "🛠️", "label": "Construir", "mermaid": "E4", "who": "guia-web:constructor" },
+    { "id": "verify", "number": 5, "emoji": "✅", "label": "Verificar", "mermaid": "E5", "who": "guia-web:verificador" },
+    { "id": "deliver", "number": 6, "emoji": "🎁", "label": "Entregar", "mermaid": "E6", "who": "main" }
+  ],
+  "edges": [
+    { "from": "understand", "to": "explore", "when": "está claro qué hacer" },
+    { "from": "explore", "to": "propose", "when": "resumen completo" },
+    { "from": "explore", "to": "understand", "when": "falta un dato de la persona" },
+    { "from": "propose", "to": "build", "when": "OK de la persona", "requires": ["approval_if_large"] },
+    { "from": "propose", "to": "propose", "when": "pide ajustes al plan" },
+    { "from": "propose", "to": "explore", "when": "el plan necesita mirar algo más" },
+    { "from": "build", "to": "verify", "when": "lo acordado está hecho" },
+    { "from": "build", "to": "propose", "when": "bloqueo (algo fuera del plan)" },
+    { "from": "verify", "to": "deliver", "when": "todo ✔", "requires": ["verify_pass"] },
+    { "from": "verify", "to": "build", "when": "✘ que se arregla sin cambiar el plan", "max_since_propose": 3 },
+    { "from": "verify", "to": "propose", "when": "✘ que obliga a cambiar el plan" },
+    { "from": "deliver", "to": "build", "when": "pide cambios en el PR" }
+  ],
+  "from_any": [
+    { "to": "understand", "when": "la persona cambia lo que quiere" }
+  ],
+  "rules": {
+    "edit_phases": ["build"],
+    "commit_phases": ["deliver"],
+    "commit_requires": ["audit_pass"],
+    "finish_requires": ["audit_pass"]
+  }
+}
