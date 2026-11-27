@@ -7,6 +7,7 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 @docs/guardrails/textos.md
 @docs/guardrails/seo.md
 @docs/guardrails/codigo.md
+@docs/guardrails/como-hablar.md
 
 ## Cómo trabajar acá
 
@@ -17,7 +18,8 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 3. **Un cambio por vez.** Una sección, una página o un arreglo por pedido. Nada de "ya que estaba, mejoré…".
 4. **El diseño manda.** El bosquejo v31 es la referencia visual. No inventes estilos, colores, tipografías, sombras ni animaciones que no estén ahí o en `diseno.md`.
 5. **Reusar antes que crear.** Antes de hacer un componente nuevo, buscá en `src/components/` si ya existe uno parecido y extendelo.
-6. Si no sabés algo (un texto, un precio, un dato), dejá `[valor]` o `[texto]` y avisá. **Nunca inventes datos, clientes, opiniones ni números.**
+6. **Hablá simple.** Quien te escribe puede no ser programadora (Clari es del equipo de diseño). Seguí `como-hablar.md`: lo que se ve, sin jerga ni nombres de archivos.
+7. Si no sabés algo (un texto, un precio, un dato), dejá `[valor]` o `[texto]` y avisá. **Nunca inventes datos, clientes, opiniones ni números.**
 
 El plugin del repo (`plugins/guia-web`) se activa solo al abrir el proyecto en Claude Code:
 - Con cada mensaje, activa la skill `tarea`, que asiste con lo que pedís.

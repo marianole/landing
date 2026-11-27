@@ -1,6 +1,6 @@
 ## Qué cambia
 
-<!-- 2 o 3 líneas -->
+<!-- 2 o 3 líneas en lenguaje simple, para alguien que no programa: qué se ve distinto en la web y qué hay que mirar -->
 
 ## Verificación
 
