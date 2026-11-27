@@ -20,6 +20,13 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
     6. **Entregar** en un PR con un resumen. El merge lo hacés vos.
 
     Las fases son de cada pedido, no del proyecto: cada cosa nueva arranca en la 1.
+
+- **Agentes (`agents/`):** las fases 2, 4 y 5 las hace un agente aparte, que trabaja en su propio contexto y devuelve solo un resumen. Así la conversación principal no se llena de archivos leídos ni de logs.
+  - `explorador` (fase 2): solo lee y devuelve qué reusar y qué reglas aplican.
+  - `constructor` (fase 4): implementa el plan aprobado en una rama. No commitea.
+  - `verificador` (fase 5): corre los chequeos y devuelve una tabla ✔/✘. No arregla.
+
+  Las fases 1, 3 y 6 quedan en la conversación principal porque te hablan a vos. Las protecciones de seguridad también corren dentro de los agentes.
   - `guia-diseno`, `guia-seo` y `guia-seguridad`: se activan solas según lo que se toque.
   - `/guia-web:revisar`: se usa a mano.
 

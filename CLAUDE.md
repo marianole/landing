@@ -21,6 +21,7 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 
 El plugin del repo (`plugins/guia-web`) se activa solo al abrir el proyecto en Claude Code:
 - Con cada mensaje, activa la skill `tarea`, que asiste con lo que pedís.
+- Las fases que leen mucho o generan mucha salida (explorar, construir, verificar) las hace un agente aparte: `explorador`, `constructor` y `verificador`.
 - Bloquea las acciones inseguras.
 - Carga la guía que corresponda según el pedido.
 
