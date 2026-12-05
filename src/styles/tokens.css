@@ -29,8 +29,34 @@
   --cabecera-alto: 64px;
   --cabecera-arriba: 14px;
   --cabecera-margen: 24px;
+  --cabecera-separacion: 16px;
+  --cabecera-relleno: 0 10px 0 24px;
+  --cabecera-relleno-chico: 0 6px 0 16px;
   --radio-pildora: 999px;
   --borde: 1px;
+  --borde-grueso: 2px;
+
+  /* Interacción */
+  --toque-min: 44px;
+  --transicion: 250ms ease-out;
+
+  /* Botón con flecha */
+  --boton-flecha: 44px;
+  --boton-flecha-chica: 36px;
+  --boton-icono: 20px;
+  --boton-texto: 18px;
+  --boton-separacion: 12px;
+  --boton-relleno: 10px 10px 10px 26px;
+  --boton-relleno-chico: 4px 4px 4px 18px;
+  --boton-relleno-solo-flecha: 4px;
+
+  /* Encabezado */
+  --logo-texto: 21px;
+  --logo-punto: 14px;
+  --logo-separacion: 8px;
+  --nav-texto: 16px;
+  --nav-separacion: 28px;
+  --nav-subrayado-abajo: 8px;
 
   /* Altura mínima de las secciones (se completa con el contenido) */
   --alto-inicio: 640px;
