@@ -10,7 +10,6 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    if: hashFiles('package.json') != ''
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
