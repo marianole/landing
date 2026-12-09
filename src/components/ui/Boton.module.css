@@ -1,0 +1,92 @@
+.boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--boton-separacion);
+  min-height: var(--toque-min);
+  padding: var(--boton-relleno);
+  border-radius: var(--radio-pildora);
+  background: var(--violeta);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: var(--boton-texto);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Relleno que sube al pasar el mouse (como en el bosquejo). */
+.boton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tinta);
+  transform: translateY(101%);
+  transition: transform var(--transicion);
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--boton-flecha);
+  height: var(--boton-flecha);
+  border-radius: 50%;
+  background: var(--lima);
+  color: var(--tinta);
+  transition: transform var(--transicion);
+}
+
+.flecha svg {
+  width: var(--boton-icono);
+  height: var(--boton-icono);
+}
+
+.boton:hover::before,
+.boton:focus-visible::before {
+  transform: none;
+}
+
+.boton:hover .flecha,
+.boton:focus-visible .flecha {
+  transform: rotate(-45deg);
+}
+
+.chico {
+  padding: var(--boton-relleno-chico);
+  font-size: var(--nav-texto);
+}
+
+.chico .flecha {
+  width: var(--boton-flecha-chica);
+  height: var(--boton-flecha-chica);
+}
+
+/* El corte va como número: las variables CSS no sirven dentro de @media. */
+@media (max-width: 600px) {
+  .chico {
+    gap: 0;
+    padding: var(--boton-relleno-solo-flecha);
+  }
+
+  /* En celular queda solo la flecha; el nombre accesible sale del aria-label del enlace. */
+  .chico .texto {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton::before,
+  .flecha {
+    transition: none;
+  }
+
+  .boton:hover .flecha,
+  .boton:focus-visible .flecha {
+    transform: none;
+  }
+}
