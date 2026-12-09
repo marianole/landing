@@ -1,16 +1,39 @@
 import estilos from "./Boton.module.css";
 
+export type IconoBoton = "derecha" | "abajo";
+
 type Props = {
   href: string;
   children: string;
   /** "chico" achica el botón; en celular queda solo la flecha (el nombre sigue para lectores). */
   tamano?: "normal" | "chico";
+  /** Hacia dónde apunta la flecha. */
+  icono?: IconoBoton;
+  /** "completo-en-celular" ocupa todo el ancho en pantallas de 700 px o menos. */
+  ancho?: "normal" | "completo-en-celular";
+};
+
+const trazos: Record<IconoBoton, string> = {
+  derecha: "M5 12h14M13 6l6 6-6 6",
+  abajo: "M12 5v14M6 13l6 6 6-6",
 };
 
 /** Botón principal: violeta con la flecha en lima. */
-export function Boton({ href, children, tamano = "normal" }: Props) {
+export function Boton({
+  href,
+  children,
+  tamano = "normal",
+  icono = "derecha",
+  ancho = "normal",
+}: Props) {
   const chico = tamano === "chico";
-  const clases = [estilos.boton, chico ? estilos.chico : undefined].filter(Boolean).join(" ");
+  const clases = [
+    estilos.boton,
+    chico ? estilos.chico : undefined,
+    ancho === "completo-en-celular" ? estilos.completoEnCelular : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <a href={href} className={clases} aria-label={chico ? children : undefined}>
@@ -24,7 +47,7 @@ export function Boton({ href, children, tamano = "normal" }: Props) {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M5 12h14M13 6l6 6-6 6" />
+          <path d={trazos[icono]} />
         </svg>
       </span>
     </a>

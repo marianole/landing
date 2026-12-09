@@ -54,11 +54,6 @@
 }
 
 /* Alturas mínimas */
-.alto-inicio {
-  min-height: var(--alto-inicio);
-  padding-top: calc(var(--cabecera-arriba) + var(--cabecera-alto) + var(--sec-pad));
-}
-
 .alto-chico {
   min-height: var(--alto-chico);
 }
@@ -73,4 +68,10 @@
 
 .alto-extra {
   min-height: var(--alto-extra);
+}
+
+/* Relleno del Hero: deja lugar para el encabezado fijo. */
+.relleno-hero {
+  padding-top: var(--hero-arriba);
+  padding-bottom: var(--hero-abajo);
 }
