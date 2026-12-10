@@ -59,18 +59,62 @@
   --nav-subrayado-abajo: 8px;
 
   /* Altura mínima de las secciones (se completa con el contenido) */
-  --alto-inicio: 640px;
   --alto-chico: 420px;
   --alto-medio: 640px;
   --alto-grande: 760px;
   --alto-extra: 1120px;
   --alto-pie: 180px;
+
+  /* Hero */
+  --hero-arriba: 136px;
+  --hero-abajo: 104px;
+  --hero-separacion: 40px;
+  /* Máximo de 72 px: con más, "Hacemos la web de" se sale de su columna y pisa la mascota. */
+  --hero-titulo: clamp(48px, 5.6vw, 72px);
+  --hero-presentacion: clamp(20px, 1.9vw, 27px);
+  --hero-presentacion-max: 620px;
+  --hero-presentacion-arriba: 26px;
+  --hero-botones-arriba: 26px;
+  --hero-botones-separacion: 14px;
+  --hero-escenario: clamp(300px, 30vw, 440px);
+  --hero-escenario-abajo: -10px;
+  --hero-puntos: color-mix(in srgb, var(--tinta) 32%, transparent);
+  --hero-puntos-tamano: 24px;
+  --hero-puntos-radio: 1.6px;
+  --parche-sombra: 0 16px 26px -16px color-mix(in srgb, var(--tinta) 40%, transparent);
+
+  /* Mascota del Hero: copia del bosquejo v31, excepción aprobada por Mariano */
+  --mascota-sombra: drop-shadow(0 30px 30px color-mix(in srgb, var(--tinta) 18%, transparent));
+  --mascota-flota: -14px;
+  --mascota-foco-separacion: 6px;
+  --mascota-foco-radio: 30px;
+  --mascota-globo-texto: 17px;
+  --mascota-globo-relleno: 10px 16px;
+  --mascota-globo-radio: 18px 18px 18px 4px;
+  --mascota-globo-sombra: 5px 5px 0 var(--lima);
+  --mascota-borde: 1.5px;
+  --mascota-manito: 38px;
+  --mascota-corazon-tamano: 26px;
+  --mascota-brillo-tamano: 22px;
+  /* Excepción de la mascota: estos dos colores no son de la paleta, vienen del bosquejo. */
+  --mascota-corazon: #ff5c8a;
+  --mascota-brillo: #ffd84d;
+  --mascota-brillo-halo: 0 0 8px color-mix(in srgb, var(--blanco) 80%, transparent);
+}
+
+/* Corte del Hero en celular, como en el bosquejo (700 px). */
+@media (max-width: 700px) {
+  :root {
+    --hero-arriba: 104px;
+    --hero-abajo: 64px;
+    --hero-titulo: clamp(48px, 11vw, 52px);
+    --hero-presentacion: 16.5px;
+  }
 }
 
 @media (max-width: 760px) {
   :root {
     --sec-pad: 56px;
-    --alto-inicio: 560px;
     --alto-chico: 320px;
     --alto-medio: 480px;
     --alto-grande: 560px;

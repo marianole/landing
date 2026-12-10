@@ -79,6 +79,15 @@
   }
 }
 
+/* Corte de celular del Hero (700 px): los botones se apilan y ocupan todo el ancho. */
+@media (max-width: 700px) {
+  .completoEnCelular {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .boton::before,
   .flecha {
