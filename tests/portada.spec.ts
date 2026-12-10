@@ -85,6 +85,31 @@ test.describe("portada", () => {
     await expect(page.locator("#inicio [aria-live='polite']")).toHaveText("");
   });
 
+  test("Conocenos se ve y los puntos cambian la escena", async ({ page }) => {
+    const seccion = page.locator("#conocenos");
+    await expect(seccion.getByRole("heading", { level: 2, name: /^Somos/ })).toBeVisible();
+    await expect(seccion.getByText("Te escuchamos", { exact: true })).toBeVisible();
+    const punto = seccion.getByRole("button", { name: "Ver escena 2: Trabajamos en equipo" });
+    await punto.click();
+    await expect(punto).toHaveAttribute("aria-pressed", "true");
+    // Las escenas inactivas quedan ocultas para lectores (y transparentes en pantalla).
+    await expect(
+      seccion.locator("[aria-hidden='false']", { hasText: "Trabajamos en equipo" }),
+    ).toHaveCount(1);
+    await expect(seccion.locator("[aria-hidden='true']", { hasText: "Te escuchamos" })).toHaveCount(
+      1,
+    );
+  });
+
+  test("con movimiento reducido las escenas de Conocenos no pasan solas", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const primero = page.getByRole("button", { name: "Ver escena 1: Te escuchamos" });
+    await expect(primero).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(4000);
+    await expect(primero).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("muestra las siete secciones en orden", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodos) => nodos.map((n) => n.id));
     expect(ids).toEqual(ordenEsperado);

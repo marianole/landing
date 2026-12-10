@@ -4,7 +4,7 @@ import estilos from "./Seccion.module.css";
 export type TonoSeccion = "crema" | "blanco" | "violeta" | "tinta" | "lima-suave" | "lima";
 export type FranjaSeccion = "lima" | "violeta" | "tinta";
 export type AltoSeccion = "chico" | "medio" | "grande" | "extra";
-export type RellenoSeccion = "normal" | "hero";
+export type RellenoSeccion = "normal" | "hero" | "gigante";
 
 type Props = {
   id: string;
@@ -15,7 +15,10 @@ type Props = {
   franja?: FranjaSeccion;
   /** Altura mínima, parecida a la del bosquejo. */
   alto?: AltoSeccion;
-  /** "hero" deja lugar arriba para el encabezado fijo, con el relleno del bosquejo. */
+  /**
+   * "hero" deja lugar arriba para el encabezado fijo, con el relleno del bosquejo.
+   * "gigante" achica el relleno de arriba: la palabra gigante de fondo ocupa ese lugar.
+   */
   relleno?: RellenoSeccion;
   children?: ReactNode;
 };
@@ -26,7 +29,7 @@ export function Seccion({ id, etiqueta, tono, franja, alto, relleno = "normal", 
     estilos[`tono-${tono}`],
     franja ? estilos[`franja-${franja}`] : undefined,
     alto ? estilos[`alto-${alto}`] : undefined,
-    relleno === "hero" ? estilos["relleno-hero"] : undefined,
+    relleno === "normal" ? undefined : estilos[`relleno-${relleno}`],
   ]
     .filter(Boolean)
     .join(" ");

@@ -100,15 +100,83 @@
   --mascota-corazon: #ff5c8a;
   --mascota-brillo: #ffd84d;
   --mascota-brillo-halo: 0 0 8px color-mix(in srgb, var(--blanco) 80%, transparent);
+
+  /* Secciones con palabra gigante de fondo (bosquejo v31) */
+  --gigante-arriba: 16px;
+  /* Ancho de "CONOCENOS" en Barlow 900, en em: con esto la palabra ocupa el ancho del contenido. */
+  --gigante-proporcion: 5.32;
+  /* Dónde empieza el contenido, medido sobre la palabra (el 58 % de su alto en compu). */
+  --gigante-solape: -0.336em;
+  --seccion-barra-ancho: 72px;
+  --seccion-barra-alto: 6px;
+  --seccion-barra-arriba: 14px;
+  --seccion-barra-radio: 4px;
+  --seccion-subtitulo: clamp(22px, 2.2vw, 32px);
+  --seccion-subtitulo-arriba: 12px;
+  --seccion-bajada: clamp(17px, 1.35vw, 20px);
+  --seccion-bajada-arriba: 10px;
+  --seccion-bajada-max: 560px;
+
+  /* Conocenos */
+  --conocenos-titulo: clamp(56px, 8vw, 124px);
+  /* Cuánto puede pasarse el título de su columna, como en el bosquejo. */
+  --conocenos-titulo-desborde: 110px;
+  --conocenos-separacion: 48px;
+  --conocenos-historia-arriba: -24px;
+  --historia-alto: 340px;
+  --historia-mascota: 300px;
+  --historia-circulo: 300px;
+  --historia-mascota-sombra: drop-shadow(
+    0 26px 24px color-mix(in srgb, var(--tinta) 28%, transparent)
+  );
+  --historia-mascota-corrida: -40px;
+  --historia-globo-ancho: 220px;
+  --historia-globo-relleno: 16px 20px;
+  --historia-globo-radio: 22px 22px 22px 6px;
+  --historia-globo-radio-izquierda: 22px 22px 6px 22px;
+  --historia-globo-sombra: 8px 8px 0 var(--lima);
+  --historia-globo-afuera: -34px;
+  --historia-globo-separacion: 4px;
+  --historia-globo-titulo: clamp(20px, 2.1vw, 26px);
+  --historia-globo-texto: 16px;
+  --historia-punto: 10px;
+  --historia-punto-activo: 30px;
+  --historia-puntos-abajo: 6px;
 }
 
-/* Corte del Hero en celular, como en el bosquejo (700 px). */
+/* Cortes de la historia de Conocenos, como en el bosquejo (980 y 600 px). */
+@media (max-width: 980px) {
+  :root {
+    --conocenos-historia-arriba: 0px;
+    --historia-alto: 330px;
+    --historia-mascota: 260px;
+    --historia-circulo: 270px;
+    --historia-globo-afuera: 0px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --historia-alto: 300px;
+    --historia-mascota: 220px;
+    --historia-circulo: 220px;
+    --historia-globo-ancho: 200px;
+    --historia-globo-relleno: 12px 14px;
+  }
+}
+
+/* Corte de celular del Hero y de las secciones, como en el bosquejo (700 px). */
 @media (max-width: 700px) {
   :root {
     --hero-arriba: 104px;
     --hero-abajo: 64px;
     --hero-titulo: clamp(48px, 11vw, 52px);
     --hero-presentacion: 16.5px;
+    /* Palabra gigante en celular: más abajo y el contenido arranca debajo de ella. */
+    --gigante-arriba: 22px;
+    --gigante-solape: calc(0.04em + 18px);
+    --conocenos-titulo: clamp(48px, 14vw, 64px);
+    --seccion-bajada: 16.5px;
   }
 }
 

@@ -1,0 +1,195 @@
+/* Sección Conocenos, como en el bosquejo v31. */
+
+/* El contenedor mide el ancho del contenido: la palabra gigante lo ocupa entero. */
+.raiz {
+  container-type: inline-size;
+}
+
+/*
+ * Palabra gigante de fondo. El tamaño sale del ancho (sin JavaScript), así su lugar
+ * queda reservado desde el inicio.
+ */
+.gigante {
+  margin-bottom: var(--gigante-solape);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+  font-weight: 900;
+  font-size: calc(100cqi / var(--gigante-proporcion));
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.letra {
+  display: inline-block;
+}
+
+.grilla {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--conocenos-separacion);
+  align-items: start;
+}
+
+.titulo {
+  font-weight: 700;
+  font-size: var(--conocenos-titulo);
+  line-height: 0.95;
+  text-wrap: balance;
+  /*
+   * Excepción aprobada a diseno.md: como en el bosquejo, "Somos XXXX." va en una
+   * línea en compu aunque se pase un poco de su columna. Un nombre más largo
+   * pasa a la línea siguiente en vez de cortarse.
+   */
+  width: max-content;
+  max-width: calc(100% + var(--conocenos-titulo-desborde));
+}
+
+.titulo::after {
+  content: "";
+  display: block;
+  width: var(--seccion-barra-ancho);
+  height: var(--seccion-barra-alto);
+  margin-top: var(--seccion-barra-arriba);
+  border-radius: var(--seccion-barra-radio);
+  background: var(--lima);
+}
+
+/*
+ * "Somos" cosido: Hilo Regular con la costura de Hilo Puntada encima, en lima.
+ * Excepción aprobada a diseno.md: Hilo Puntada en un título de menos de 96 px.
+ */
+.cosido {
+  position: relative;
+  display: inline-block;
+  font-weight: 400;
+}
+
+.cosido::after {
+  content: attr(data-t);
+  content: attr(data-t) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--lima);
+  font-family: var(--fuente-puntada);
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.subtitulo {
+  margin-top: var(--seccion-subtitulo-arriba);
+  font-weight: 800;
+  font-size: var(--seccion-subtitulo);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sinCorte {
+  white-space: nowrap;
+}
+
+.destacado {
+  position: relative;
+  display: inline-block;
+  color: var(--lima);
+  font-style: normal;
+}
+
+.subrayado {
+  position: absolute;
+  bottom: -0.22em;
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  height: 0.38em;
+  overflow: visible;
+}
+
+.subrayado path {
+  fill: none;
+  stroke: var(--lima);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+}
+
+.bajada {
+  max-width: var(--seccion-bajada-max);
+  margin-top: var(--seccion-bajada-arriba);
+  color: var(--lavanda);
+  font-size: var(--seccion-bajada);
+  line-height: 1.55;
+}
+
+.historia {
+  margin-top: var(--conocenos-historia-arriba);
+}
+
+/*
+ * Entradas al aparecer. Todo se ve desde el inicio: solo se esconde cuando el JavaScript
+ * marca data-entrada="espera", y vuelve con "vista".
+ * Excepción aprobada a diseno.md: las letras de la palabra gigante caen con rebote.
+ */
+.raiz[data-entrada="espera"] .letra {
+  opacity: 0;
+  transform: translateY(-110%) rotate(-8deg);
+}
+
+.raiz[data-entrada="vista"] .letra {
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1.25, 0.36, 1) calc(var(--i) * 60ms),
+    opacity 0.6s ease calc(var(--i) * 60ms);
+}
+
+.raiz[data-entrada="espera"] .entra {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.raiz[data-entrada="vista"] .entra {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--retraso, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--retraso, 0s);
+}
+
+.retraso1 {
+  --retraso: 0.1s;
+}
+
+.retraso2 {
+  --retraso: 0.2s;
+}
+
+.raiz[data-entrada="espera"] .subrayado path {
+  stroke-dashoffset: 420;
+}
+
+.raiz[data-entrada="vista"] .subrayado path {
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.5s;
+}
+
+@media (max-width: 980px) {
+  .grilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .titulo {
+    max-width: 100%;
+  }
+}
+
+/* En celular la costura se empasta: queda solo la letra, como en el bosquejo. */
+@media (max-width: 700px) {
+  .cosido::after {
+    display: none;
+  }
+}
