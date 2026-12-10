@@ -23,6 +23,7 @@ import datetime
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -32,6 +33,8 @@ SKILL_PATH = os.path.join(PLUGIN, "skills", "tarea", "SKILL.md")
 STATE_REL = ".claude/task-state.json"
 SCRIPT_REL = "plugins/guia-web/scripts/task_state.py"
 COMMIT_RE = re.compile(r"\b(git(\s+-[cC]\s+\S+)*\s+commit|gh\s+pr\s+create)\b")
+PR_BASE_RE = re.compile(r"\bgh\s+pr\s+(create|edit)\b")
+PR_BASE = "main"
 
 
 # ---------- helpers ----------
@@ -378,6 +381,152 @@ def block(msg):
     return 2
 
 
+HEREDOC_OP_RE = re.compile(r"<<(-?)[ \t]*(['\"]?)([A-Za-z_]\w*)\2")
+BASE_MENTION_RE = re.compile(r"--base\b|(?<![\w-])-B")
+BASE_VALUE_RE = re.compile(r"(?:--base(?:=|\s+)|(?<![\w-])-B=?\s*)['\"]?([^\s'\"]*)")
+
+
+def strip_heredocs(text):
+    """Drop heredoc bodies (their text is input, not arguments).
+
+    A `<<` only counts as a heredoc outside quotes (inside `$(...)` or backticks
+    it counts again, as in the shell). If a delimiter never closes, nothing is
+    dropped, so the whole text is still analyzed.
+    """
+    out, stack, pending = [], [], []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        top = stack[-1] if stack else None
+        if top == "'":
+            if c == "'":
+                stack.pop()
+            out.append(c)
+            i += 1
+            continue
+        if c == "\\" and i + 1 < n:
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        if text.startswith("$(", i):
+            stack.append("(")
+            out.append("$(")
+            i += 2
+            continue
+        if top == '"':
+            if c == '"':
+                stack.pop()
+            elif c == "`":
+                stack.append("`")
+            out.append(c)
+            i += 1
+            continue
+        # unquoted: top level, a subshell, `$(...)` or backticks
+        if c in "'\"":
+            stack.append(c)
+        elif c == "(":
+            stack.append("(")
+        elif c == ")" and top == "(":
+            stack.pop()
+        elif c == "`":
+            if top == "`":
+                stack.pop()
+            else:
+                stack.append("`")
+        elif text.startswith("<<", i) and not text.startswith("<<<", i) and (i == 0 or text[i - 1] != "<"):
+            m = HEREDOC_OP_RE.match(text, i)
+            if m:
+                pending.append(m.group(3))
+                out.append(m.group(0))
+                i = m.end()
+                continue
+        elif c == "\n" and pending:
+            j, closed = i + 1, True
+            for delim in pending:
+                end = re.compile(r"^[ \t]*%s[ \t]*$" % re.escape(delim), re.M).search(text, j)
+                if not end:
+                    closed = False
+                    break
+                j = end.end()
+            pending = []
+            out.append(c)
+            i = j if closed else i + 1
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def pr_calls(text):
+    """Each `gh pr create|edit` in text as (subcommand, [--base/-B values]).
+
+    Expects text already prepared by pr_base_blocked (line continuations
+    joined, heredoc bodies dropped). Tokenizes like a shell, quotes respected,
+    so a --title that mentions "--base main" does not count. Only a bare `gh`
+    token is recognized. Returns None if the text cannot be tokenized.
+    """
+    try:
+        lex = shlex.shlex(text, posix=True, punctuation_chars=";&|()<>")
+        lex.whitespace_split = True
+        tokens = list(lex)
+    except ValueError:
+        return None
+    out = []
+    i = 0
+    while i < len(tokens) - 2:
+        if tokens[i:i + 2] == ["gh", "pr"] and tokens[i + 2] in ("create", "edit"):
+            sub, bases = tokens[i + 2], []
+            j = i + 3
+            while j < len(tokens) and not set(tokens[j]) <= set(";&|()<>"):
+                t = tokens[j]
+                if t in ("--base", "-B"):
+                    bases.append(tokens[j + 1] if j + 1 < len(tokens) else "")
+                    j += 1
+                elif t.startswith("--base="):
+                    bases.append(t[len("--base="):])
+                elif t.startswith("-B") and len(t) > 2:
+                    bases.append(t[2:].lstrip("="))
+                j += 1
+            out.append((sub, bases))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def pr_base_blocked(cmd):
+    """True if a `gh pr create` lacks --base main, or a `gh pr edit` moves the base off main.
+
+    Fails closed: if the command cannot be tokenized, it only passes when the
+    whole text has a single base mention, it is main and nothing between the
+    subcommand and it could open a quote or end the call (or, for an edit, when
+    there is no base mention at all). It also blocks when the text mentions more
+    `gh pr create|edit` than the calls it recognizes (a path like /usr/bin/gh,
+    backticks, a mention inside quotes...).
+    """
+    text = strip_heredocs(cmd.replace("\\\n", " "))
+    calls = pr_calls(text)
+    if calls is None:
+        mentions = list(BASE_MENTION_RE.finditer(text))
+        if not mentions:
+            return bool(re.search(r"\bgh\s+pr\s+create\b", text))
+        if len(mentions) != 1 or BASE_VALUE_RE.findall(text) != [PR_BASE]:
+            return True
+        calls_before = [m for m in PR_BASE_RE.finditer(text) if m.end() <= mentions[0].start()]
+        if len(calls_before) != 1:
+            return True
+        between = text[calls_before[0].end():mentions[0].start()]
+        return bool(re.search(r"['\"`;&|()<>\n$]", between))
+    if not calls or len(calls) != len(PR_BASE_RE.findall(text)):
+        return True  # a mention that is not a recognized call: be safe
+    for sub, bases in calls:
+        if any(b != PR_BASE for b in bases):
+            return True
+        if sub == "create" and not bases:
+            return True
+    return False
+
+
 def cmd_guard(_root, graph, _args):
     try:
         data = json.load(sys.stdin)
@@ -394,6 +543,9 @@ def cmd_guard(_root, graph, _args):
             return 0
         if "task-state.json" in cmd and "task_state.py" not in cmd:
             return block("el estado del pedido solo se cambia con %s." % SCRIPT_REL)
+        if PR_BASE_RE.search(cmd) and pr_base_blocked(cmd):
+            return block("las propuestas de cambio van siempre contra main: usá `gh pr create --base main` "
+                         "(desde una rama que sale de origin/main, sin encadenar PRs) y no cambies la base a otra rama.")
         if COMMIT_RE.search(cmd):
             st = load_state(root)
             if not active(st):

@@ -26,16 +26,17 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
 - **Grafo estricto:** el grafo está en `graph.json` (nodos, saltos permitidos y reglas), y el pedido en curso en `.claude/task-state.json`, que no se sube. Solo lo cambia `scripts/task_state.py`. El hook `task_state.py guard` hace cumplir el grafo:
   - no se editan archivos fuera de ④ Construir ni en `main`;
   - commit y PR solo en ⑥ Entregar, con el auditor en ✔;
+  - el PR va siempre contra `main` (`--base main`), y no se le cambia la base a otra rama con `gh pr edit`; la rama sale de `origin/main` actualizado, no se encadenan PRs y se borra después del merge;
   - el estado no se toca a mano.
 
   El script también rechaza los saltos que no están en el grafo, el paso a ④ sin OK en un pedido grande, el paso a ⑥ sin verificación en ✔ y más de 3 vueltas de ⑤ a ④. Con cada mensaje, Claude recibe en qué fase está el pedido. El CI (`.github/workflows/graph.yml`) revisa que `graph.json` sea válido y coincida con el diagrama de `skills/tarea/SKILL.md`.
 
-  **Límite:** el hook ve las ediciones de Claude, pero no todo lo que un comando de terminal escribe en archivos. Por eso el auditor también compara los cambios con el plan, y el PR lo revisa una persona.
+  **Límite:** el hook ve las ediciones de Claude, pero no todo lo que un comando de terminal escribe en archivos. Por eso el auditor también compara los cambios con el plan, y el PR lo revisa una persona. Además, el hook busca `git commit` y `gh pr create|edit` en el texto del comando, así que también bloquea cuando aparecen entre comillas dentro de otro comando (por ejemplo, en un `echo`); si pasa, se escribe ese texto en un archivo aparte.
 - **Agentes (`agents/`):** las fases 2, 4 y 5 las hace un agente aparte, que trabaja en su propio contexto y devuelve solo un resumen. Así la conversación principal no se llena de archivos leídos ni de logs.
   - `explorador` (fase 2): solo lee y devuelve qué reusar y qué reglas aplican.
-  - `constructor` (fase 4): implementa el plan aprobado en una rama. No commitea.
+  - `constructor` (fase 4): implementa el plan aprobado en una rama que sale de `origin/main`. Las imágenes del bosquejo las mueve a `public/img/` (no las copia). No commitea.
   - `verificador` (fase 5): corre los chequeos y devuelve una tabla ✔/✘. No arregla.
-  - `phase-auditor` (fase 6, antes del commit): revisa que el recorrido respete el grafo, que estén los OK y que los cambios coincidan con el plan. Registra el veredicto; sin ✔ no hay commit.
+  - `phase-auditor` (fase 6, antes del commit): revisa que el recorrido respete el grafo, que estén los OK, que la rama salga de `origin/main` sin commits de otras ramas y que los cambios coincidan con el plan. Registra el veredicto; sin ✔ no hay commit.
 
   Los cuatro usan Opus (`model: opus` en cada archivo de `agents/`).
 
