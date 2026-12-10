@@ -26,6 +26,65 @@ test.describe("portada", () => {
     await expect(page.locator("h1")).toHaveCount(1);
   });
 
+  test("el título principal tiene el texto completo", async ({ page }) => {
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Hacemos la web de tu negocio" }),
+    ).toBeVisible();
+  });
+
+  for (const ancho of [1390, 1440, 1920]) {
+    test(`en ${ancho} px el título no se monta sobre la mascota`, async ({ page }, info) => {
+      test.skip(info.project.name !== "escritorio", "Se mide en escritorio");
+      await page.setViewportSize({ width: ancho, height: 1000 });
+      const medidas = await page.evaluate(() => {
+        const titulo = document.querySelector("h1");
+        const escenario = document.querySelector("#inicio button")?.parentElement;
+        if (!titulo || !escenario) return null;
+        // Mide el texto visible (no la caja del H1 ni la copia para lectores) y la reserva de
+        // la frase más larga de la palabra que cambia.
+        const bordes: number[] = [];
+        const recorrido = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT);
+        for (let nodo = recorrido.nextNode(); nodo; nodo = recorrido.nextNode()) {
+          if (nodo.parentElement?.closest(".solo-lectores")) continue;
+          const rango = document.createRange();
+          rango.selectNodeContents(nodo);
+          bordes.push(rango.getBoundingClientRect().right);
+        }
+        titulo.querySelectorAll("[data-frase]").forEach((reserva) => {
+          bordes.push(reserva.getBoundingClientRect().right);
+        });
+        return {
+          finTexto: Math.max(...bordes),
+          finColumna: titulo.getBoundingClientRect().right,
+          inicioEscenario: escenario.getBoundingClientRect().left,
+        };
+      });
+      if (!medidas) throw new Error("Falta el título o la mascota del Hero");
+      expect(medidas.finTexto).toBeLessThanOrEqual(medidas.finColumna);
+      expect(medidas.finTexto).toBeLessThanOrEqual(medidas.inicioEscenario);
+    });
+  }
+
+  test("con movimiento reducido la palabra del título no cambia", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const palabra = page.locator("h1 [aria-hidden='true']").last();
+    await expect(palabra).toHaveText("tu negocio.");
+    await page.waitForTimeout(2500);
+    await expect(palabra).toHaveText("tu negocio.");
+  });
+
+  test("la mascota se activa con teclado", async ({ page }) => {
+    const mascota = page.getByRole("button", { name: /nuestro peluche con bufanda/ });
+    await mascota.focus();
+    await expect(mascota).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText(/Holaaa/);
+    await page.keyboard.press("Space");
+    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText("");
+  });
+
   test("muestra las siete secciones en orden", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodos) => nodos.map((n) => n.id));
     expect(ids).toEqual(ordenEsperado);

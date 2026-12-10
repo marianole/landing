@@ -1,0 +1,234 @@
+/* Mascota del Hero: copia del bosquejo v31, excepción aprobada por Mariano. */
+
+/* El ancho lo pone quien la usa (en el Hero, --hero-escenario). */
+.escenario {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.circulo {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: var(--violeta);
+}
+
+.mascota {
+  position: absolute;
+  inset: 4% 4% 0;
+  z-index: 1;
+  width: 92%;
+  height: 96%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mascota-foco-radio);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% 100%;
+  filter: var(--mascota-sombra);
+  animation: flota 5s ease-in-out infinite;
+}
+
+.mascota:focus-visible {
+  outline-offset: var(--mascota-foco-separacion);
+}
+
+.imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Las poses de risa se alternan; con opacidad la imagen principal sigue dando el nombre al botón. */
+.oculta {
+  opacity: 0;
+}
+
+.mimo {
+  animation: mimo 1s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.saludo {
+  animation: saludo 1.7s ease-in-out;
+}
+
+.globo {
+  position: absolute;
+  top: 4%;
+  left: -6%;
+  z-index: 6;
+  padding: var(--mascota-globo-relleno);
+  border: var(--mascota-borde) solid var(--tinta);
+  border-radius: var(--mascota-globo-radio);
+  background: var(--blanco);
+  box-shadow: var(--mascota-globo-sombra);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: var(--mascota-globo-texto);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6) translateY(10px);
+  transition:
+    opacity 250ms,
+    transform 400ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.globoVisible {
+  opacity: 1;
+  transform: none;
+}
+
+.manito {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  z-index: 6;
+  font-size: var(--mascota-manito);
+  line-height: 1;
+  opacity: 0;
+  transform-origin: 70% 80%;
+  pointer-events: none;
+  animation: manito 1.7s ease-in-out;
+}
+
+.particula {
+  position: absolute;
+  z-index: 6;
+  color: var(--mascota-corazon);
+  font-size: var(--mascota-corazon-tamano);
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: sube 1.4s ease-out forwards;
+}
+
+.brillo {
+  font-size: var(--mascota-brillo-tamano);
+  text-shadow: var(--mascota-brillo-halo);
+  animation: estalla 1.2s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes flota {
+  50% {
+    transform: translateY(var(--mascota-flota)) rotate(-1.5deg);
+  }
+}
+
+@keyframes mimo {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: scale(1.08, 0.9) translateY(6px);
+  }
+  38% {
+    transform: scale(0.94, 1.08) translateY(-26px) rotate(-6deg);
+  }
+  58% {
+    transform: scale(1.03, 0.97) translateY(0) rotate(4deg);
+  }
+  76% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes saludo {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(-5deg);
+  }
+  30% {
+    transform: rotate(5deg) translateY(-6px);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(4deg) translateY(-4px);
+  }
+  78% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes manito {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1) rotate(-14deg);
+  }
+  28% {
+    transform: rotate(18deg);
+  }
+  44% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(18deg);
+  }
+  78% {
+    opacity: 1;
+    transform: rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes sube {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--dx), -30px) scale(1.1);
+  }
+  100% {
+    transform: translate(calc(var(--dx) * 1.8), -150px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes estalla {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascota,
+  .mimo,
+  .saludo,
+  .manito,
+  .particula {
+    animation: none;
+  }
+
+  .globo {
+    transform: none;
+    transition: none;
+  }
+}
