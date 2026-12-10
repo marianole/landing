@@ -75,3 +75,8 @@
   padding-top: var(--hero-arriba);
   padding-bottom: var(--hero-abajo);
 }
+
+/* Relleno de las secciones con palabra gigante: arriba solo el aire hasta la palabra. */
+.relleno-gigante {
+  padding-top: var(--gigante-arriba);
+}
