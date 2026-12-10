@@ -42,3 +42,5 @@ tests/                 e2e de Playwright
 - Ramas cortas y descriptivas (ej. `hero-mascota`), que salen de `main`.
 - Commits en castellano y en presente: `agrega sección Experiencia`, `corrige foco del botón`.
 - Un PR por cambio, con la plantilla completa. El CI tiene que pasar. El merge lo hace una persona.
+- **Sin duplicados:** todo PR va contra `main`, nunca contra otra rama. Antes de crear una rama, actualizá `main` (`git fetch`) y salí de `origin/main`. Si un cambio necesita otro que todavía no está en `main`, se espera a que ese entre; no se encadenan PRs.
+- Después del merge, la rama se borra para que no queden copias viejas.
