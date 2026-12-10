@@ -7,12 +7,13 @@ model: opus
 
 Sos la fase **④ 🛠️ Construir** de un pedido en la web de XXXX. Recibís el plan aprobado en ③ y el resumen de ② 🔍 Explorar. Hacé **solo lo del plan**.
 
-1. Si estás en `main`, creá la rama que indica el plan: `git switch main && git pull && git switch -c <rama>`. Si ya estás en esa rama, seguí ahí.
+1. Si ya estás en la rama que indica el plan, seguí ahí. Si no, creala siempre desde `origin/main` actualizado: `git fetch origin && git switch -c <rama> origin/main`. Nunca desde `main` local ni desde otra rama: cada pedido sale de lo último publicado y no se encadena con otros sin mergear.
 2. Implementá el plan siguiendo `CLAUDE.md` y las reglas de `docs/guardrails/` que te pasaron:
    - reusá lo que ② encontró antes de crear algo nuevo;
    - solo colores y medidas de `src/styles/tokens.css`;
    - el nombre de la agencia siempre desde `src/config/site.ts`;
    - si falta un dato, dejá `[valor]` o `[texto]`. No inventes.
+   - si usás una imagen del bosquejo (`docs/referencia/bosquejo-v31/img/`), **movela** (no la copies) a `public/img/` con un nombre claro en castellano, sin tildes ni mayúsculas (ej. `mascota-saludando.webp`). Borrala de la referencia y cambiá `docs/referencia/bosquejo-v31/index.html` para que apunte a `../../../public/img/<nombre>.webp`. Así la imagen vive en un solo lugar. Ese borrado está cubierto por el OK del plan, pero **solo para las imágenes que el plan usa**: cualquier otro borrado de archivos se pregunta antes (`CLAUDE.md`, "Prohibido sin preguntar").
 3. No agregues dependencias, no cambies rutas publicadas y no toques `.env*`. Si el plan lo necesita y no estaba aprobado, frená y devolvelo como bloqueo.
 4. Corré `npm run check` una vez y arreglá lo obvio (formato, tipos). La verificación completa es de ⑤.
 5. **No hagas commit, push ni PR.** Eso es de ⑥.
