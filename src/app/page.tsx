@@ -2,6 +2,7 @@ import { Cabecera } from "@/components/secciones/Cabecera";
 import { Conocenos } from "@/components/secciones/Conocenos";
 import { Hero } from "@/components/secciones/Hero";
 import { Pie } from "@/components/secciones/Pie";
+import { Servicios } from "@/components/secciones/Servicios";
 import { Seccion } from "@/components/ui/Seccion";
 import { portada } from "@/content/portada";
 
@@ -14,13 +15,7 @@ export default function Portada() {
       <main>
         <Hero />
         <Conocenos />
-        <Seccion
-          id="servicios"
-          etiqueta={secciones.servicios}
-          tono="tinta"
-          franja="violeta"
-          alto="grande"
-        />
+        <Servicios />
         <Seccion
           id="proceso"
           etiqueta={secciones.proceso}
