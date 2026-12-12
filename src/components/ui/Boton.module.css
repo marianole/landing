@@ -66,6 +66,32 @@
   height: var(--boton-flecha-chica);
 }
 
+/* Botón de las tarjetas de Servicios: más compacto, el texto siempre visible. */
+.tarjeta {
+  gap: var(--boton-separacion-tarjeta);
+  padding: var(--boton-relleno-tarjeta);
+  font-size: var(--nav-texto);
+}
+
+.tarjeta .flecha {
+  width: var(--boton-flecha-tarjeta);
+  height: var(--boton-flecha-tarjeta);
+}
+
+.tarjeta .flecha svg {
+  width: var(--boton-icono-tarjeta);
+  height: var(--boton-icono-tarjeta);
+}
+
+/* Variante tinta (sobre lima): al pasar el mouse sube el violeta. */
+.tinta {
+  background: var(--tinta);
+}
+
+.tinta::before {
+  background: var(--violeta);
+}
+
 /* El corte va como número: las variables CSS no sirven dentro de @media. */
 @media (max-width: 600px) {
   .chico {

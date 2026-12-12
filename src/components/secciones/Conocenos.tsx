@@ -1,5 +1,7 @@
-import type { CSSProperties } from "react";
+import { Cosido } from "@/components/ui/Cosido";
+import { PalabraGigante } from "@/components/ui/PalabraGigante";
 import { Seccion } from "@/components/ui/Seccion";
+import { TituloConBarra } from "@/components/ui/TituloConBarra";
 import { conocenos } from "@/content/conocenos";
 import { portada } from "@/content/portada";
 import estilos from "./Conocenos.module.css";
@@ -21,25 +23,12 @@ export function Conocenos() {
       relleno="gigante"
     >
       <EntradaAlVer className={estilos.raiz}>
-        <div className={estilos.gigante} aria-hidden="true">
-          {Array.from(conocenos.fondo).map((letra, i) => (
-            <span
-              key={`${letra}-${i}`}
-              className={estilos.letra}
-              style={{ "--i": i } as CSSProperties}
-            >
-              {letra}
-            </span>
-          ))}
-        </div>
+        <PalabraGigante texto={conocenos.fondo} tono="blanco" />
         <div className={estilos.grilla}>
           <div>
-            <h2 className={[estilos.titulo, estilos.entra].join(" ")}>
-              <span className={estilos.cosido} data-t={titulo.cosido}>
-                {titulo.cosido}
-              </span>{" "}
-              {titulo.resto}
-            </h2>
+            <TituloConBarra className={[estilos.titulo, estilos.entra].join(" ")}>
+              <Cosido texto={titulo.cosido} hilo="lima" /> {titulo.resto}
+            </TituloConBarra>
             <p className={[estilos.subtitulo, estilos.entra, estilos.retraso1].join(" ")}>
               {subtitulo.comienzo}{" "}
               <span className={estilos.sinCorte}>

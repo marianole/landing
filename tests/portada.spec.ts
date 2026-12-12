@@ -110,6 +110,49 @@ test.describe("portada", () => {
     await expect(primero).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("Servicios muestra su título y tres tarjetas que llevan a Contacto", async ({ page }) => {
+    const seccion = page.locator("#servicios");
+    await expect(
+      seccion.getByRole("heading", { level: 2, name: "Qué podemos hacer por tu marca." }),
+    ).toBeVisible();
+    await expect(seccion.locator("h2")).toHaveCount(1);
+    const tarjetas = seccion.locator("article");
+    await expect(tarjetas).toHaveCount(3);
+    for (const tarjeta of await tarjetas.all()) {
+      await expect(tarjeta.getByRole("heading", { level: 3 })).toBeVisible();
+    }
+    const enlaces = seccion.getByRole("link");
+    await expect(enlaces).toHaveCount(3);
+    for (const enlace of await enlaces.all()) {
+      await expect(enlace).toHaveAttribute("href", "#contacto");
+    }
+  });
+
+  test("los botones de Servicios se alcanzan con teclado", async ({ page }) => {
+    const nombres = ["Quiero mi web", "Quiero renovarla", "Quiero que la cuiden"];
+    const primero = page.locator("#servicios").getByRole("link", { name: nombres[0] });
+    await primero.focus();
+    await expect(primero).toBeFocused();
+    for (const nombre of nombres.slice(1)) {
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#servicios").getByRole("link", { name: nombre })).toBeFocused();
+    }
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#contacto$/);
+  });
+
+  test("con movimiento reducido Servicios se ve completo", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const seccion = page.locator("#servicios");
+    await seccion.scrollIntoViewIfNeeded();
+    await expect(seccion.locator("[data-entrada]")).toHaveCount(0);
+    for (const elemento of await seccion.locator("h2, p, article").all()) {
+      await expect(elemento).toBeVisible();
+      await expect(elemento).toHaveCSS("opacity", "1");
+    }
+  });
+
   test("muestra las siete secciones en orden", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodos) => nodos.map((n) => n.id));
     expect(ids).toEqual(ordenEsperado);

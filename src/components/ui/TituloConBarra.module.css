@@ -1,0 +1,9 @@
+.titulo::after {
+  content: "";
+  display: block;
+  width: var(--seccion-barra-ancho);
+  height: var(--seccion-barra-alto);
+  margin-top: var(--seccion-barra-arriba);
+  border-radius: var(--seccion-barra-radio);
+  background: var(--lima);
+}
