@@ -1,0 +1,242 @@
+/* Services section, as in sketch v31. */
+
+/* The container measures the content width: the giant word fills all of it. */
+.root {
+  --giant-ratio: var(--giant-ratio-services);
+  container-type: inline-size;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--services-title-bottom);
+}
+
+.title {
+  color: var(--lime);
+  font-weight: 700;
+  font-size: var(--services-title);
+  line-height: 0.95;
+}
+
+/* Each title word slides up from below, one by one. */
+.word {
+  display: inline-block;
+  padding-bottom: 0.08em;
+  vertical-align: top;
+}
+
+.wordReveal {
+  display: inline-block;
+}
+
+.lead {
+  margin-top: var(--services-lead-top);
+  color: var(--lavender);
+  font-size: var(--section-lead);
+  line-height: 1.55;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--services-gap);
+  align-items: stretch;
+  max-width: var(--services-grid-max);
+  margin-inline: auto;
+}
+
+/*
+ * Approved exception to diseno.md: as in the sketch, a grid of 3 similar tilted cards
+ * that straighten with a bounce on hover or keyboard focus
+ * (with transitions longer than 250 ms).
+ */
+.card {
+  --shadow: var(--lime);
+  --tilt: var(--card-tilt-1);
+  --drop: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  padding: var(--card-padding);
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--card-radius);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--card-shadow) var(--card-shadow) 0 var(--shadow);
+  transform: rotate(var(--tilt)) translateY(var(--drop));
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.3s ease-out;
+}
+
+.card:nth-child(2) {
+  --tilt: var(--card-tilt-2);
+  --drop: var(--card-drop-2);
+}
+
+.card:nth-child(3) {
+  --tilt: var(--card-tilt-3);
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--card-shadow-hover) var(--card-shadow-hover) 0 var(--shadow);
+}
+
+/* With reduced motion they don't lift or straighten: the tilt stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(var(--card-lift));
+  }
+
+  .card:hover .image,
+  .card:focus-within .image {
+    transform: scale(1.06) rotate(-3deg);
+  }
+}
+
+.lime {
+  --shadow: var(--white);
+  background: var(--lime);
+}
+
+.visual {
+  display: grid;
+  place-items: center;
+  height: var(--card-image-height);
+  border-radius: var(--card-image-radius);
+  background: var(--sand);
+}
+
+.lime .visual {
+  background: var(--card-image-lime);
+}
+
+.image {
+  width: auto;
+  height: auto;
+  max-width: 88%;
+  max-height: var(--card-image-max);
+  object-fit: contain;
+  filter: var(--card-image-shadow);
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Approved exception to diseno.md: h3 in Hilo Regular below 32 px, as in sketch v31. */
+.cardTitle {
+  margin-top: var(--card-title-top);
+  font-weight: 400;
+  font-size: var(--card-title);
+  line-height: 1.05;
+}
+
+/* Lime marker behind the highlighted part (white on the lime card). */
+.highlight {
+  --marker: var(--card-highlight);
+  padding: 0 0.08em;
+  background: linear-gradient(
+    transparent 58%,
+    var(--marker) 58%,
+    var(--marker) 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+}
+
+.lime .highlight {
+  --marker: var(--white);
+}
+
+.text {
+  flex: 1;
+  font-size: var(--card-text);
+  line-height: 1.5;
+}
+
+.underline {
+  font-weight: 600;
+  text-decoration: underline var(--card-underline) var(--violet);
+  text-underline-offset: var(--card-underline-offset);
+}
+
+.lime .underline {
+  text-decoration-color: var(--ink);
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: var(--card-button-top);
+}
+
+/*
+ * Reveal on view. Everything is visible from the start: it only hides when JavaScript
+ * sets data-reveal="waiting", and comes back with "visible". The cards use `translate` so
+ * they don't override their tilt.
+ */
+.root[data-reveal="waiting"] .reveal {
+  opacity: 0;
+  translate: 0 var(--card-enter);
+}
+
+.root[data-reveal="visible"] .reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s),
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s),
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.3s ease-out;
+}
+
+.delay1 {
+  --delay: 0.1s;
+}
+
+/* The words rise from below their line; the clip is removed when done. */
+.root[data-reveal="waiting"] .word {
+  clip-path: inset(-0.5em -0.3em 0 -0.3em);
+}
+
+.root[data-reveal="waiting"] .wordReveal {
+  transform: translateY(105%);
+}
+
+.root[data-reveal="visible"] .word {
+  transition: clip-path 0s linear 1.2s;
+}
+
+.root[data-reveal="visible"] .wordReveal {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 70ms);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On mobile the cards are straight and don't move. */
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card,
+  .card:nth-child(n),
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}
+
+/* With reduced motion there is no movement or bounce. */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image,
+  .root[data-reveal="visible"] .reveal {
+    transition: none;
+  }
+}

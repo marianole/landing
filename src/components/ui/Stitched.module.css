@@ -1,0 +1,34 @@
+/* Approved exception to diseno.md: Hilo Puntada on a title under 96 px. */
+.stitched {
+  position: relative;
+  display: inline-block;
+  font-weight: 400;
+}
+
+.stitched::after {
+  content: attr(data-t);
+  content: attr(data-t) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--thread);
+  font-family: var(--font-stitch);
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.thread-lime {
+  --thread: var(--lime);
+}
+
+.thread-sand {
+  --thread: var(--sand);
+}
+
+/* On mobile the stitching gets muddy: only the letter stays, as in the sketch. */
+@media (max-width: 700px) {
+  .stitched::after {
+    display: none;
+  }
+}

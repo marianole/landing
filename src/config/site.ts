@@ -1,25 +1,25 @@
 /**
- * Datos de la agencia. El nombre todavía es provisorio: se usa siempre desde acá.
- * Los valores entre corchetes están pendientes de definir.
+ * Agency details. The name is still provisional: always use it from here.
+ * Values in square brackets are still to be defined.
  */
 export const site = {
-  nombre: "XXXX",
-  dominio: "[dominio]",
+  name: "XXXX",
+  domain: "[dominio]",
   email: "[hola@xxxx.com.ar]",
-  redes: {
+  social: {
     instagram: "[@xxxx]",
   },
-  descripcion:
+  description:
     "Hacemos páginas web y tiendas online a medida para negocios de todo el país, por videollamada.",
 } as const;
 
-/** Dirección base del sitio. Si el dominio todavía no es una URL válida, usa la local. */
-export function urlDelSitio(): URL {
+/** Base URL of the site. If the domain is not a valid URL yet, falls back to localhost. */
+export function siteUrl(): URL {
   try {
-    const url = new URL(site.dominio);
+    const url = new URL(site.domain);
     if (url.protocol === "https:" || url.protocol === "http:") return url;
   } catch {
-    // El dominio todavía es un marcador: se usa la dirección local.
+    // The domain is still a placeholder: use the local address.
   }
   return new URL("http://localhost:3000");
 }

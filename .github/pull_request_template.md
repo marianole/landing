@@ -1,29 +1,33 @@
-## Qué cambia
+## Resumen (castellano simple)
 
-<!-- 2 o 3 líneas en lenguaje simple, para alguien que no programa: qué se ve distinto en la web y qué hay que mirar -->
+<!-- 2 o 3 líneas para alguien que no programa: qué se ve distinto en la web y qué hay que mirar -->
 
-## Verificación
+## What changes
+
+<!-- Technical summary in English: what changed in the code and why -->
+
+## Verification
 
 - [ ] `npm run check`
 - [ ] `npm run test`
 - [ ] `npm run build`
 - [ ] `npm run test:e2e`
 
-## Revisión
+## Review
 
-- [ ] Capturas en 1440 y 390 px adjuntas abajo
-- [ ] Checklist de `diseno.md` cumplido
-- [ ] Checklist de `seo.md` cumplido (si es una página)
-- [ ] Textos según `textos.md`, sin datos inventados
-- [ ] Checklist de `seguridad.md` cumplido (si toca formularios, API, claves o dependencias)
-- [ ] Sin dependencias nuevas (o aprobadas: ¿cuál y por qué?)
+- [ ] Screenshots at 1440 and 390 px attached below
+- [ ] `diseno.md` checklist met
+- [ ] `seo.md` checklist met (if it's a page)
+- [ ] Copy follows `textos.md`, no made-up data
+- [ ] `seguridad.md` checklist met (if it touches forms, API, keys or dependencies)
+- [ ] No new dependencies (or approved: which one and why?)
 
-## Capturas
+## Screenshots
 
-| Escritorio | Celular |
+| Desktop | Mobile |
 |---|---|
 |  |  |
 
-## Pendiente
+## Pending
 
-<!-- lo que apareció y quedó anotado para después -->
+<!-- what came up and was noted for later -->

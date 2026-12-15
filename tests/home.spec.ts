@@ -1,0 +1,217 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const expectedOrder = [
+  "inicio",
+  "conocenos",
+  "servicios",
+  "proceso",
+  "experiencia",
+  "preguntas",
+  "contacto",
+];
+
+/** Scrolls the page without animation and waits for the scroll to settle. */
+async function scrollTo(page: Page, y: number) {
+  await page.evaluate((target) => window.scrollTo({ top: target, behavior: "instant" }), y);
+  await page.waitForFunction((target) => Math.round(window.scrollY) === target, y);
+}
+
+test.describe("home", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("has a single main heading", async ({ page }) => {
+    await expect(page.locator("h1")).toHaveCount(1);
+  });
+
+  test("the main heading has the full text", async ({ page }) => {
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Hacemos la web de tu negocio" }),
+    ).toBeVisible();
+  });
+
+  for (const width of [1390, 1440, 1920]) {
+    test(`at ${width} px the heading does not overlap the mascot`, async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop", "Measured on desktop");
+      await page.setViewportSize({ width, height: 1000 });
+      const measures = await page.evaluate(() => {
+        const heading = document.querySelector("h1");
+        const stage = document.querySelector("#inicio button")?.parentElement;
+        if (!heading || !stage) return null;
+        // Measures the visible text (not the H1 box or the screen-reader copy) and the space
+        // reserved for the longest phrase of the rotating word.
+        const edges: number[] = [];
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement?.closest(".sr-only")) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          edges.push(range.getBoundingClientRect().right);
+        }
+        heading.querySelectorAll("[data-phrase]").forEach((reserve) => {
+          edges.push(reserve.getBoundingClientRect().right);
+        });
+        return {
+          textEnd: Math.max(...edges),
+          columnEnd: heading.getBoundingClientRect().right,
+          stageStart: stage.getBoundingClientRect().left,
+        };
+      });
+      if (!measures) throw new Error("The Hero heading or mascot is missing");
+      expect(measures.textEnd).toBeLessThanOrEqual(measures.columnEnd);
+      expect(measures.textEnd).toBeLessThanOrEqual(measures.stageStart);
+    });
+  }
+
+  test("with reduced motion the heading word does not change", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const word = page.locator("h1 [aria-hidden='true']").last();
+    await expect(word).toHaveText("tu negocio.");
+    await page.waitForTimeout(2500);
+    await expect(word).toHaveText("tu negocio.");
+  });
+
+  test("the mascot can be triggered with the keyboard", async ({ page }) => {
+    const mascot = page.getByRole("button", { name: /nuestro peluche con bufanda/ });
+    await mascot.focus();
+    await expect(mascot).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText(/Holaaa/);
+    await page.keyboard.press("Space");
+    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText("");
+  });
+
+  test("About is visible and the dots change the scene", async ({ page }) => {
+    const section = page.locator("#conocenos");
+    await expect(section.getByRole("heading", { level: 2, name: /^Somos/ })).toBeVisible();
+    await expect(section.getByText("Te escuchamos", { exact: true })).toBeVisible();
+    const dot = section.getByRole("button", { name: "Ver escena 2: Trabajamos en equipo" });
+    await dot.click();
+    await expect(dot).toHaveAttribute("aria-pressed", "true");
+    // Inactive scenes stay hidden from screen readers (and transparent on screen).
+    await expect(
+      section.locator("[aria-hidden='false']", { hasText: "Trabajamos en equipo" }),
+    ).toHaveCount(1);
+    await expect(section.locator("[aria-hidden='true']", { hasText: "Te escuchamos" })).toHaveCount(
+      1,
+    );
+  });
+
+  test("with reduced motion the About scenes do not advance on their own", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const first = page.getByRole("button", { name: "Ver escena 1: Te escuchamos" });
+    await expect(first).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(4000);
+    await expect(first).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("Services shows its heading and three cards that link to Contact", async ({ page }) => {
+    const section = page.locator("#servicios");
+    await expect(
+      section.getByRole("heading", { level: 2, name: "Qué podemos hacer por tu marca." }),
+    ).toBeVisible();
+    await expect(section.locator("h2")).toHaveCount(1);
+    const cards = section.locator("article");
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      await expect(card.getByRole("heading", { level: 3 })).toBeVisible();
+    }
+    const links = section.getByRole("link");
+    await expect(links).toHaveCount(3);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute("href", "#contacto");
+    }
+  });
+
+  test("the Services buttons are reachable with the keyboard", async ({ page }) => {
+    const names = ["Quiero mi web", "Quiero renovarla", "Quiero que la cuiden"];
+    const first = page.locator("#servicios").getByRole("link", { name: names[0] });
+    await first.focus();
+    await expect(first).toBeFocused();
+    for (const name of names.slice(1)) {
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#servicios").getByRole("link", { name })).toBeFocused();
+    }
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#contacto$/);
+  });
+
+  test("with reduced motion Services is fully visible", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const section = page.locator("#servicios");
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.locator("[data-reveal]")).toHaveCount(0);
+    for (const element of await section.locator("h2, p, article").all()) {
+      await expect(element).toBeVisible();
+      await expect(element).toHaveCSS("opacity", "1");
+    }
+  });
+
+  test("shows the seven sections in order", async ({ page }) => {
+    const ids = await page.locator("main > section").evaluateAll((nodes) => nodes.map((n) => n.id));
+    expect(ids).toEqual(expectedOrder);
+  });
+
+  test("the header links point to sections that exist", async ({ page }) => {
+    const targets = await page
+      .locator("header a")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(targets.length).toBeGreaterThan(0);
+    for (const target of targets) {
+      expect(target).toMatch(/^#/);
+      await expect(page.locator(`main ${target}`)).toHaveCount(1);
+    }
+  });
+
+  test("the header button works with the keyboard", async ({ page }) => {
+    const button = page.getByRole("banner").getByRole("link", { name: "Agendá una charla" });
+    await expect(button).toBeVisible();
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#contacto$/);
+  });
+
+  test("the header hides when scrolling down and returns when scrolling up", async ({ page }) => {
+    const header = page.getByRole("banner");
+    const bottomEdge = async () => {
+      const box = await header.boundingBox();
+      return box ? box.y + box.height : Number.POSITIVE_INFINITY;
+    };
+    await scrollTo(page, 400);
+    await scrollTo(page, 900);
+    await expect.poll(bottomEdge).toBeLessThanOrEqual(0);
+    await scrollTo(page, 600);
+    await expect.poll(bottomEdge).toBeGreaterThan(0);
+  });
+
+  test("with reduced motion the header does not hide", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const header = page.getByRole("banner");
+    await scrollTo(page, 400);
+    await scrollTo(page, 900);
+    await expect(header).toBeInViewport();
+    const box = await header.boundingBox();
+    expect(box?.y ?? -1).toBeGreaterThanOrEqual(0);
+  });
+
+  test("has no horizontal scroll", async ({ page }) => {
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflows).toBe(false);
+  });
+
+  test("has no serious accessibility issues", async ({ page }) => {
+    const result = await new AxeBuilder({ page }).analyze();
+    const serious = result.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(serious).toEqual([]);
+  });
+});

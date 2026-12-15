@@ -18,10 +18,10 @@ Las fases que leen mucho o generan mucha salida las hace un **agente propio**, p
 |---|---|---|---|
 | ① 💬 Entender | vos | Confirmá qué quiere y para qué. Si falta un dato (un texto, un precio, una imagen), preguntalo. No lo inventes. | sabés qué hay que hacer |
 | ② 🔍 Explorar | agente `guia-web:explorador` | Pasale el pedido ya entendido. Devuelve qué reusar, la referencia en el bosquejo, las reglas que aplican, los archivos a tocar y lo que falta saber. | tenés su resumen (si hay "Falta saber", preguntalo antes de ③) |
-| ③ 💡 Proponer | vos | Con el resumen de ②, contá en pocas líneas qué vas a hacer, en qué archivos y qué reglas aplican. Si hay más de un camino, mostrá las opciones con tu recomendación. Elegí un nombre de rama corto (ej. `hero-mascota`). | la persona da el OK (ver abajo) |
+| ③ 💡 Proponer | vos | Con el resumen de ②, contá en pocas líneas qué vas a hacer, en qué archivos y qué reglas aplican. Si hay más de un camino, mostrá las opciones con tu recomendación. Elegí un nombre de rama corto y en inglés (ej. `hero-mascot`). | la persona da el OK (ver abajo) |
 | ④ 🛠️ Construir | agente `guia-web:constructor` | Pasale el plan aprobado, la rama y el resumen de ②. Implementa solo eso y devuelve qué cambió y si hubo bloqueos. No commitea. | lo acordado está hecho (si hay bloqueos, llevalos a la persona) |
 | ⑤ ✅ Verificar | agente `guia-web:verificador` | Pasale el pedido, las guías de ② y los cambios de ④. Corre los chequeos y los checklists y devuelve una tabla ✔/✘. No desactives reglas ni pruebas. | todo da ✔ |
-| ⑥ 🎁 Entregar | vos + agente `guia-web:phase-auditor` | Primero el auditor revisa el recorrido y registra su veredicto: sin ✔ no se puede hacer commit. Después, commit y PR con la plantilla, **siempre contra main** (`gh pr create --base main`), sin encadenar PRs. Resumí en 2 o 3 líneas qué cambió, qué tiene que mirar y qué quedó pendiente. | el PR está abierto contra main; **el merge lo hace una persona**, y después se borra la rama (quien mergea, o GitHub si tiene activado el borrado automático) |
+| ⑥ 🎁 Entregar | vos + agente `guia-web:phase-auditor` | Primero el auditor revisa el recorrido y registra su veredicto: sin ✔ no se puede hacer commit. Después, commit y PR con la plantilla, en inglés (commit en imperativo, ej. `add About section`) y con el "Resumen" del PR en castellano simple, **siempre contra main** (`gh pr create --base main`), sin encadenar PRs. Resumí en 2 o 3 líneas qué cambió, qué tiene que mirar y qué quedó pendiente. | el PR está abierto contra main; **el merge lo hace una persona**, y después se borra la rama (quien mergea, o GitHub si tiene activado el borrado automático) |
 
 **Cuándo esperar el OK en ③:**
 - **Arreglo chico** (un texto, un margen, un error claro): decí qué vas a hacer y seguí sin esperar. Las fases se pueden resumir en una línea cada una, y podés hacer ② y ④ vos mismo sin levantar agentes si el cambio es de uno o dos archivos. ⑤ va siempre con el verificador.
@@ -85,7 +85,7 @@ El estado se cambia **solo** con este script, nunca a mano (`S=plugins/guia-web/
 | Cada salto de fase, también los 🔁 | `python3 -I $S move <fase> --reason "<por qué>"` |
 | ③ → ④ en un pedido grande, **solo** con el sí de la persona en el chat | `python3 -I $S move build --approved-by "<nombre>" --reason "<qué aprobó>"` |
 | Termina ⑤ (con la tabla del verificador) | `python3 -I $S verify-result --result pass\|fail --evidence "<una línea>"` |
-| En ⑥, antes del commit | lanzá `guia-web:phase-auditor` con el pedido, el plan y la tabla de ⑤ |
+| En ⑥, antes del commit | lanzá `guia-web:phase-auditor` con el pedido, el plan, la tabla de ⑤, el mensaje de commit y el cuerpo del PR (los dos en inglés, el PR con su resumen en castellano) |
 | Abrir el PR (después del ✔ del auditor) | `gh pr create --base main …`, siempre contra main; sin `--base main` el hook lo bloquea |
 | PR abierto | `python3 -I $S finish --pr <link>` (la rama se borra después del merge: la borra quien mergea, o GitHub si tiene activado el borrado automático) |
 | La persona deja el pedido | `python3 -I $S abandon --reason "<por qué>"` |

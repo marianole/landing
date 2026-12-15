@@ -1,0 +1,5 @@
+.footer {
+  min-height: var(--height-footer);
+  background: var(--ink);
+  color: var(--sand);
+}

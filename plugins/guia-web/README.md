@@ -17,7 +17,7 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
     3. **Proponer** qué va a hacer, con opciones si hay más de un camino. Lo chico sigue directo; lo nuevo o sensible espera tu OK.
     4. **Construir** solo lo acordado, en una rama.
     5. **Verificar** con los chequeos y capturas.
-    6. **Entregar** en un PR con un resumen. El merge lo hacés vos.
+    6. **Entregar** en un PR en inglés, con un resumen en castellano simple. El merge lo hacés vos.
 
     Las fases son de cada pedido, no del proyecto: cada cosa nueva arranca en la 1.
 
@@ -34,9 +34,9 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
   **Límite:** el hook ve las ediciones de Claude, pero no todo lo que un comando de terminal escribe en archivos. Por eso el auditor también compara los cambios con el plan, y el PR lo revisa una persona. Además, el hook busca `git commit` y `gh pr create|edit` en el texto del comando, así que también bloquea cuando aparecen entre comillas dentro de otro comando (por ejemplo, en un `echo`); si pasa, se escribe ese texto en un archivo aparte.
 - **Agentes (`agents/`):** las fases 2, 4 y 5 las hace un agente aparte, que trabaja en su propio contexto y devuelve solo un resumen. Así la conversación principal no se llena de archivos leídos ni de logs.
   - `explorador` (fase 2): solo lee y devuelve qué reusar y qué reglas aplican.
-  - `constructor` (fase 4): implementa el plan aprobado en una rama que sale de `origin/main`. Las imágenes del bosquejo las mueve a `public/img/` (no las copia). No commitea.
+  - `constructor` (fase 4): implementa el plan aprobado en una rama que sale de `origin/main`. Las imágenes del bosquejo las mueve a `public/img/` con nombre en inglés (no las copia). No commitea.
   - `verificador` (fase 5): corre los chequeos y devuelve una tabla ✔/✘. No arregla.
-  - `phase-auditor` (fase 6, antes del commit): revisa que el recorrido respete el grafo, que estén los OK, que la rama salga de `origin/main` sin commits de otras ramas y que los cambios coincidan con el plan. Registra el veredicto; sin ✔ no hay commit.
+  - `phase-auditor` (fase 6, antes del commit): revisa que el recorrido respete el grafo, que estén los OK, que la rama salga de `origin/main` sin commits de otras ramas, que los cambios coincidan con el plan y que commit y PR estén en inglés, con el resumen del PR en castellano. Registra el veredicto; sin ✔ no hay commit.
 
   Los cuatro usan Opus (`model: opus` en cada archivo de `agents/`).
 
@@ -44,6 +44,6 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
   - `guia-diseno`, `guia-seo` y `guia-seguridad`: se activan solas según lo que se toque.
   - `/guia-web:revisar`: se usa a mano.
 
-**Lenguaje:** Claude le habla a la persona sin jerga técnica, porque puede no ser programadora. Las reglas y el glosario están en `docs/guardrails/como-hablar.md`.
+**Lenguaje:** Claude le habla a la persona en castellano y sin jerga técnica, porque puede no ser programadora. Las reglas y el glosario están en `docs/guardrails/como-hablar.md`. El código, las ramas, los commits y los PR van en inglés ("Idioma" en `docs/guardrails/codigo.md`).
 
 Las reglas en sí están en `docs/guardrails/`. Para cambiar el plugin: editar esta carpeta y correr `/reload-plugins` en Claude Code. Para probarlo: `claude plugin validate ./plugins/guia-web`.

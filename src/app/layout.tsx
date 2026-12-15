@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { site, urlDelSitio } from "@/config/site";
-import { barlow, hilo, hiloPuntada } from "./fuentes";
+import { site, siteUrl } from "@/config/site";
+import { barlow, hilo, hiloPuntada } from "./fonts";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: urlDelSitio(),
-  title: `Inicio · ${site.nombre}`,
-  description: site.descripcion,
+  metadataBase: siteUrl(),
+  title: `Inicio · ${site.name}`,
+  description: site.description,
   alternates: { canonical: "/" },
 };
 

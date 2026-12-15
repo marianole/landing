@@ -20,9 +20,9 @@ body {
 }
 
 body {
-  background: var(--crema);
-  color: var(--tinta);
-  font-family: var(--fuente-texto);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -45,7 +45,7 @@ select {
 h1,
 h2,
 h3 {
-  font-family: var(--fuente-titulos);
+  font-family: var(--font-headings);
   text-wrap: balance;
 }
 
@@ -54,11 +54,11 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--violeta);
+  outline: 3px solid var(--violet);
   outline-offset: 3px;
 }
 
-.solo-lectores {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;

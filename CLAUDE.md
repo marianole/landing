@@ -20,6 +20,7 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 5. **Reusar antes que crear.** Antes de hacer un componente nuevo, buscá en `src/components/` si ya existe uno parecido y extendelo.
 6. **Hablá simple.** Quien te escribe puede no ser programadora (Clari es del equipo de diseño). Seguí `como-hablar.md`: lo que se ve, sin jerga ni nombres de archivos.
 7. Si no sabés algo (un texto, un precio, un dato), dejá `[valor]` o `[texto]` y avisá. **Nunca inventes datos, clientes, opiniones ni números.**
+8. **Código en inglés, web en castellano.** Archivos, componentes, props, clases, tokens, tests, comentarios, nombres de imágenes, ramas, commits y PR van en inglés; los textos de la web, `aria-label`, `alt` y lo que se le dice a la persona, en castellano. El PR lleva además un resumen en castellano simple. Detalle en "Idioma" de `codigo.md`.
 
 El plugin del repo (`plugins/guia-web`) se activa solo al abrir el proyecto en Claude Code:
 - Con cada mensaje, activa la skill `tarea`, que asiste con lo que pedís.

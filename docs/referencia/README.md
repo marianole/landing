@@ -4,7 +4,7 @@ Una copia del diseño aprobado ("XXXX — bosquejo v31", del artifact de diseño
 
 - `bosquejo-v31/index.html`: se abre en el navegador tal cual, con todas sus imágenes y tipografías.
 - `bosquejo-v31/captura-escritorio.png` y `captura-celular.png`: la página completa en 1440 y 390 px.
-- `bosquejo-v31/img/`: las imágenes y tipografías originales. Cuando se usen, se **mueven** a `public/img/` con nombres claros: se borran de acá y `index.html` pasa a apuntar a `../../../public/img/<nombre>.webp`. Así cada imagen está una sola vez en el repo y el bosquejo se sigue viendo completo.
+- `bosquejo-v31/img/`: las imágenes y tipografías originales. Cuando se usen, se **mueven** a `public/img/` con nombres claros en inglés, en kebab-case y sin tildes (ej. `mascot-waving.webp`): se borran de acá y `index.html` pasa a apuntar a `../../../public/img/<nombre>.webp`. Así cada imagen está una sola vez en el repo y el bosquejo se sigue viendo completo.
 
 **Es una referencia visual, no código para copiar.** La web se construye de nuevo con los componentes de Next.js, siguiendo `docs/guardrails/`.
 

@@ -1,0 +1,127 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--button-gap);
+  min-height: var(--touch-min);
+  padding: var(--button-padding);
+  border-radius: var(--radius-pill);
+  background: var(--violet);
+  color: var(--white);
+  font-weight: 700;
+  font-size: var(--button-text);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Fill that slides up on hover (as in the sketch). */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform var(--transition);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--button-arrow);
+  height: var(--button-arrow);
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  transition: transform var(--transition);
+}
+
+.arrow svg {
+  width: var(--button-icon);
+  height: var(--button-icon);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  transform: none;
+}
+
+.button:hover .arrow,
+.button:focus-visible .arrow {
+  transform: rotate(-45deg);
+}
+
+.small {
+  padding: var(--button-padding-small);
+  font-size: var(--nav-text);
+}
+
+.small .arrow {
+  width: var(--button-arrow-small);
+  height: var(--button-arrow-small);
+}
+
+/* Button in the Services cards: more compact, the text always visible. */
+.card {
+  gap: var(--button-gap-card);
+  padding: var(--button-padding-card);
+  font-size: var(--nav-text);
+}
+
+.card .arrow {
+  width: var(--button-arrow-card);
+  height: var(--button-arrow-card);
+}
+
+.card .arrow svg {
+  width: var(--button-icon-card);
+  height: var(--button-icon-card);
+}
+
+/* Ink variant (on lime): violet slides up on hover. */
+.ink {
+  background: var(--ink);
+}
+
+.ink::before {
+  background: var(--violet);
+}
+
+/* The breakpoint is a number: CSS variables don't work inside @media. */
+@media (max-width: 600px) {
+  .small {
+    gap: 0;
+    padding: var(--button-padding-arrow-only);
+  }
+
+  /* On mobile only the arrow remains; the accessible name comes from the link's aria-label. */
+  .small .text {
+    display: none;
+  }
+}
+
+/* Hero mobile breakpoint (700 px): the buttons stack and take the full width. */
+@media (max-width: 700px) {
+  .fullOnMobile {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::before,
+  .arrow {
+    transition: none;
+  }
+
+  .button:hover .arrow,
+  .button:focus-visible .arrow {
+    transform: none;
+  }
+}

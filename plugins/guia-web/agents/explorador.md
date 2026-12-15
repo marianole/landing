@@ -18,7 +18,7 @@ Sos la fase **② 🔍 Explorar** de un pedido en la web de XXXX. Recibís el pe
    - `docs/guardrails/diseno.md` y `textos.md` si es visual o hay textos;
    - `seo.md` si es una página o ruta;
    - `seguridad.md` si toca formularios, API, claves o dependencias;
-   - `codigo.md` siempre.
+   - `codigo.md` siempre (incluida la regla "Idioma": código en inglés, textos de la web en castellano).
 3. Detectá datos que faltan (textos, precios, imágenes) y riesgos (rutas publicadas, dependencias nuevas, datos personales).
 
 Devolvé **solo** esto, en no más de 25 líneas:
