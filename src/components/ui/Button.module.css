@@ -70,6 +70,7 @@
 .card {
   gap: var(--button-gap-card);
   padding: var(--button-padding-card);
+  font-weight: 800;
   font-size: var(--nav-text);
 }
 
