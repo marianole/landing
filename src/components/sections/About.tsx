@@ -10,7 +10,7 @@ const headingId = "about-heading";
 /** Home page About section: one sentence whose words fall into place. Complete in the server HTML. */
 export function About() {
   return (
-    <Section id="conocenos" labelledBy={headingId} tone="violet" stripe="lime" padding="giant">
+    <Section id="conocenos" labelledBy={headingId} tone="violet" padding="giant">
       <RevealOnView className={styles.root}>
         <div className={styles.top}>
           <GiantWord text={about.background} tone="white" />

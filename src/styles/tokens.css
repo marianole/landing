@@ -35,10 +35,15 @@
   --radius-pill: 999px;
   --border: 1px;
   --border-thick: 2px;
+  --pause-ring-gap: 3px;
+  --pause-ring: 6px;
 
   /* Interaction */
   --touch-min: 44px;
   --transition: 250ms ease-out;
+  /* Page background fade between sections (approved exception (e) in diseno.md, sketch v31). */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --page-fade: 0.8s;
 
   /* Arrow button */
   --button-arrow: 44px;
@@ -103,6 +108,9 @@
   --orbit-pause-padding: 0 18px 0 14px;
   --orbit-pause-gap: 8px;
   --orbit-pause-icon: 16px;
+  /* Cream patch behind the mascot (approved exception (f) in diseno.md, sketch v31). */
+  --orbit-patch-inset: -60px -260px -40px;
+  --orbit-patch-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
   /* Orbit cards: translucent glass, approved exception in diseno.md. */
   --badge-width: 150px;
   --badge-radius: 20px;
@@ -226,6 +234,7 @@
     /* Mobile orbit same as the sketch (approved exception in diseno.md): same ellipse and tilt;
        at times some badges cover others or the mascot. */
     --orbit-height: 500px;
+    --orbit-patch-inset: -30px -20px;
     --orbit-rx: calc(50cqw - 52px);
     --orbit-ry: 170px;
     --orbit-ring-width: 96%;

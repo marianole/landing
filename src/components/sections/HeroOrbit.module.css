@@ -16,6 +16,20 @@
   height: var(--orbit-height);
 }
 
+/*
+ * Approved exception (f) in diseno.md: a soft cream patch behind the mascot, as in the sketch.
+ * While the page fades to the next section's color, the mascot area stays cream.
+ */
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: var(--orbit-patch-inset);
+  z-index: 0;
+  background: var(--cream);
+  mask: var(--orbit-patch-mask);
+  pointer-events: none;
+}
+
 .bars {
   position: absolute;
   left: 50%;
@@ -142,7 +156,8 @@
   padding: var(--orbit-pause-padding);
   border: 0;
   border-radius: var(--radius-pill);
-  background: transparent;
+  /* Cream fill: it stays readable while the page fades to another color behind it. */
+  background: var(--cream);
   box-shadow: inset 0 0 0 var(--border-thick) var(--ink);
   color: var(--ink);
   font-weight: 700;
@@ -155,8 +170,17 @@
 
 .pause:hover,
 .pause:focus-visible {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Double ring (cream, then ink): visible over the cream hero and over the violet page. */
+.pause:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--border-thick) var(--ink),
+    0 0 0 var(--pause-ring-gap) var(--cream),
+    0 0 0 var(--pause-ring) var(--ink);
 }
 
 .icon {

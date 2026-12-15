@@ -21,6 +21,7 @@ type Naming =
 
 type Props = Naming & {
   id: string;
+  /** Background and text color. On the home page, PageTone fades the page to it on scroll. */
   tone: SectionTone;
   /** Color of the top stripe. No stripe if omitted. */
   stripe?: SectionStripe;
@@ -46,7 +47,6 @@ export function Section({
 }: Props) {
   const classes = [
     styles.section,
-    styles[`tone-${tone}`],
     stripe ? styles[`stripe-${stripe}`] : undefined,
     height ? styles[`height-${height}`] : undefined,
     padding === "normal" ? undefined : styles[`padding-${padding}`],
@@ -55,7 +55,13 @@ export function Section({
     .join(" ");
 
   return (
-    <section id={id} aria-label={label} aria-labelledby={labelledBy} className={classes}>
+    <section
+      id={id}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      className={classes}
+      data-tone={tone}
+    >
       <div className={styles.container}>{children}</div>
     </section>
   );

@@ -31,6 +31,31 @@ async function scrollToSentenceEnd(page: Page) {
   await scrollTo(page, Math.round(y));
 }
 
+const violet = "rgb(75, 46, 131)";
+
+/** Scrolls until the top of a section sits at 30% of the screen (it then crosses the middle). */
+async function scrollToSection(page: Page, id: string) {
+  const y = await page
+    .locator(`#${id}`)
+    .evaluate(
+      (element) =>
+        element.getBoundingClientRect().top + window.scrollY - Math.round(window.innerHeight * 0.3),
+    );
+  await scrollTo(page, Math.round(y));
+}
+
+test.describe("home without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("each section keeps its own background", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveAttribute("data-page-tone");
+    await expect(page.locator("#inicio")).toHaveCSS("background-color", "rgb(252, 248, 240)");
+    await expect(page.locator("#conocenos")).toHaveCSS("background-color", violet);
+    await expect(page.locator("#servicios")).toHaveCSS("background-color", "rgb(46, 27, 85)");
+  });
+});
+
 test.describe("home", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -308,6 +333,27 @@ test.describe("home", () => {
     }
   });
 
+  test("the page background fades to the section in the middle of the screen", async ({ page }) => {
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-page-tone", "cream");
+    await scrollToSection(page, "conocenos");
+    await expect(html).toHaveAttribute("data-page-tone", "violet");
+    await expect(page.locator("#conocenos")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    // Waits for the fade to finish.
+    await expect(page.locator("body")).toHaveCSS("background-color", violet);
+    await expect(page.locator("body")).toHaveCSS("color", "rgb(255, 255, 255)");
+  });
+
+  test("with reduced motion the page background changes at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "cream");
+    await scrollToSection(page, "conocenos");
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "violet");
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(background).toBe(violet);
+  });
+
   test("has no horizontal scroll", async ({ page }) => {
     const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -321,6 +367,8 @@ test.describe("home", () => {
     for (const word of await page.locator("#conocenos p span").all()) {
       await expect(word).toHaveCSS("opacity", "1");
     }
+    // The page background fades to violet: check once the fade is over.
+    await expect(page.locator("body")).toHaveCSS("background-color", violet);
     const result = await new AxeBuilder({ page }).analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",

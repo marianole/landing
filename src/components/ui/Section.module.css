@@ -1,43 +1,24 @@
 .section {
   position: relative;
   padding-block: var(--sec-pad);
+  background: var(--tone-bg);
+  color: var(--tone-text);
+}
+
+/*
+ * Approved exception (e) in diseno.md: once PageTone marks the page (html[data-page-tone]),
+ * the page paints the active section's tone and fades between them. The sections let it show
+ * through. Without JavaScript each section keeps its own background (hard cuts).
+ */
+:global(html[data-page-tone]) .section {
+  background: transparent;
+  color: inherit;
 }
 
 .container {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-/* Background tones */
-.tone-cream {
-  background: var(--cream);
-  color: var(--ink);
-}
-
-.tone-white {
-  background: var(--white);
-  color: var(--ink);
-}
-
-.tone-violet {
-  background: var(--violet);
-  color: var(--white);
-}
-
-.tone-ink {
-  background: var(--ink);
-  color: var(--sand);
-}
-
-.tone-lime-soft {
-  background: var(--lime-soft);
-  color: var(--ink);
-}
-
-.tone-lime {
-  background: var(--lime);
-  color: var(--ink);
 }
 
 /* Top stripe */
