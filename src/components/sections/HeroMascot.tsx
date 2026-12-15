@@ -8,7 +8,7 @@ type Props = {
 const image = { src: "/img/mascot-waving.webp", width: 572, height: 640 } as const;
 
 /** Mascot width in the Hero orbit (`--orbit-mascot`). */
-const sizes = "(max-width: 900px) 220px, 340px";
+const sizes = "340px";
 
 /**
  * Hero mascot: a still image, as in sketch v31 (no floating, waving or cuddles).

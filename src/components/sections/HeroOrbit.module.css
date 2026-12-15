@@ -94,6 +94,7 @@
   right: 0;
   bottom: var(--orbit-mascot-bottom);
   width: var(--orbit-mascot);
+  max-width: 100%;
   margin-inline: auto;
 }
 
