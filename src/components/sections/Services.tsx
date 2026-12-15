@@ -26,7 +26,7 @@ export function Services() {
       padding="giant"
     >
       <RevealOnView className={styles.root}>
-        <GiantWord text={services.background} tone="sand" />
+        <GiantWord text={services.background} />
         <div className={styles.head}>
           <BarTitle className={styles.title}>
             {title.words.map((word, i) => (

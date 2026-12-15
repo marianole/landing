@@ -35,8 +35,6 @@
   --radius-pill: 999px;
   --border: 1px;
   --border-thick: 2px;
-  --pause-ring-gap: 3px;
-  --pause-ring: 6px;
 
   /* Interaction */
   --touch-min: 44px;
@@ -98,16 +96,12 @@
   --orbit-bar-width: 100px;
   --orbit-mascot: 340px;
   --orbit-mascot-bottom: 22px;
-  /* Layers inside the orbit: ring, bars, back cards 10, mascot 20, front cards 30, bubble 40. */
+  /* Layers inside the orbit: ring, bars, back cards 10, mascot 20, front cards 30. */
   --orbit-layer-ring: 0;
   --orbit-layer-bars: 1;
   --orbit-layer-back: 10;
   --orbit-layer-mascot: 20;
   --orbit-layer-front: 30;
-  --orbit-layer-bubble: 40;
-  --orbit-pause-padding: 0 18px 0 14px;
-  --orbit-pause-gap: 8px;
-  --orbit-pause-icon: 16px;
   /* Cream patch behind the mascot (approved exception (f) in diseno.md, sketch v31). */
   --orbit-patch-inset: -60px -260px -40px;
   --orbit-patch-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
@@ -129,36 +123,22 @@
 
   /* Hero mascot: copy of sketch v31, exception approved by Mariano */
   --mascot-shadow: drop-shadow(0 30px 30px color-mix(in srgb, var(--ink) 18%, transparent));
-  --mascot-float: -14px;
-  --mascot-focus-offset: 6px;
-  --mascot-focus-radius: 30px;
-  --mascot-bubble-text: 17px;
-  --mascot-bubble-padding: 10px 16px;
-  --mascot-bubble-radius: 18px 18px 18px 4px;
-  --mascot-bubble-shadow: 5px 5px 0 var(--lime);
-  --mascot-border: 1.5px;
   --mascot-layer: 1;
-  --mascot-bubble-layer: 6;
-  --mascot-bubble-top: 4%;
-  --mascot-bubble-bottom: auto;
-  --mascot-bubble-left: -6%;
-  --mascot-bubble-shift: 0px;
-  --mascot-bubble-max-width: none;
-  --mascot-wave: 38px;
-  --mascot-heart-size: 26px;
-  --mascot-sparkle-size: 22px;
-  /* Mascot exception: these two colors are not in the palette, they come from the sketch. */
-  --mascot-heart: #ff5c8a;
-  --mascot-sparkle: #ffd84d;
-  --mascot-sparkle-glow: 0 0 8px color-mix(in srgb, var(--white) 80%, transparent);
+
+  /* Hero dot grid (sketch v31) */
+  --hero-dots: color-mix(in srgb, var(--violet) 22%, transparent);
+  --hero-dot-size: 1.4px;
+  --hero-dot-fade: 1.6px;
+  --hero-dot-gap: 22px;
 
   /* Sections with a giant background word (sketch v31) */
   --giant-top: 16px;
   /* Width of each word in Barlow 900, in em: this makes the word span the content width. */
   --giant-ratio-about: 4.71;
   --giant-ratio-services: 4.53;
-  --giant-opacity: 0.1;
-  --giant-opacity-sand: 0.09;
+  /* Opacity of the giant word on light and dark tones, measured in the sketch. */
+  --giant-opacity-light: 0.06;
+  --giant-opacity-dark: 0.07;
   /* Where the content starts, measured on the word (58% of its height on desktop). */
   --giant-overlap: -0.336em;
   --section-bar-width: 72px;
@@ -245,12 +225,6 @@
     --orbit-bar-width: 48px;
     --orbit-mascot: 220px;
     --orbit-mascot-bottom: 14px;
-    /* The greeting bubble goes centered above the head, without covering the face. */
-    --mascot-bubble-top: auto;
-    --mascot-bubble-bottom: calc(100% + 4px);
-    --mascot-bubble-left: 50%;
-    --mascot-bubble-shift: -50%;
-    --mascot-bubble-max-width: calc(100vw - 2 * var(--gutter));
     /* Cards the size of the sketch on mobile, with 13.5 px text (approved exception). */
     --badge-width: 96px;
     --badge-image: 50px;
@@ -271,7 +245,6 @@
     --giant-top: 22px;
     --giant-overlap: calc(0.04em + 18px);
     --section-lead: 16.5px;
-    --giant-opacity-sand: 0.1;
     --services-title: clamp(42px, 12vw, 56px);
     --services-title-bottom: 32px;
     --services-gap: 30px;

@@ -32,6 +32,8 @@ type Props = Naming & {
    * "giant" shrinks the top padding: the giant background word takes that space.
    */
   padding?: SectionPadding;
+  /** Static background texture over the tone (the Hero's dot grid, as in the sketch). */
+  pattern?: "dots";
   children?: ReactNode;
 };
 
@@ -43,6 +45,7 @@ export function Section({
   stripe,
   height,
   padding = "normal",
+  pattern,
   children,
 }: Props) {
   const classes = [
@@ -50,6 +53,7 @@ export function Section({
     stripe ? styles[`stripe-${stripe}`] : undefined,
     height ? styles[`height-${height}`] : undefined,
     padding === "normal" ? undefined : styles[`padding-${padding}`],
+    pattern ? styles[`pattern-${pattern}`] : undefined,
   ]
     .filter(Boolean)
     .join(" ");

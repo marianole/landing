@@ -1,17 +1,18 @@
 .section {
   position: relative;
   padding-block: var(--sec-pad);
-  background: var(--tone-bg);
+  background-color: var(--tone-bg);
   color: var(--tone-text);
 }
 
 /*
  * Approved exception (e) in diseno.md: once PageTone marks the page (html[data-page-tone]),
  * the page paints the active section's tone and fades between them. The sections let it show
- * through. Without JavaScript each section keeps its own background (hard cuts).
+ * through. Without JavaScript each section keeps its own background (hard cuts). Only the color
+ * goes transparent: a texture (pattern) stays on the section, over the page background.
  */
 :global(html[data-page-tone]) .section {
-  background: transparent;
+  background-color: transparent;
   color: inherit;
 }
 
@@ -55,6 +56,16 @@
 .padding-hero {
   padding-top: var(--hero-top);
   padding-bottom: var(--hero-bottom);
+}
+
+/* Static dot grid, as in the sketch's Hero. The orbit's cream patch covers it behind the mascot. */
+.pattern-dots {
+  background-image: radial-gradient(
+    var(--hero-dots) var(--hero-dot-size),
+    transparent var(--hero-dot-fade)
+  );
+  background-size: var(--hero-dot-gap) var(--hero-dot-gap);
+  background-position: center;
 }
 
 /* Padding for sections with a giant word: at the top, only the air up to the word. */

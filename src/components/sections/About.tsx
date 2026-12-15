@@ -13,7 +13,7 @@ export function About() {
     <Section id="conocenos" labelledBy={headingId} tone="violet" padding="giant">
       <RevealOnView className={styles.root}>
         <div className={styles.top}>
-          <GiantWord text={about.background} tone="white" />
+          <GiantWord text={about.background} />
         </div>
         <h2 id={headingId} className="sr-only">
           {about.heading}

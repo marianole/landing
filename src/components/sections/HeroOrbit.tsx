@@ -1,15 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FocusEvent,
-  type ReactNode,
-} from "react";
-import type { OrbitBadge, OrbitPauseCopy } from "@/content/hero";
+import { useEffect, useRef, type CSSProperties, type FocusEvent, type ReactNode } from "react";
+import type { OrbitBadge } from "@/content/hero";
 import { orbitPosition, orbitVariables, turnDuration } from "@/lib/orbit";
 import styles from "./HeroOrbit.module.css";
 
@@ -17,12 +10,11 @@ type Props = {
   /** List name for screen readers. */
   label: string;
   badges: readonly OrbitBadge[];
-  pause: OrbitPauseCopy;
   /** What goes in the center (the mascot). */
   children: ReactNode;
 };
 
-type Brakes = { hover: boolean; focus: boolean; button: boolean; visible: boolean };
+type Brakes = { hover: boolean; focus: boolean; visible: boolean };
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
@@ -31,17 +23,16 @@ const imageSizes = "56px";
 
 /**
  * Hero orbit (approved exception in diseno.md): the badges slowly turn around the mascot.
- * It stops on hover, with focus inside, off screen and with the pause button. With reduced
- * motion it stays still. The initial positions are rendered on the server: if JavaScript
+ * It stops on hover, with focus inside and off screen; there is no pause button, as in the
+ * sketch. With reduced motion it stays still. The initial positions are rendered on the server: if JavaScript
  * fails, everything looks the same, just not turning. The loop only updates CSS variables.
  */
-export function HeroOrbit({ label, badges, pause, children }: Props) {
+export function HeroOrbit({ label, badges, children }: Props) {
   const total = badges.length;
   const cards = useRef<(HTMLLIElement | null)[]>([]);
-  const brakes = useRef<Brakes>({ hover: false, focus: false, button: false, visible: false });
+  const brakes = useRef<Brakes>({ hover: false, focus: false, visible: false });
   const update = useRef<() => void>(() => {});
   const orbitRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const orbit = orbitRef.current;
@@ -71,7 +62,7 @@ export function HeroOrbit({ label, badges, pause, children }: Props) {
 
     function check() {
       const b = brakes.current;
-      const runs = !b.hover && !b.focus && !b.button && b.visible && !reducedMotion.matches;
+      const runs = !b.hover && !b.focus && b.visible && !reducedMotion.matches;
       if (runs && frame === undefined) {
         last = performance.now();
         frame = window.requestAnimationFrame(step);
@@ -113,14 +104,6 @@ export function HeroOrbit({ label, badges, pause, children }: Props) {
     if (target instanceof Node && event.currentTarget.contains(target)) return;
     brake("focus", false);
   }
-
-  function togglePause() {
-    const next = !paused;
-    setPaused(next);
-    brake("button", next);
-  }
-
-  const pauseCopy = paused ? pause.resume : pause.pause;
 
   return (
     <div className={styles.root}>
@@ -164,21 +147,6 @@ export function HeroOrbit({ label, badges, pause, children }: Props) {
           ))}
         </ul>
       </div>
-      <button
-        type="button"
-        className={styles.pause}
-        onClick={togglePause}
-        aria-label={pauseCopy.label}
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={styles.icon}>
-          {paused ? (
-            <path d="M8 5.5v13l10.5-6.5z" />
-          ) : (
-            <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
-          )}
-        </svg>
-        {pauseCopy.text}
-      </button>
     </div>
   );
 }

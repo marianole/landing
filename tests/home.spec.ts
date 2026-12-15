@@ -122,24 +122,19 @@ test.describe("home", () => {
     });
   }
 
-  test("the orbit shows seven badges and pauses with the keyboard", async ({ page }) => {
+  test("the orbit shows seven badges, has no pause button and stops on hover", async ({ page }) => {
     const list = page.getByRole("list", { name: "Modalidad de trabajo" });
     await expect(list.getByRole("listitem")).toHaveCount(7);
+    await expect(page.getByRole("button", { name: /giro de las etiquetas/ })).toHaveCount(0);
     const first = list.getByRole("listitem").first();
     const position = () => first.evaluate((li) => li.style.getPropertyValue("--cos"));
     await expect.poll(position).not.toBe("1.0000");
-    const pause = page.getByRole("button", { name: "Pausar el giro de las etiquetas" });
-    await pause.focus();
-    await page.keyboard.press("Enter");
-    const resume = page.getByRole("button", { name: "Reanudar el giro de las etiquetas" });
-    await expect(resume).toBeVisible();
-    await expect(resume).toBeFocused();
+    // Mouse over the orbit (its center is the mascot), as in the sketch's mouseenter.
+    await list.locator("..").hover();
+    await page.waitForTimeout(100);
     const still = await position();
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(500);
     expect(await position()).toBe(still);
-    await page.keyboard.press("Enter");
-    await expect(pause).toBeVisible();
-    await expect.poll(position).not.toBe(still);
   });
 
   test("with reduced motion the orbit stays still and has no pause button", async ({ page }) => {
@@ -183,14 +178,19 @@ test.describe("home", () => {
     await expect(word).toHaveText("tu negocio.");
   });
 
-  test("the mascot can be triggered with the keyboard", async ({ page }) => {
-    const mascot = page.getByRole("button", { name: /nuestro peluche con bufanda/ });
-    await mascot.focus();
-    await expect(mascot).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText(/Holaaa/);
-    await page.keyboard.press("Space");
-    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText("");
+  test("the mascot is a still image, not focusable and without animation", async ({ page }) => {
+    const mascot = page.getByRole("img", { name: /nuestro peluche con bufanda/ });
+    await expect(mascot).toBeVisible();
+    await expect(page.getByRole("button", { name: /nuestro peluche con bufanda/ })).toHaveCount(0);
+    const still = await mascot.evaluate((img) => {
+      const chain = [img, img.parentElement].filter((el): el is HTMLElement => el !== null);
+      return {
+        focusable: img.tabIndex >= 0 || img.closest("button, a, [tabindex]") !== null,
+        animations: chain.map((el) => getComputedStyle(el).animationName),
+      };
+    });
+    expect(still.focusable).toBe(false);
+    expect(still.animations.every((name) => name === "none")).toBe(true);
   });
 
   test("About has its heading and the full sentence in the server HTML", async ({

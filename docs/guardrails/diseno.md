@@ -58,7 +58,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 Aprobadas por la persona el 14/12/2026, solo para el Hero. No valen para otras secciones.
 
-- **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro, fuera de pantalla y con un botón de pausa visible. Con movimiento reducido quedan quietas y el botón no aparece. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
+- **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro y fuera de pantalla. No hay botón de pausa, como en el bosquejo (aprobado por la persona el 15/12/2026): eso significa que desde el celular o con el teclado no hay forma de frenarlas, y se acepta como parte de la excepción. Con movimiento reducido quedan quietas. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
   - **En celular, igual al bosquejo:** mismo tamaño de tarjetas, letra de 13,5 px (la escala de profundidad achica toda la tarjeta, como en el bosquejo), misma inclinación y mismo alto de órbita (unos 500 px), aunque por momentos unas etiquetas tapen a otras o a la mascota.
 - **(b) Tarjetas de vidrio.** Las tarjetas de esa órbita usan fondo blanco translúcido con desenfoque (tipo vidrio), con los tokens `--badge-*`.
 
