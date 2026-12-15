@@ -1,51 +1,39 @@
-import { Cabecera } from "@/components/secciones/Cabecera";
-import { Conocenos } from "@/components/secciones/Conocenos";
-import { Hero } from "@/components/secciones/Hero";
-import { Pie } from "@/components/secciones/Pie";
-import { Servicios } from "@/components/secciones/Servicios";
-import { Seccion } from "@/components/ui/Seccion";
-import { portada } from "@/content/portada";
+import { About } from "@/components/sections/About";
+import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/sections/Header";
+import { Hero } from "@/components/sections/Hero";
+import { Services } from "@/components/sections/Services";
+import { Section } from "@/components/ui/Section";
+import { home } from "@/content/home";
 
-const { secciones } = portada;
+const { sections } = home;
 
-export default function Portada() {
+export default function Home() {
   return (
     <>
-      <Cabecera />
+      <Header />
       <main>
         <Hero />
-        <Conocenos />
-        <Servicios />
-        <Seccion
+        <About />
+        <Services />
+        <Section
           id="proceso"
-          etiqueta={secciones.proceso}
-          tono="lima-suave"
-          franja="violeta"
-          alto="medio"
+          label={sections.process}
+          tone="lime-soft"
+          stripe="violet"
+          height="medium"
         />
-        <Seccion
+        <Section
           id="experiencia"
-          etiqueta={secciones.experiencia}
-          tono="violeta"
-          franja="lima"
-          alto="extra"
+          label={sections.experience}
+          tone="violet"
+          stripe="lime"
+          height="extra"
         />
-        <Seccion
-          id="preguntas"
-          etiqueta={secciones.preguntas}
-          tono="blanco"
-          franja="violeta"
-          alto="medio"
-        />
-        <Seccion
-          id="contacto"
-          etiqueta={secciones.contacto}
-          tono="lima"
-          franja="tinta"
-          alto="grande"
-        />
+        <Section id="preguntas" label={sections.faq} tone="white" stripe="violet" height="medium" />
+        <Section id="contacto" label={sections.contact} tone="lime" stripe="ink" height="large" />
       </main>
-      <Pie />
+      <Footer />
     </>
   );
 }

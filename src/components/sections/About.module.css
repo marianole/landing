@@ -1,0 +1,121 @@
+/* About section, as in sketch v31. */
+
+/* The container measures the content width: the giant word fills all of it. */
+.root {
+  --giant-ratio: var(--giant-ratio-about);
+  container-type: inline-size;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--about-gap);
+  align-items: start;
+}
+
+.title {
+  font-weight: 700;
+  font-size: var(--about-title);
+  line-height: 0.95;
+  text-wrap: balance;
+  /*
+   * Approved exception to diseno.md: as in the sketch, "Somos XXXX." stays on one
+   * line on desktop even if it overflows its column a bit. A longer name
+   * wraps to the next line instead of being cut off.
+   */
+  width: max-content;
+  max-width: calc(100% + var(--about-title-overflow));
+}
+
+.subtitle {
+  margin-top: var(--section-subtitle-top);
+  font-weight: 800;
+  font-size: var(--section-subtitle);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--lime);
+  font-style: normal;
+}
+
+.underline {
+  position: absolute;
+  bottom: -0.22em;
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  height: 0.38em;
+  overflow: visible;
+}
+
+.underline path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+}
+
+.lead {
+  max-width: var(--section-lead-max);
+  margin-top: var(--section-lead-top);
+  color: var(--lavender);
+  font-size: var(--section-lead);
+  line-height: 1.55;
+}
+
+.story {
+  margin-top: var(--about-story-top);
+}
+
+/*
+ * Reveal on view. Everything is visible from the start: it only hides when JavaScript
+ * sets data-reveal="waiting", and comes back with "visible". The giant word animates on its own.
+ */
+.root[data-reveal="waiting"] .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.root[data-reveal="visible"] .reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s);
+}
+
+.delay1 {
+  --delay: 0.1s;
+}
+
+.delay2 {
+  --delay: 0.2s;
+}
+
+.root[data-reveal="waiting"] .underline path {
+  stroke-dashoffset: 420;
+}
+
+.root[data-reveal="visible"] .underline path {
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.5s;
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title {
+    max-width: 100%;
+  }
+}

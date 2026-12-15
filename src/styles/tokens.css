@@ -1,246 +1,242 @@
 :root {
-  /* Paleta Tropical */
-  --crema: #fcf8f0;
-  --violeta: #4b2e83;
-  --lima: #a8d91c;
-  --tinta: #2e1b55;
-  --arena: #f8efdd;
-  --lavanda: #cdbfea;
-  --violeta-gris: #5e5079;
-  --linea: #eae1d0;
-  --blanco: #ffffff;
+  /* Tropical palette */
+  --cream: #fcf8f0;
+  --violet: #4b2e83;
+  --lime: #a8d91c;
+  --ink: #2e1b55;
+  --sand: #f8efdd;
+  --lavender: #cdbfea;
+  --violet-gray: #5e5079;
+  --line: #eae1d0;
+  --white: #ffffff;
   --whatsapp: #25d366;
 
-  /* Derivados del bosquejo */
-  --lima-suave: color-mix(in srgb, var(--lima) 22%, var(--blanco));
+  /* Derived from the sketch */
+  --lime-soft: color-mix(in srgb, var(--lime) 22%, var(--white));
 
-  /* Tipografías (las variables de next/font se cargan en <html>) */
-  --fuente-titulos: var(--fuente-hilo), system-ui, sans-serif;
-  --fuente-puntada: var(--fuente-hilo-puntada), var(--fuente-hilo), system-ui, sans-serif;
-  --fuente-texto: var(--fuente-barlow), system-ui, sans-serif;
+  /* Typefaces (the next/font variables are set on <html>) */
+  --font-headings: var(--font-hilo), system-ui, sans-serif;
+  --font-stitch: var(--font-hilo-puntada), var(--font-hilo), system-ui, sans-serif;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
 
-  /* Medidas */
-  --ancho-max: 1180px;
+  /* Sizes */
+  --max-width: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
-  --franja: 10px;
+  --stripe: 10px;
   --sec-pad: 96px;
 
-  /* Cabecera fija */
-  --cabecera-alto: 64px;
-  --cabecera-arriba: 14px;
-  --cabecera-margen: 24px;
-  --cabecera-separacion: 16px;
-  --cabecera-relleno: 0 10px 0 24px;
-  --cabecera-relleno-chico: 0 6px 0 16px;
-  --radio-pildora: 999px;
-  --borde: 1px;
-  --borde-grueso: 2px;
+  /* Fixed header */
+  --header-height: 64px;
+  --header-top: 14px;
+  --header-margin: 24px;
+  --header-gap: 16px;
+  --header-padding: 0 10px 0 24px;
+  --header-padding-small: 0 6px 0 16px;
+  --radius-pill: 999px;
+  --border: 1px;
+  --border-thick: 2px;
 
-  /* Interacción */
-  --toque-min: 44px;
-  --transicion: 250ms ease-out;
+  /* Interaction */
+  --touch-min: 44px;
+  --transition: 250ms ease-out;
 
-  /* Botón con flecha */
-  --boton-flecha: 44px;
-  --boton-flecha-chica: 36px;
-  --boton-icono: 20px;
-  --boton-texto: 18px;
-  --boton-separacion: 12px;
-  --boton-relleno: 10px 10px 10px 26px;
-  --boton-relleno-chico: 4px 4px 4px 18px;
-  --boton-relleno-solo-flecha: 4px;
+  /* Arrow button */
+  --button-arrow: 44px;
+  --button-arrow-small: 36px;
+  --button-icon: 20px;
+  --button-text: 18px;
+  --button-gap: 12px;
+  --button-padding: 10px 10px 10px 26px;
+  --button-padding-small: 4px 4px 4px 18px;
+  --button-padding-arrow-only: 4px;
 
-  /* Encabezado */
-  --logo-texto: 21px;
-  --logo-punto: 14px;
-  --logo-separacion: 8px;
-  --nav-texto: 16px;
-  --nav-separacion: 28px;
-  --nav-subrayado-abajo: 8px;
+  /* Header logo and nav */
+  --logo-text: 21px;
+  --logo-dot: 14px;
+  --logo-gap: 8px;
+  --nav-text: 16px;
+  --nav-gap: 28px;
+  --nav-underline-bottom: 8px;
 
-  /* Altura mínima de las secciones (se completa con el contenido) */
-  --alto-chico: 420px;
-  --alto-medio: 640px;
-  --alto-grande: 760px;
-  --alto-extra: 1120px;
-  --alto-pie: 180px;
+  /* Minimum section height (content fills the rest) */
+  --height-small: 420px;
+  --height-medium: 640px;
+  --height-large: 760px;
+  --height-extra: 1120px;
+  --height-footer: 180px;
 
   /* Hero */
-  --hero-arriba: 136px;
-  --hero-abajo: 104px;
-  --hero-separacion: 40px;
-  /* Máximo de 72 px: con más, "Hacemos la web de" se sale de su columna y pisa la mascota. */
-  --hero-titulo: clamp(48px, 5.6vw, 72px);
-  --hero-presentacion: clamp(20px, 1.9vw, 27px);
-  --hero-presentacion-max: 620px;
-  --hero-presentacion-arriba: 26px;
-  --hero-botones-arriba: 26px;
-  --hero-botones-separacion: 14px;
-  --hero-escenario: clamp(300px, 30vw, 440px);
-  --hero-escenario-abajo: -10px;
-  --hero-puntos: color-mix(in srgb, var(--tinta) 32%, transparent);
-  --hero-puntos-tamano: 24px;
-  --hero-puntos-radio: 1.6px;
-  --parche-sombra: 0 16px 26px -16px color-mix(in srgb, var(--tinta) 40%, transparent);
+  --hero-top: 136px;
+  --hero-bottom: 104px;
+  --hero-gap: 40px;
+  /* 72 px max: any larger and "Hacemos la web de" overflows its column onto the mascot. */
+  --hero-title: clamp(48px, 5.6vw, 72px);
+  --hero-intro: clamp(20px, 1.9vw, 27px);
+  --hero-intro-max: 620px;
+  --hero-intro-top: 26px;
+  --hero-buttons-top: 26px;
+  --hero-buttons-gap: 14px;
+  --hero-stage: clamp(300px, 30vw, 440px);
+  --hero-stage-bottom: -10px;
+  --hero-dots: color-mix(in srgb, var(--ink) 32%, transparent);
+  --hero-dots-size: 24px;
+  --hero-dots-radius: 1.6px;
+  --patch-shadow: 0 16px 26px -16px color-mix(in srgb, var(--ink) 40%, transparent);
 
-  /* Mascota del Hero: copia del bosquejo v31, excepción aprobada por Mariano */
-  --mascota-sombra: drop-shadow(0 30px 30px color-mix(in srgb, var(--tinta) 18%, transparent));
-  --mascota-flota: -14px;
-  --mascota-foco-separacion: 6px;
-  --mascota-foco-radio: 30px;
-  --mascota-globo-texto: 17px;
-  --mascota-globo-relleno: 10px 16px;
-  --mascota-globo-radio: 18px 18px 18px 4px;
-  --mascota-globo-sombra: 5px 5px 0 var(--lima);
-  --mascota-borde: 1.5px;
-  --mascota-manito: 38px;
-  --mascota-corazon-tamano: 26px;
-  --mascota-brillo-tamano: 22px;
-  /* Excepción de la mascota: estos dos colores no son de la paleta, vienen del bosquejo. */
-  --mascota-corazon: #ff5c8a;
-  --mascota-brillo: #ffd84d;
-  --mascota-brillo-halo: 0 0 8px color-mix(in srgb, var(--blanco) 80%, transparent);
+  /* Hero mascot: copy of sketch v31, exception approved by Mariano */
+  --mascot-shadow: drop-shadow(0 30px 30px color-mix(in srgb, var(--ink) 18%, transparent));
+  --mascot-float: -14px;
+  --mascot-focus-offset: 6px;
+  --mascot-focus-radius: 30px;
+  --mascot-bubble-text: 17px;
+  --mascot-bubble-padding: 10px 16px;
+  --mascot-bubble-radius: 18px 18px 18px 4px;
+  --mascot-bubble-shadow: 5px 5px 0 var(--lime);
+  --mascot-border: 1.5px;
+  --mascot-wave: 38px;
+  --mascot-heart-size: 26px;
+  --mascot-sparkle-size: 22px;
+  /* Mascot exception: these two colors are not in the palette, they come from the sketch. */
+  --mascot-heart: #ff5c8a;
+  --mascot-sparkle: #ffd84d;
+  --mascot-sparkle-glow: 0 0 8px color-mix(in srgb, var(--white) 80%, transparent);
 
-  /* Secciones con palabra gigante de fondo (bosquejo v31) */
-  --gigante-arriba: 16px;
-  /* Ancho de cada palabra en Barlow 900, en em: con esto la palabra ocupa el ancho del contenido. */
-  --gigante-proporcion-conocenos: 5.32;
-  --gigante-proporcion-servicios: 4.53;
-  --gigante-opacidad: 0.1;
-  --gigante-opacidad-arena: 0.09;
-  /* Dónde empieza el contenido, medido sobre la palabra (el 58 % de su alto en compu). */
-  --gigante-solape: -0.336em;
-  --seccion-barra-ancho: 72px;
-  --seccion-barra-alto: 6px;
-  --seccion-barra-arriba: 14px;
-  --seccion-barra-radio: 4px;
-  --seccion-subtitulo: clamp(22px, 2.2vw, 32px);
-  --seccion-subtitulo-arriba: 12px;
-  --seccion-bajada: clamp(17px, 1.35vw, 20px);
-  --seccion-bajada-arriba: 10px;
-  --seccion-bajada-max: 560px;
+  /* Sections with a giant background word (sketch v31) */
+  --giant-top: 16px;
+  /* Width of each word in Barlow 900, in em: this makes the word span the content width. */
+  --giant-ratio-about: 5.32;
+  --giant-ratio-services: 4.53;
+  --giant-opacity: 0.1;
+  --giant-opacity-sand: 0.09;
+  /* Where the content starts, measured on the word (58% of its height on desktop). */
+  --giant-overlap: -0.336em;
+  --section-bar-width: 72px;
+  --section-bar-height: 6px;
+  --section-bar-top: 14px;
+  --section-bar-radius: 4px;
+  --section-subtitle: clamp(22px, 2.2vw, 32px);
+  --section-subtitle-top: 12px;
+  --section-lead: clamp(17px, 1.35vw, 20px);
+  --section-lead-top: 10px;
+  --section-lead-max: 560px;
 
-  /* Conocenos */
-  --conocenos-titulo: clamp(56px, 8vw, 124px);
-  /* Cuánto puede pasarse el título de su columna, como en el bosquejo. */
-  --conocenos-titulo-desborde: 110px;
-  --conocenos-separacion: 48px;
-  --conocenos-historia-arriba: -24px;
-  --historia-alto: 340px;
-  --historia-mascota: 300px;
-  --historia-circulo: 300px;
-  --historia-mascota-sombra: drop-shadow(
-    0 26px 24px color-mix(in srgb, var(--tinta) 28%, transparent)
-  );
-  --historia-mascota-corrida: -40px;
-  --historia-globo-ancho: 220px;
-  --historia-globo-relleno: 16px 20px;
-  --historia-globo-radio: 22px 22px 22px 6px;
-  --historia-globo-radio-izquierda: 22px 22px 6px 22px;
-  --historia-globo-sombra: 8px 8px 0 var(--lima);
-  --historia-globo-afuera: -34px;
-  --historia-globo-separacion: 4px;
-  --historia-globo-titulo: clamp(20px, 2.1vw, 26px);
-  --historia-globo-texto: 16px;
-  --historia-punto: 10px;
-  --historia-punto-activo: 30px;
-  --historia-puntos-abajo: 6px;
+  /* About */
+  --about-title: clamp(56px, 8vw, 124px);
+  /* How far the title may overflow its column, as in the sketch. */
+  --about-title-overflow: 110px;
+  --about-gap: 48px;
+  --about-story-top: -24px;
+  --story-height: 340px;
+  --story-mascot: 300px;
+  --story-circle: 300px;
+  --story-mascot-shadow: drop-shadow(0 26px 24px color-mix(in srgb, var(--ink) 28%, transparent));
+  --story-mascot-offset: -40px;
+  --story-bubble-width: 220px;
+  --story-bubble-padding: 16px 20px;
+  --story-bubble-radius: 22px 22px 22px 6px;
+  --story-bubble-radius-left: 22px 22px 6px 22px;
+  --story-bubble-shadow: 8px 8px 0 var(--lime);
+  --story-bubble-outside: -34px;
+  --story-bubble-gap: 4px;
+  --story-bubble-title: clamp(20px, 2.1vw, 26px);
+  --story-bubble-text: 16px;
+  --story-dot: 10px;
+  --story-dot-active: 30px;
+  --story-dots-bottom: 6px;
 
-  /* Servicios */
-  --servicios-titulo: clamp(48px, 6.8vw, 104px);
-  --servicios-bajada-arriba: 16px;
-  --servicios-titulo-abajo: 48px;
-  --servicios-grilla-max: 1160px;
-  --servicios-separacion: 48px;
-  --tarjeta-radio: 24px;
-  --tarjeta-relleno: 20px 22px 24px;
-  --tarjeta-separacion: 12px;
-  --tarjeta-sombra: 10px;
-  --tarjeta-sombra-encima: 14px;
-  --tarjeta-sube: -8px;
-  --tarjeta-giro-1: -1.2deg;
-  --tarjeta-giro-2: 1deg;
-  --tarjeta-giro-3: -0.6deg;
-  --tarjeta-baja-2: 14px;
-  --tarjeta-entrada: 40px;
-  --tarjeta-imagen-alto: 180px;
-  --tarjeta-imagen-max: 160px;
-  --tarjeta-imagen-radio: 18px;
-  --tarjeta-imagen-sombra: drop-shadow(
-    0 14px 14px color-mix(in srgb, var(--tinta) 22%, transparent)
-  );
-  --tarjeta-imagen-lima: color-mix(in srgb, var(--blanco) 55%, var(--lima));
-  --tarjeta-titulo: clamp(26px, 2.3vw, 34px);
-  --tarjeta-titulo-arriba: 4px;
-  --tarjeta-texto: 16.5px;
-  --tarjeta-resaltado: color-mix(in srgb, var(--lima) 75%, transparent);
-  --tarjeta-subrayado: 3px;
-  --tarjeta-subrayado-separacion: 5px;
-  --tarjeta-boton-arriba: 6px;
+  /* Services */
+  --services-title: clamp(48px, 6.8vw, 104px);
+  --services-lead-top: 16px;
+  --services-title-bottom: 48px;
+  --services-grid-max: 1160px;
+  --services-gap: 48px;
+  --card-radius: 24px;
+  --card-padding: 20px 22px 24px;
+  --card-gap: 12px;
+  --card-shadow: 10px;
+  --card-shadow-hover: 14px;
+  --card-lift: -8px;
+  --card-tilt-1: -1.2deg;
+  --card-tilt-2: 1deg;
+  --card-tilt-3: -0.6deg;
+  --card-drop-2: 14px;
+  --card-enter: 40px;
+  --card-image-height: 180px;
+  --card-image-max: 160px;
+  --card-image-radius: 18px;
+  --card-image-shadow: drop-shadow(0 14px 14px color-mix(in srgb, var(--ink) 22%, transparent));
+  --card-image-lime: color-mix(in srgb, var(--white) 55%, var(--lime));
+  --card-title: clamp(26px, 2.3vw, 34px);
+  --card-title-top: 4px;
+  --card-text: 16.5px;
+  --card-highlight: color-mix(in srgb, var(--lime) 75%, transparent);
+  --card-underline: 3px;
+  --card-underline-offset: 5px;
+  --card-button-top: 6px;
 
-  /* Botón de las tarjetas */
-  --boton-relleno-tarjeta: 10px 10px 10px 18px;
-  --boton-separacion-tarjeta: 10px;
-  --boton-flecha-tarjeta: 30px;
-  --boton-icono-tarjeta: 16px;
+  /* Card button */
+  --button-padding-card: 10px 10px 10px 18px;
+  --button-gap-card: 10px;
+  --button-arrow-card: 30px;
+  --button-icon-card: 16px;
 }
 
-/* Cortes de Conocenos y Servicios, como en el bosquejo (980 y 600 px). */
+/* About and Services breakpoints, as in the sketch (980 and 600 px). */
 @media (max-width: 980px) {
   :root {
-    --servicios-separacion: 32px;
-    --conocenos-historia-arriba: 0px;
-    --historia-alto: 330px;
-    --historia-mascota: 260px;
-    --historia-circulo: 270px;
-    --historia-globo-afuera: 0px;
+    --services-gap: 32px;
+    --about-story-top: 0px;
+    --story-height: 330px;
+    --story-mascot: 260px;
+    --story-circle: 270px;
+    --story-bubble-outside: 0px;
   }
 }
 
 @media (max-width: 600px) {
   :root {
-    --historia-alto: 300px;
-    --historia-mascota: 220px;
-    --historia-circulo: 220px;
-    --historia-globo-ancho: 200px;
-    --historia-globo-relleno: 12px 14px;
+    --story-height: 300px;
+    --story-mascot: 220px;
+    --story-circle: 220px;
+    --story-bubble-width: 200px;
+    --story-bubble-padding: 12px 14px;
   }
 }
 
-/* Corte de celular del Hero y de las secciones, como en el bosquejo (700 px). */
+/* Mobile breakpoint for the Hero and sections, as in the sketch (700 px). */
 @media (max-width: 700px) {
   :root {
-    --hero-arriba: 104px;
-    --hero-abajo: 64px;
-    --hero-titulo: clamp(48px, 11vw, 52px);
-    --hero-presentacion: 16.5px;
-    /* Palabra gigante en celular: más abajo y el contenido arranca debajo de ella. */
-    --gigante-arriba: 22px;
-    --gigante-solape: calc(0.04em + 18px);
-    --conocenos-titulo: clamp(48px, 14vw, 64px);
-    --seccion-bajada: 16.5px;
-    --gigante-opacidad-arena: 0.1;
-    --servicios-titulo: clamp(42px, 12vw, 56px);
-    --servicios-titulo-abajo: 32px;
-    --servicios-separacion: 30px;
-    --tarjeta-radio: 20px;
-    --tarjeta-sombra: 6px;
-    --tarjeta-sombra-encima: 6px;
-    --tarjeta-imagen-radio: 14px;
-    /* El bosquejo baja a 15,5 px; queda en 16 px, el mínimo de diseno.md. */
-    --tarjeta-texto: 16px;
-    --boton-relleno-tarjeta: 8px 8px 8px 14px;
-    --boton-flecha-tarjeta: 26px;
+    --hero-top: 104px;
+    --hero-bottom: 64px;
+    --hero-title: clamp(48px, 11vw, 52px);
+    --hero-intro: 16.5px;
+    /* Giant word on mobile: lower, and the content starts below it. */
+    --giant-top: 22px;
+    --giant-overlap: calc(0.04em + 18px);
+    --about-title: clamp(48px, 14vw, 64px);
+    --section-lead: 16.5px;
+    --giant-opacity-sand: 0.1;
+    --services-title: clamp(42px, 12vw, 56px);
+    --services-title-bottom: 32px;
+    --services-gap: 30px;
+    --card-radius: 20px;
+    --card-shadow: 6px;
+    --card-shadow-hover: 6px;
+    --card-image-radius: 14px;
+    /* The sketch goes down to 15.5 px; kept at 16 px, the minimum in diseno.md. */
+    --card-text: 16px;
+    --button-padding-card: 8px 8px 8px 14px;
+    --button-arrow-card: 26px;
   }
 }
 
 @media (max-width: 760px) {
   :root {
     --sec-pad: 56px;
-    --alto-chico: 320px;
-    --alto-medio: 480px;
-    --alto-grande: 560px;
-    --alto-extra: 840px;
-    --alto-pie: 160px;
+    --height-small: 320px;
+    --height-medium: 480px;
+    --height-large: 560px;
+    --height-extra: 840px;
+    --height-footer: 160px;
   }
 }

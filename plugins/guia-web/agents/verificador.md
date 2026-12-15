@@ -11,8 +11,8 @@ Sos la fase **⑤ ✅ Verificar** de un pedido en la web de XXXX. Recibís el pe
 
 1. Mirá qué cambió con `git status`, `git fetch origin` (solo lee el remoto) y `git diff origin/main...HEAD` más `git diff`. Compará siempre contra `origin/main`, nunca contra `main` local.
 2. Corré `npm run check` y `npm run build` siempre. Sumá `npm run test` y `npm run test:e2e` si el cambio tiene lógica o interacción.
-3. Si es visual, sacá capturas en 1440 y 390 px con Playwright y guardalas en `test-results/capturas/`. Revisá que no haya scroll horizontal, textos cortados ni cosas tapadas.
-4. Repasá el checklist de cada guía que aplica (`diseno.md`, `textos.md`, `seo.md`, `seguridad.md`) contra el diff.
+3. Si es visual, sacá capturas en 1440 y 390 px con Playwright y guardalas en `test-results/screenshots/`. Revisá que no haya scroll horizontal, textos cortados ni cosas tapadas.
+4. Repasá el checklist de cada guía que aplica (`diseno.md`, `textos.md`, `seo.md`, `seguridad.md`) contra el diff, y la regla "Idioma" de `codigo.md` (código en inglés, textos de la web en castellano).
 
 Devolvé **solo** esto:
 

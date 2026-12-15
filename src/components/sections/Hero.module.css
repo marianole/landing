@@ -1,0 +1,124 @@
+/* Dotted background (positioned against the section). */
+.dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(
+    var(--hero-dots) var(--hero-dots-radius),
+    transparent var(--hero-dots-radius)
+  );
+  background-size: var(--hero-dots-size) var(--hero-dots-size);
+  mask-image: radial-gradient(ellipse 75% 85% at 72% 45%, var(--ink) 20%, transparent 75%);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--hero-gap);
+  align-items: center;
+}
+
+.title {
+  position: relative;
+  z-index: 3;
+  padding-bottom: 0.06em;
+  font-weight: 700;
+  font-size: var(--hero-title);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* The rotating word: reserves the space of the longest phrase so nothing jumps. */
+.typing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-items: start;
+  min-height: 1.05em;
+  margin-top: 0.04em;
+  color: var(--violet);
+}
+
+.reserve,
+.patch {
+  grid-area: 1 / 1;
+  padding: 0.02em 0.2em 0.08em;
+  margin-left: -0.06em;
+}
+
+.reserve {
+  visibility: hidden;
+}
+
+.reserve::before {
+  content: attr(data-phrase);
+}
+
+.patch {
+  display: inline-block;
+  border-radius: 0.18em;
+  background: var(--lime);
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+  box-shadow: var(--patch-shadow);
+}
+
+.word:empty::after {
+  content: "\00a0";
+}
+
+.intro {
+  max-width: var(--hero-intro-max);
+  margin-top: var(--hero-intro-top);
+  color: var(--violet-gray);
+  font-size: var(--hero-intro);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hero-buttons-gap);
+  margin-top: var(--hero-buttons-top);
+}
+
+.stage {
+  width: var(--hero-stage);
+  max-width: 100%;
+  justify-self: end;
+  align-self: end;
+  margin-bottom: var(--hero-stage-bottom);
+}
+
+/* Breakpoints are numbers: CSS variables don't work inside @media. */
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    justify-self: center;
+    align-self: auto;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .title {
+    white-space: normal;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 600px) {
+  .typing {
+    white-space: normal;
+  }
+}

@@ -58,4 +58,4 @@ Los emojis son **solo para la conversación**. En la web, en los textos del siti
 
 ## Dónde **no** aplica
 
-Entre Claude y sus agentes, en el código, en los mensajes de commit y en la parte técnica de los PR se usa el lenguaje técnico normal. Lo que se le muestra a la persona, incluido el resumen del PR, va en lenguaje simple.
+Entre Claude y sus agentes, en el código, en los mensajes de commit y en la parte técnica de los PR se usa el lenguaje técnico normal, **en inglés** (ver "Idioma" en `codigo.md`). Lo que se le muestra a la persona va en castellano y en lenguaje simple. Eso incluye el resumen del PR: todo PR lleva una sección "Resumen" en castellano simple, y el resto del PR va en inglés.

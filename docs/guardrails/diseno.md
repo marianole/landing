@@ -8,18 +8,18 @@ Solo estos. Se usan como variables desde `src/styles/tokens.css`, nunca como hex
 
 | Token | Hex | Para qué |
 |---|---|---|
-| `--crema` | #FCF8F0 | Fondo general |
-| `--violeta` | #4B2E83 | Marca: botones, bloques destacados |
-| `--lima` | #A8D91C | Acento: flecha del botón, palabra destacada, Contacto |
-| `--tinta` | #2E1B55 | Títulos y texto |
-| `--arena` | #F8EFDD | Fondos suaves, texto claro sobre tinta |
-| `--lavanda` | #CDBFEA | Texto secundario sobre violeta o tinta |
-| `--violeta-gris` | #5E5079 | Texto secundario sobre crema o blanco |
-| `--linea` | #EAE1D0 | Bordes y separadores; nunca texto |
-| `--blanco` | #FFFFFF | Tarjetas, calendario, campos |
+| `--cream` (crema) | #FCF8F0 | Fondo general |
+| `--violet` (violeta) | #4B2E83 | Marca: botones, bloques destacados |
+| `--lime` (lima) | #A8D91C | Acento: flecha del botón, palabra destacada, Contacto |
+| `--ink` (tinta) | #2E1B55 | Títulos y texto |
+| `--sand` (arena) | #F8EFDD | Fondos suaves, texto claro sobre tinta |
+| `--lavender` (lavanda) | #CDBFEA | Texto secundario sobre violeta o tinta |
+| `--violet-gray` (violeta gris) | #5E5079 | Texto secundario sobre crema o blanco |
+| `--line` (línea) | #EAE1D0 | Bordes y separadores; nunca texto |
+| `--white` (blanco) | #FFFFFF | Tarjetas, calendario, campos |
 | `--whatsapp` | #25D366 | Solo el botón de WhatsApp |
 
-Nunca: lima sobre crema (1,6:1), blanco sobre lima (1,7:1) ni violeta sobre tinta (1,4:1). La bufanda de la mascota es siempre lima.
+Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1). La bufanda de la mascota es siempre lima.
 
 ## Tipografía
 

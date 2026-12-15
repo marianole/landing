@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { site, urlDelSitio } from "./site";
+import { site, siteUrl } from "./site";
 
 describe("site", () => {
-  it("exporta el nombre de la agencia", () => {
-    expect(site.nombre).toBe("XXXX");
+  it("exports the agency name", () => {
+    expect(site.name).toBe("XXXX");
   });
 
-  it("usa una dirección válida aunque el dominio sea un marcador", () => {
-    const url = urlDelSitio();
+  it("returns a valid URL even when the domain is a placeholder", () => {
+    const url = siteUrl();
     expect(["http:", "https:"]).toContain(url.protocol);
   });
 });

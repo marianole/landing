@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Se corre solo al abrir una sesión de Claude Code en el repo.
-# Lo que imprime entra al contexto de Claude antes del primer pedido.
+# Runs only when a Claude Code session opens in the repo.
+# Its output goes into Claude's context before the first request.
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 rama="$(git branch --show-current 2>/dev/null)"
 cat <<TXT

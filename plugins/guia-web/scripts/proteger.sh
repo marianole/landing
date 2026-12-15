@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Corre antes de cada comando o edición de Claude. Si algo rompe una regla de
-# seguridad, lo bloquea (exit 2) y le explica a Claude por qué.
+# Runs before every Claude command or edit. If something breaks a security
+# rule, it blocks it (exit 2) and tells Claude why.
 input="$(cat)"
 campo() { python3 -c 'import json,sys;d=json.load(sys.stdin).get("tool_input",{});print(d.get(sys.argv[1],""))' "$1" <<<"$input" 2>/dev/null; }
 tool="$(python3 -c 'import json,sys;print(json.load(sys.stdin).get("tool_name",""))' <<<"$input" 2>/dev/null)"

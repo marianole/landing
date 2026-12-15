@@ -1,5 +1,5 @@
-# El grafo de fases (plugins/guia-web/graph.json) tiene que ser válido y coincidir
-# con el diagrama de la skill tarea. Marcar "graph" como check obligatorio en la regla de main.
+# The phase graph (plugins/guia-web/graph.json) must be valid and match
+# the diagram in the tarea skill. Mark "graph" as a required check in the main branch rule.
 name: graph
 on:
   pull_request:

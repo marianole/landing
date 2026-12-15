@@ -7,7 +7,8 @@ Antes de tocar algo visual, leé `docs/guardrails/diseno.md` y `docs/guardrails/
 
 Lo que más se olvida:
 
-- Solo los colores de `src/styles/tokens.css`. Nada de hex sueltos. Nunca lima sobre crema.
+- Solo los colores de `src/styles/tokens.css` (`--cream`, `--violet`, `--lime`, `--ink`, `--sand`, `--lavender`, `--violet-gray`, `--line`, `--white`, `--whatsapp`). Nada de hex sueltos. Nunca lima sobre crema (`--lime` sobre `--cream`).
+- Los nombres de clases, tokens e imágenes van en inglés; los textos que se ven, en castellano.
 - Los títulos van en Hilo: Bold desde 48 px, Regular desde 32 px. El resto va en Barlow.
 - Imágenes de fieltro con fondo transparente. Nada de emojis ni íconos de línea.
 - Sin etiquetas arriba de los títulos, sin numeración 01/02/03, sin degradés en el texto, sin vidrio ni brillos.

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const puerto = 3000;
+const port = 3000;
 
 export default defineConfig({
   testDir: "./tests",
@@ -9,16 +9,16 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: `http://localhost:${puerto}`,
+    baseURL: `http://localhost:${port}`,
     screenshot: "only-on-failure",
   },
   projects: [
     {
-      name: "escritorio",
+      name: "desktop",
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
     {
-      name: "celular",
+      name: "mobile",
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 390, height: 844 },
@@ -29,8 +29,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run start -- --port ${puerto}`,
-    url: `http://localhost:${puerto}`,
+    command: `npm run build && npm run start -- --port ${port}`,
+    url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },
