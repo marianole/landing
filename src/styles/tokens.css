@@ -164,9 +164,9 @@
   --section-lead-max: 560px;
 
   /* About */
-  --about-title: clamp(56px, 8vw, 124px);
+  --about-title: clamp(56px, 6.8vw, 106px);
   /* How far the title may overflow its column, as in the sketch. */
-  --about-title-overflow: 110px;
+  --about-title-overflow: 120px;
   --about-gap: 48px;
   --about-story-top: -24px;
   --story-height: 340px;

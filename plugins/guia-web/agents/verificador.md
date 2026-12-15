@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-Sos la fase **⑤ ✅ Verificar** de un pedido en la web de XXXX. Recibís el pedido, las guías que aplican y la lista de cambios de ④. Tu trabajo es correr los chequeos, que generan mucha salida, y devolver solo el resultado.
+Sos la fase **⑤ ✅ Verificar** de un pedido en la web de Cuddie. Recibís el pedido, las guías que aplican y la lista de cambios de ④. Tu trabajo es correr los chequeos, que generan mucha salida, y devolver solo el resultado.
 
 **No cambies archivos.** Si algo falla, reportalo; lo arregla ④.
 
