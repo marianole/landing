@@ -5,12 +5,12 @@ export const services = {
   /** Giant background word (decorative, not read aloud; shown in uppercase). */
   background: home.sections.services,
   /**
-   * The title comes in word by word, all in lime, with "marca" stitched.
+   * The title comes in word by word, on one line on desktop; the highlight goes in lime.
    * Approved exception to textos.md: the title says "tu marca" as in sketch v31.
    */
   title: {
     words: ["Qué", "podemos", "hacer", "por"],
-    highlight: { start: "tu", stitched: "marca", end: "." },
+    highlight: ["tu", "marca."],
   },
   lead: "Elegí por dónde empezar. En la primera charla vemos juntos qué te conviene.",
   cards: [
@@ -37,8 +37,7 @@ export const services = {
       text: {
         before: "",
         underline: "Si tu web quedó vieja",
-        after:
-          ", se ve mal en el celular o simplemente querés cambiarla, la ponemos al día sin perder lo que ya tenés.",
+        after: " o se ve mal en el celular, la ponemos al día sin perder lo que ya tenés.",
       },
       image: {
         src: "/img/felt-folder.webp",
@@ -52,8 +51,7 @@ export const services = {
       tone: "white",
       title: { start: "La cuidamos", highlight: "con vos" },
       text: {
-        before:
-          "Actualizaciones [frecuencia], nuevos servicios o productos y copias de seguridad. ",
+        before: "Actualizaciones, nuevos productos y respaldos. ",
         underline: "Nos ocupamos todos los meses",
         after: " para que no tengas que pensar en eso.",
       },

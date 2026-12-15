@@ -1,10 +1,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { BarTitle } from "@/components/ui/BarTitle";
 import { Button } from "@/components/ui/Button";
 import { GiantWord } from "@/components/ui/GiantWord";
 import { Section } from "@/components/ui/Section";
-import { Stitched } from "@/components/ui/Stitched";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
 import { RevealOnView } from "./RevealOnView";
@@ -12,8 +10,19 @@ import styles from "./Services.module.css";
 
 const { title } = services;
 
-/** Max image height on desktop (`--card-image-max`), to request the right size. */
-const imageHeight = 160;
+/** Max image height (`--card-image-max`), to request the right size. */
+const imageHeight = 165;
+
+/** One title word that rises from below its line on reveal. */
+function TitleWord({ text, index }: { text: string; index: number }) {
+  return (
+    <span className={styles.word}>
+      <span className={styles.wordReveal} style={{ "--i": index } as CSSProperties}>
+        {text}
+      </span>
+    </span>
+  );
+}
 
 /** Home page Services section. Title and copy are complete in the server HTML. */
 export function Services() {
@@ -24,30 +33,26 @@ export function Services() {
       tone="ink"
       stripe="violet"
       padding="giant"
+      width="wide"
     >
       <RevealOnView className={styles.root}>
         <GiantWord text={services.background} />
         <div className={styles.head}>
-          <BarTitle className={styles.title}>
+          <h2 className={styles.title}>
             {title.words.map((word, i) => (
               <span key={word}>
-                <span className={styles.word}>
-                  <span className={styles.wordReveal} style={{ "--i": i } as CSSProperties}>
-                    {word}
-                  </span>
-                </span>{" "}
+                <TitleWord text={word} index={i} />{" "}
               </span>
             ))}
-            <span className={styles.word}>
-              <span
-                className={styles.wordReveal}
-                style={{ "--i": title.words.length } as CSSProperties}
-              >
-                {title.highlight.start}{" "}
-                <Stitched text={title.highlight.stitched} thread="sand" end={title.highlight.end} />
-              </span>
+            <span className={styles.accent}>
+              {title.highlight.map((word, i) => (
+                <span key={word}>
+                  {i > 0 ? " " : null}
+                  <TitleWord text={word} index={title.words.length + i} />
+                </span>
+              ))}
             </span>
-          </BarTitle>
+          </h2>
           <p className={[styles.lead, styles.reveal, styles.delay1].join(" ")}>{services.lead}</p>
         </div>
         <div className={styles.grid}>

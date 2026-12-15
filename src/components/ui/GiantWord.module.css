@@ -3,6 +3,8 @@
  * is reserved from the start.
  */
 .giant {
+  /* A section can move the word up or down (in em of the word) with --giant-lift. */
+  margin-top: var(--giant-lift, 0px);
   margin-bottom: var(--giant-overlap);
   font-family: var(--font-body);
   font-weight: 900;

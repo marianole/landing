@@ -272,6 +272,106 @@ test.describe("home", () => {
     }
   });
 
+  test("the Services cards keep the sketch copy", async ({ page }) => {
+    const section = page.locator("#servicios");
+    await expect(section.locator("h2 + p")).toHaveText(
+      "Elegí por dónde empezar. En la primera charla vemos juntos qué te conviene.",
+    );
+    await expect(section.locator("article h3")).toHaveText([
+      "Tu web desde cero",
+      "Renovamos la que ya tenés",
+      "La cuidamos con vos",
+    ]);
+    await expect(section.locator("article p")).toHaveText([
+      "Para mostrar lo que hacés, contar tus servicios o vender online. Una sola página o un sitio completo, con tienda si la necesitás.",
+      "Si tu web quedó vieja o se ve mal en el celular, la ponemos al día sin perder lo que ya tenés.",
+      "Actualizaciones, nuevos productos y respaldos. Nos ocupamos todos los meses para que no tengas que pensar en eso.",
+    ]);
+  });
+
+  test("the Services heading fits on one line on desktop", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 901, "On mobile the heading wraps");
+    const heading = page.locator("#servicios h2");
+    const { height, fontSize, overflows } = await heading.evaluate((element) => ({
+      height: element.getBoundingClientRect().height,
+      fontSize: parseFloat(getComputedStyle(element).fontSize),
+      overflows: element.scrollWidth > element.clientWidth,
+    }));
+    expect(height).toBeLessThan(fontSize * 1.5);
+    expect(overflows).toBe(false);
+  });
+
+  test("the Services card titles break like the sketch on desktop", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 1440, "Checked at 1440 px");
+    const lines = await page
+      .locator("#servicios article h3")
+      .evaluateAll((titles) =>
+        titles.map((title) =>
+          Math.round(
+            title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight),
+          ),
+        ),
+      );
+    expect(lines).toEqual([1, 2, 1]);
+    // As in the sketch: "Renovamos la que ya / tenés" (not balanced).
+    const tops = await page
+      .locator("#servicios article h3")
+      .nth(1)
+      .evaluate((title) => {
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+        const result: Record<string, number> = {};
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          for (const match of (node.textContent ?? "").matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            result[match[0]] = Math.round(range.getBoundingClientRect().top);
+          }
+        }
+        return result;
+      });
+    expect(tops["ya"]).toBe(tops["Renovamos"]);
+    expect(tops["tenés"]).toBeGreaterThan(tops["ya"] ?? Number.POSITIVE_INFINITY);
+  });
+
+  test("with reduced motion the Services cards do not move on hover", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const card = page.locator("#servicios article").first();
+    await card.scrollIntoViewIfNeeded();
+    await card.hover();
+    await expect(card).toHaveCSS("transform", "none");
+    await expect(card.locator("img")).toHaveCSS("transform", "none");
+  });
+
+  test("the Services plates do not cause horizontal scroll", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const section = page.locator("#servicios");
+    await section.scrollIntoViewIfNeeded();
+    // Right edge of each rotated plate (the card's ::before), from its computed transform.
+    const rights = await section.locator("article").evaluateAll((cards) =>
+      cards.map((card) => {
+        const box = card.getBoundingClientRect();
+        const matrix = new DOMMatrix(getComputedStyle(card, "::before").transform);
+        const [cx, cy] = [box.width / 2, box.height / 2];
+        const corners = [
+          [-cx, -cy],
+          [cx, -cy],
+          [-cx, cy],
+          [cx, cy],
+        ].map(([x, y]) => matrix.transformPoint(new DOMPoint(x, y)).x);
+        return box.left + cx + Math.max(...corners);
+      }),
+    );
+    const width = await page.evaluate(() => document.documentElement.clientWidth);
+    for (const right of rights) expect(right).toBeLessThanOrEqual(width);
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflows).toBe(false);
+  });
+
   test("shows the seven sections in order", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodes) => nodes.map((n) => n.id));
     expect(ids).toEqual(expectedOrder);

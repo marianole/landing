@@ -5,6 +5,7 @@ export type SectionTone = "cream" | "white" | "violet" | "ink" | "lime-soft" | "
 export type SectionStripe = "lime" | "violet" | "ink";
 export type SectionHeight = "small" | "medium" | "large" | "extra";
 export type SectionPadding = "normal" | "hero" | "giant";
+export type SectionWidth = "normal" | "wide";
 
 /** How screen readers name the section: a label, or the id of a heading inside it. */
 type Naming =
@@ -32,6 +33,8 @@ type Props = Naming & {
    * "giant" shrinks the top padding: the giant background word takes that space.
    */
   padding?: SectionPadding;
+  /** "wide" uses the sketch's wider content box (1360 px), as in Services. */
+  width?: SectionWidth;
   /** Static background texture over the tone (the Hero's dot grid, as in the sketch). */
   pattern?: "dots";
   children?: ReactNode;
@@ -45,6 +48,7 @@ export function Section({
   stripe,
   height,
   padding = "normal",
+  width = "normal",
   pattern,
   children,
 }: Props) {
@@ -66,7 +70,13 @@ export function Section({
       className={classes}
       data-tone={tone}
     >
-      <div className={styles.container}>{children}</div>
+      <div
+        className={[styles.container, width === "wide" ? styles.wide : undefined]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {children}
+      </div>
     </section>
   );
 }
