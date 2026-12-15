@@ -19,7 +19,7 @@ export const hiloPuntada = localFont({
 
 export const barlow = Barlow({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-barlow",
   display: "swap",
 });

@@ -12,6 +12,8 @@ type Props = {
   size?: "normal" | "small" | "card";
   /** "ink" is for lime backgrounds, where violet loses strength. */
   color?: "violet" | "ink";
+  /** "outline" is transparent with an ink border (the Hero's secondary button). */
+  variant?: "solid" | "outline";
   /** Where the arrow points. */
   icon?: ButtonIcon;
   /** "full-on-mobile" takes the full width on screens of 700 px or less. */
@@ -23,7 +25,7 @@ const paths: Record<ButtonIcon, string> = {
   down: "M12 5v14M6 13l6 6 6-6",
 };
 
-/** Main button: violet (or ink) with the lime arrow. */
+/** Main button: violet (or ink, or outlined) with the lime arrow. */
 export function Button({
   href,
   children,
@@ -31,6 +33,7 @@ export function Button({
   icon = "right",
   width = "normal",
   color = "violet",
+  variant = "solid",
 }: Props) {
   const small = size === "small";
   const classes = [
@@ -38,6 +41,7 @@ export function Button({
     small ? styles.small : undefined,
     size === "card" ? styles.card : undefined,
     color === "ink" ? styles.ink : undefined,
+    variant === "outline" ? styles.outline : undefined,
     width === "full-on-mobile" ? styles.fullOnMobile : undefined,
   ]
     .filter(Boolean)

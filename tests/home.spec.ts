@@ -33,16 +33,32 @@ test.describe("home", () => {
     ).toBeVisible();
   });
 
-  for (const width of [1390, 1440, 1920]) {
-    test(`at ${width} px the heading does not overlap the mascot`, async ({ page }, info) => {
-      test.skip(info.project.name !== "desktop", "Measured on desktop");
+  test("the Hero has the intro and the two buttons", async ({ page }) => {
+    const section = page.locator("#inicio");
+    await expect(
+      section.getByText("Hacemos tu web a medida, para que más gente te encuentre y te escriba."),
+    ).toBeVisible();
+    await expect(section.getByRole("link", { name: "Contanos qué necesitás" })).toHaveAttribute(
+      "href",
+      "#contacto",
+    );
+    await expect(section.getByRole("link", { name: "Ver servicios" })).toHaveAttribute(
+      "href",
+      "#servicios",
+    );
+    await expect(section.getByRole("link")).toHaveCount(2);
+  });
+
+  for (const width of [390, 1440, 1920]) {
+    test(`at ${width} px the heading fits and sits above the orbit`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       const measures = await page.evaluate(() => {
         const heading = document.querySelector("h1");
-        const stage = document.querySelector("#inicio button")?.parentElement;
-        if (!heading || !stage) return null;
-        // Measures the visible text (not the H1 box or the screen-reader copy) and the space
-        // reserved for the longest phrase of the rotating word.
+        const list = document.querySelector("#inicio ul");
+        const orbit = list?.parentElement;
+        if (!heading || !orbit) return null;
+        // Measures the visible text (not the screen-reader copy) and the space reserved for
+        // the longest phrase of the rotating word.
         const edges: number[] = [];
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -56,15 +72,68 @@ test.describe("home", () => {
         });
         return {
           textEnd: Math.max(...edges),
-          columnEnd: heading.getBoundingClientRect().right,
-          stageStart: stage.getBoundingClientRect().left,
+          viewportWidth: document.documentElement.clientWidth,
+          headingBottom: heading.getBoundingClientRect().bottom,
+          orbitTop: orbit.getBoundingClientRect().top,
         };
       });
-      if (!measures) throw new Error("The Hero heading or mascot is missing");
-      expect(measures.textEnd).toBeLessThanOrEqual(measures.columnEnd);
-      expect(measures.textEnd).toBeLessThanOrEqual(measures.stageStart);
+      if (!measures) throw new Error("The Hero heading or orbit is missing");
+      expect(measures.textEnd).toBeLessThanOrEqual(measures.viewportWidth);
+      expect(measures.headingBottom).toBeLessThanOrEqual(measures.orbitTop);
     });
   }
+
+  test("the orbit shows seven badges and pauses with the keyboard", async ({ page }) => {
+    const list = page.getByRole("list", { name: "Modalidad de trabajo" });
+    await expect(list.getByRole("listitem")).toHaveCount(7);
+    const first = list.getByRole("listitem").first();
+    const position = () => first.evaluate((li) => li.style.getPropertyValue("--cos"));
+    await expect.poll(position).not.toBe("1.0000");
+    const pause = page.getByRole("button", { name: "Pausar el giro de las etiquetas" });
+    await pause.focus();
+    await page.keyboard.press("Enter");
+    const resume = page.getByRole("button", { name: "Reanudar el giro de las etiquetas" });
+    await expect(resume).toBeVisible();
+    await expect(resume).toBeFocused();
+    const still = await position();
+    await page.waitForTimeout(600);
+    expect(await position()).toBe(still);
+    await page.keyboard.press("Enter");
+    await expect(pause).toBeVisible();
+    await expect.poll(position).not.toBe(still);
+  });
+
+  test("with reduced motion the orbit stays still and has no pause button", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const list = page.getByRole("list", { name: "Modalidad de trabajo" });
+    const first = list.getByRole("listitem").first();
+    await expect(first).toBeVisible();
+    await page.waitForTimeout(800);
+    expect(await first.evaluate((li) => li.style.getPropertyValue("--cos"))).toBe("1.0000");
+    await expect(page.getByRole("button", { name: /giro de las etiquetas/ })).toBeHidden();
+  });
+
+  test("at 390 px the badges stay inside the screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const list = page.getByRole("list", { name: "Modalidad de trabajo" });
+    await expect(list.getByRole("listitem")).toHaveCount(7);
+    const outside = await list.evaluate((ul) =>
+      [...ul.querySelectorAll("li")]
+        .filter((li) => {
+          const box = li.getBoundingClientRect();
+          return box.left < 0 || box.right > document.documentElement.clientWidth;
+        })
+        .map((li) => li.textContent),
+    );
+    expect(outside).toEqual([]);
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflows).toBe(false);
+  });
 
   test("with reduced motion the heading word does not change", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });

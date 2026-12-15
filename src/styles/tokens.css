@@ -66,22 +66,58 @@
   --height-footer: 180px;
 
   /* Hero */
-  --hero-top: 136px;
-  --hero-bottom: 104px;
-  --hero-gap: 40px;
-  /* 72 px max: any larger and "Hacemos la web de" overflows its column onto the mascot. */
-  --hero-title: clamp(48px, 5.6vw, 72px);
-  --hero-intro: clamp(20px, 1.9vw, 27px);
-  --hero-intro-max: 620px;
-  --hero-intro-top: 26px;
-  --hero-buttons-top: 26px;
+  --hero-top: 130px;
+  --hero-bottom: 40px;
+  --hero-title: clamp(48px, 7vw, 106px);
+  --hero-row-top: 30px;
+  --hero-row-gap: 40px;
+  --hero-row-gap-mobile: 24px;
+  --hero-intro: clamp(21px, 2vw, 29px);
+  --hero-intro-max: 36ch;
   --hero-buttons-gap: 14px;
-  --hero-stage: clamp(300px, 30vw, 440px);
-  --hero-stage-bottom: -10px;
-  --hero-dots: color-mix(in srgb, var(--ink) 32%, transparent);
-  --hero-dots-size: 24px;
-  --hero-dots-radius: 1.6px;
   --patch-shadow: 0 16px 26px -16px color-mix(in srgb, var(--ink) 40%, transparent);
+
+  /* Hero orbit. The ellipse is measured on the orbit's width (cqw). */
+  --orbit-top: 10px;
+  --orbit-width: 900px;
+  --orbit-height: 760px;
+  --orbit-rx: min(450px, 50cqw - 80px);
+  --orbit-ry: 235px;
+  --orbit-ring-width: 900px;
+  --orbit-ring-height: 470px;
+  --orbit-ring-border: 1.5px;
+  --orbit-ring-color: color-mix(in srgb, var(--violet) 22%, transparent);
+  --orbit-bars-height: 560px;
+  --orbit-bars-bottom: 40px;
+  --orbit-bars-gap: 16px;
+  --orbit-bar-width: 100px;
+  --orbit-mascot: 340px;
+  --orbit-mascot-bottom: 22px;
+  /* Layers inside the orbit: ring, bars, back cards 10, mascot 20, front cards 30, bubble 40. */
+  --orbit-layer-ring: 0;
+  --orbit-layer-bars: 1;
+  --orbit-layer-back: 10;
+  --orbit-layer-mascot: 20;
+  --orbit-layer-front: 30;
+  --orbit-layer-bubble: 40;
+  --orbit-pause-padding: 0 18px 0 14px;
+  --orbit-pause-gap: 8px;
+  --orbit-pause-icon: 16px;
+  /* Orbit cards: translucent glass, approved exception in diseno.md. */
+  --badge-width: 150px;
+  --badge-radius: 20px;
+  --badge-image: 56px;
+  --badge-image-margin: 10px 0 4px;
+  --badge-text: 16px;
+  --badge-text-padding: 0 8px 12px;
+  /* What the depth scale shrinks (1 = yes, 0 = no): on desktop only the image. */
+  --badge-depth-card: 0;
+  --badge-depth-image: 1;
+  --badge-background: color-mix(in srgb, var(--white) 72%, transparent);
+  --badge-blur: blur(12px);
+  --badge-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--white) 95%, transparent),
+    0 20px 34px -24px color-mix(in srgb, var(--ink) 55%, transparent);
 
   /* Hero mascot: copy of sketch v31, exception approved by Mariano */
   --mascot-shadow: drop-shadow(0 30px 30px color-mix(in srgb, var(--ink) 18%, transparent));
@@ -93,6 +129,13 @@
   --mascot-bubble-radius: 18px 18px 18px 4px;
   --mascot-bubble-shadow: 5px 5px 0 var(--lime);
   --mascot-border: 1.5px;
+  --mascot-layer: 1;
+  --mascot-bubble-layer: 6;
+  --mascot-bubble-top: 4%;
+  --mascot-bubble-bottom: auto;
+  --mascot-bubble-left: -6%;
+  --mascot-bubble-shift: 0px;
+  --mascot-bubble-max-width: none;
   --mascot-wave: 38px;
   --mascot-heart-size: 26px;
   --mascot-sparkle-size: 22px;
@@ -203,13 +246,46 @@
   }
 }
 
+/* Hero orbit and intro row breakpoint, as in the design (900 px). */
+@media (max-width: 900px) {
+  :root {
+    --hero-top: 110px;
+    --hero-bottom: 20px;
+    /* Mobile orbit same as the sketch (approved exception in diseno.md): same ellipse and tilt;
+       at times some badges cover others or the mascot. */
+    --orbit-height: 500px;
+    --orbit-rx: calc(50cqw - 52px);
+    --orbit-ry: 170px;
+    --orbit-ring-width: 96%;
+    --orbit-ring-height: 320px;
+    --orbit-bars-height: 330px;
+    --orbit-bars-bottom: 26px;
+    --orbit-bars-gap: 8px;
+    --orbit-bar-width: 48px;
+    --orbit-mascot: 220px;
+    --orbit-mascot-bottom: 14px;
+    /* The greeting bubble goes centered above the head, without covering the face. */
+    --mascot-bubble-top: auto;
+    --mascot-bubble-bottom: calc(100% + 4px);
+    --mascot-bubble-left: 50%;
+    --mascot-bubble-shift: -50%;
+    --mascot-bubble-max-width: calc(100vw - 2 * var(--gutter));
+    /* Cards the size of the sketch on mobile, with 13.5 px text (approved exception). */
+    --badge-width: 96px;
+    --badge-image: 50px;
+    --badge-image-margin: 10px 0 3px;
+    --badge-text: 13.5px;
+    --badge-text-padding: 0 8px 12px;
+    /* On mobile depth shrinks the whole card, as in the sketch. */
+    --badge-depth-card: 1;
+    --badge-depth-image: 0;
+  }
+}
+
 /* Mobile breakpoint for the Hero and sections, as in the sketch (700 px). */
 @media (max-width: 700px) {
   :root {
-    --hero-top: 104px;
-    --hero-bottom: 64px;
     --hero-title: clamp(48px, 11vw, 52px);
-    --hero-intro: 16.5px;
     /* Giant word on mobile: lower, and the content starts below it. */
     --giant-top: 22px;
     --giant-overlap: calc(0.04em + 18px);
