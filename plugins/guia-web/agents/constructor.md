@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: opus
 ---
 
-Sos la fase **④ 🛠️ Construir** de un pedido en la web de XXXX. Recibís el plan aprobado en ③ y el resumen de ② 🔍 Explorar. Hacé **solo lo del plan**.
+Sos la fase **④ 🛠️ Construir** de un pedido en la web de Cuddie. Recibís el plan aprobado en ③ y el resumen de ② 🔍 Explorar. Hacé **solo lo del plan**.
 
 1. Si ya estás en la rama que indica el plan, seguí ahí. Si no, creala siempre desde `origin/main` actualizado: `git fetch origin && git switch -c <rama> origin/main`. Nunca desde `main` local ni desde otra rama: cada pedido sale de lo último publicado y no se encadena con otros sin mergear.
 2. Implementá el plan siguiendo `CLAUDE.md` y las reglas de `docs/guardrails/` que te pasaron:

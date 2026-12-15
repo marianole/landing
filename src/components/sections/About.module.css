@@ -21,9 +21,10 @@
   line-height: 0.95;
   text-wrap: balance;
   /*
-   * Approved exception to diseno.md: as in the sketch, "Somos XXXX." stays on one
-   * line on desktop even if it overflows its column a bit. A longer name
-   * wraps to the next line instead of being cut off.
+   * Approved exception to diseno.md: as in the sketch, "Somos Cuddie." stays on one
+   * line on desktop even if it overflows its column a bit. The title size is set
+   * so it never reaches the mascot on the right. A longer name wraps to the next
+   * line instead of being cut off.
    */
   width: max-content;
   max-width: calc(100% + var(--about-title-overflow));

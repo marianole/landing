@@ -1,9 +1,9 @@
 /**
- * Agency details. The name is still provisional: always use it from here.
+ * Agency details. The agency and the mascot are both called Cuddie: always use the name from here.
  * Values in square brackets are still to be defined.
  */
 export const site = {
-  name: "XXXX",
+  name: "Cuddie",
   domain: "[dominio]",
   email: "[hola@xxxx.com.ar]",
   social: {

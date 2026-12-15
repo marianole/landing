@@ -16,7 +16,7 @@ export const hero = {
     { href: "#servicios", text: "Ver servicios", icon: "down", variant: "outline" },
   ],
   mascot: {
-    alt: "[nombre de la mascota], nuestro peluche con bufanda, saludando",
+    alt: `${site.name}, nuestro peluche con bufanda, saludando`,
     greeting: `¡Holaaa, soy ${site.name}!`,
   },
   /** Badges orbiting the mascot. Their images are decorative. */

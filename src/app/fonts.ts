@@ -3,15 +3,15 @@ import { Barlow } from "next/font/google";
 
 export const hilo = localFont({
   src: [
-    { path: "../fonts/XXXXHilo-Regular.woff", weight: "400", style: "normal" },
-    { path: "../fonts/XXXXHilo-Bold.woff", weight: "700", style: "normal" },
+    { path: "../fonts/CuddieHilo-Regular.woff", weight: "400", style: "normal" },
+    { path: "../fonts/CuddieHilo-Bold.woff", weight: "700", style: "normal" },
   ],
   variable: "--font-hilo",
   display: "swap",
 });
 
 export const hiloPuntada = localFont({
-  src: [{ path: "../fonts/XXXXHiloPuntada-Regular.woff", weight: "400", style: "normal" }],
+  src: [{ path: "../fonts/CuddieHiloPuntada-Regular.woff", weight: "400", style: "normal" }],
   variable: "--font-hilo-puntada",
   display: "swap",
   preload: false,
