@@ -11,10 +11,24 @@ const expectedOrder = [
   "contacto",
 ];
 
+const aboutSentence =
+  "Del otro lado hay personas, no una plantilla. Te escuchamos sin apuro, te explicamos todo en simple y armamos tu web con vos, con fechas claras desde el principio.";
+
 /** Scrolls the page without animation and waits for the scroll to settle. */
 async function scrollTo(page: Page, y: number) {
   await page.evaluate((target) => window.scrollTo({ top: target, behavior: "instant" }), y);
   await page.waitForFunction((target) => Math.round(window.scrollY) === target, y);
+}
+
+/** Scrolls until the About sentence is fully in place (its top at 37% of the screen). */
+async function scrollToSentenceEnd(page: Page) {
+  const y = await page
+    .locator("#conocenos p")
+    .evaluate(
+      (element) =>
+        element.getBoundingClientRect().top + window.scrollY - Math.round(window.innerHeight * 0.3),
+    );
+  await scrollTo(page, Math.round(y));
 }
 
 test.describe("home", () => {
@@ -154,29 +168,40 @@ test.describe("home", () => {
     await expect(page.locator("#inicio [aria-live='polite']")).toHaveText("");
   });
 
-  test("About is visible and the dots change the scene", async ({ page }) => {
+  test("About has its heading and the full sentence in the server HTML", async ({
+    page,
+    request,
+  }) => {
     const section = page.locator("#conocenos");
-    await expect(section.getByRole("heading", { level: 2, name: /^Somos/ })).toBeVisible();
-    await expect(section.getByText("Te escuchamos", { exact: true })).toBeVisible();
-    const dot = section.getByRole("button", { name: "Ver escena 2: Trabajamos en equipo" });
-    await dot.click();
-    await expect(dot).toHaveAttribute("aria-pressed", "true");
-    // Inactive scenes stay hidden from screen readers (and transparent on screen).
-    await expect(
-      section.locator("[aria-hidden='false']", { hasText: "Trabajamos en equipo" }),
-    ).toHaveCount(1);
-    await expect(section.locator("[aria-hidden='true']", { hasText: "Te escuchamos" })).toHaveCount(
-      1,
-    );
+    await expect(section.getByRole("heading", { level: 2, name: "Conocenos" })).toHaveCount(1);
+    await expect(page.getByRole("region", { name: "Conocenos" })).toHaveCount(1);
+    const html = await (await request.get("/")).text();
+    const text = html
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .replace(/&quot;/g, '"');
+    expect(text).toContain(aboutSentence);
   });
 
-  test("with reduced motion the About scenes do not advance on their own", async ({ page }) => {
+  test("with reduced motion all the About words are visible", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
-    const first = page.getByRole("button", { name: "Ver escena 1: Te escuchamos" });
-    await expect(first).toHaveAttribute("aria-pressed", "true");
-    await page.waitForTimeout(4000);
-    await expect(first).toHaveAttribute("aria-pressed", "true");
+    const words = page.locator("#conocenos p span");
+    await expect(words.first()).toBeAttached();
+    for (const word of await words.all()) {
+      await expect(word).toHaveCSS("opacity", "1");
+      await expect(word).toHaveCSS("transform", "none");
+    }
+  });
+
+  test("the About words fall into place when scrolling to the section", async ({ page }) => {
+    const text = page.locator("#conocenos p");
+    await expect(text).toHaveAttribute("data-fall", "");
+    await expect(text).toHaveText(aboutSentence);
+    await scrollToSentenceEnd(page);
+    for (const word of await text.locator("span").all()) {
+      await expect(word).toHaveCSS("opacity", "1");
+    }
   });
 
   test("Services shows its heading and three cards that link to Contact", async ({ page }) => {
@@ -269,6 +294,20 @@ test.describe("home", () => {
     expect(box?.y ?? -1).toBeGreaterThanOrEqual(0);
   });
 
+  test("the About words do not cause horizontal scroll while they fall", async ({ page }) => {
+    const text = page.locator("#conocenos p");
+    const top = await text.evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
+    const height = await page.evaluate(() => window.innerHeight);
+    for (const offset of [0.9, 0.7, 0.5, 0.3]) {
+      await scrollTo(page, Math.round(top - height * offset));
+      await page.waitForTimeout(300);
+      const overflows = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflows).toBe(false);
+    }
+  });
+
   test("has no horizontal scroll", async ({ page }) => {
     const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -277,6 +316,11 @@ test.describe("home", () => {
   });
 
   test("has no serious accessibility issues", async ({ page }) => {
+    // The About words start invisible and fade while they fall: check once all are in place.
+    await scrollToSentenceEnd(page);
+    for (const word of await page.locator("#conocenos p span").all()) {
+      await expect(word).toHaveCSS("opacity", "1");
+    }
     const result = await new AxeBuilder({ page }).analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",

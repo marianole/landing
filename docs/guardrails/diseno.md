@@ -23,7 +23,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1), blanco sobre lima (`-
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px.
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo la excepción (d) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
 - **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5.
 - Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` y párrafos con `text-wrap: pretty`.
@@ -44,13 +44,13 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1), blanco sobre lima (`-
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva.
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración.
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo la excepción (a) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a) y (c) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
 - Lo que ya anima el bosquejo (la palabra que cambia en el hero y las entradas al scrollear) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo.
-- El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla.
+- El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
 - Transiciones de interfaz de 150 a 250 ms, con salida suave.
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
@@ -61,6 +61,11 @@ Aprobadas por la persona el 14/12/2026, solo para el Hero. No valen para otras s
 - **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro, fuera de pantalla y con un botón de pausa visible. Con movimiento reducido quedan quietas y el botón no aparece. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
   - **En celular, igual al bosquejo:** mismo tamaño de tarjetas, letra de 13,5 px (la escala de profundidad achica toda la tarjeta, como en el bosquejo), misma inclinación y mismo alto de órbita (unos 500 px), aunque por momentos unas etiquetas tapen a otras o a la mascota.
 - **(b) Tarjetas de vidrio.** Las tarjetas de esa órbita usan fondo blanco translúcido con desenfoque (tipo vidrio), con los tokens `--badge-*`.
+
+Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras secciones.
+
+- **(c) Palabras que caen.** En la frase de Conocenos, las palabras arrancan invisibles y caen inclinadas, con un rebote chico, a medida que se scrollea. Sin JavaScript o con movimiento reducido, la frase se ve entera desde el inicio y no se mueve.
+- **(d) Palabras destacadas.** "personas," y "con vos," van en Hilo Bold y en lima, a 32 px en celular (por debajo de los 48 px de la regla).
 
 ## Checklist de cada sección
 

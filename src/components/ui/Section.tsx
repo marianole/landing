@@ -6,10 +6,21 @@ export type SectionStripe = "lime" | "violet" | "ink";
 export type SectionHeight = "small" | "medium" | "large" | "extra";
 export type SectionPadding = "normal" | "hero" | "giant";
 
-type Props = {
+/** How screen readers name the section: a label, or the id of a heading inside it. */
+type Naming =
+  | {
+      /** Section name for screen readers. */
+      label: string;
+      labelledBy?: never;
+    }
+  | {
+      label?: never;
+      /** Id of the section's own heading, used as its name (avoids naming it twice). */
+      labelledBy: string;
+    };
+
+type Props = Naming & {
   id: string;
-  /** Section name for screen readers. */
-  label: string;
   tone: SectionTone;
   /** Color of the top stripe. No stripe if omitted. */
   stripe?: SectionStripe;
@@ -23,7 +34,16 @@ type Props = {
   children?: ReactNode;
 };
 
-export function Section({ id, label, tone, stripe, height, padding = "normal", children }: Props) {
+export function Section({
+  id,
+  label,
+  labelledBy,
+  tone,
+  stripe,
+  height,
+  padding = "normal",
+  children,
+}: Props) {
   const classes = [
     styles.section,
     styles[`tone-${tone}`],
@@ -35,7 +55,7 @@ export function Section({ id, label, tone, stripe, height, padding = "normal", c
     .join(" ");
 
   return (
-    <section id={id} aria-label={label} className={classes}>
+    <section id={id} aria-label={label} aria-labelledby={labelledBy} className={classes}>
       <div className={styles.container}>{children}</div>
     </section>
   );

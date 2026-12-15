@@ -1,0 +1,43 @@
+/* About sentence, as in sketch v31. */
+.text {
+  position: relative;
+  z-index: 1;
+  max-width: var(--about-text-max);
+  margin: var(--about-text-top) auto 0;
+  font-weight: 800;
+  font-size: var(--about-text);
+  line-height: var(--about-text-leading);
+  letter-spacing: var(--about-text-tracking);
+  text-align: center;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* Approved exception (d) in diseno.md: Hilo Bold from 32 px on mobile. */
+.highlight {
+  color: var(--lime);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/*
+ * Approved exception (c) in diseno.md: the words fall tilted, with a small bounce, as you
+ * scroll. They only hide once JavaScript sets data-fall; without it everything is visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .text[data-fall] .word {
+    opacity: 0;
+    transform: translateY(var(--about-fall-distance)) rotate(var(--tilt));
+    transition:
+      transform var(--about-fall-duration) var(--about-fall-easing),
+      opacity var(--about-fall-fade);
+  }
+
+  .text[data-fall] .on {
+    opacity: 1;
+    transform: none;
+  }
+}

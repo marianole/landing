@@ -147,7 +147,7 @@
   /* Sections with a giant background word (sketch v31) */
   --giant-top: 16px;
   /* Width of each word in Barlow 900, in em: this makes the word span the content width. */
-  --giant-ratio-about: 5.32;
+  --giant-ratio-about: 4.71;
   --giant-ratio-services: 4.53;
   --giant-opacity: 0.1;
   --giant-opacity-sand: 0.09;
@@ -157,35 +157,21 @@
   --section-bar-height: 6px;
   --section-bar-top: 14px;
   --section-bar-radius: 4px;
-  --section-subtitle: clamp(22px, 2.2vw, 32px);
-  --section-subtitle-top: 12px;
   --section-lead: clamp(17px, 1.35vw, 20px);
-  --section-lead-top: 10px;
-  --section-lead-max: 560px;
 
-  /* About */
-  --about-title: clamp(56px, 6.8vw, 106px);
-  /* How far the title may overflow its column, as in the sketch. */
-  --about-title-overflow: 120px;
-  --about-gap: 48px;
-  --about-story-top: -24px;
-  --story-height: 340px;
-  --story-mascot: 300px;
-  --story-circle: 300px;
-  --story-mascot-shadow: drop-shadow(0 26px 24px color-mix(in srgb, var(--ink) 28%, transparent));
-  --story-mascot-offset: -40px;
-  --story-bubble-width: 220px;
-  --story-bubble-padding: 16px 20px;
-  --story-bubble-radius: 22px 22px 22px 6px;
-  --story-bubble-radius-left: 22px 22px 6px 22px;
-  --story-bubble-shadow: 8px 8px 0 var(--lime);
-  --story-bubble-outside: -34px;
-  --story-bubble-gap: 4px;
-  --story-bubble-title: clamp(20px, 2.1vw, 26px);
-  --story-bubble-text: 16px;
-  --story-dot: 10px;
-  --story-dot-active: 30px;
-  --story-dots-bottom: 6px;
+  /* About: a single sentence whose words fall into place (sketch v31) */
+  --about-top: 200px;
+  --about-bottom: 150px;
+  --about-giant-top: 28px;
+  --about-text-top: 26px;
+  --about-text: clamp(32px, 4.6vw, 72px);
+  --about-text-leading: 1.08;
+  --about-text-tracking: -0.03em;
+  --about-text-max: 26ch;
+  --about-fall-distance: -140px;
+  --about-fall-duration: 0.8s;
+  --about-fall-fade: 0.25s;
+  --about-fall-easing: cubic-bezier(0.25, 1.45, 0.45, 1);
 
   /* Services */
   --services-title: clamp(48px, 6.8vw, 104px);
@@ -224,31 +210,17 @@
   --button-icon-card: 16px;
 }
 
-/* About and Services breakpoints, as in the sketch (980 and 600 px). */
+/* Services breakpoint, as in the sketch (980 px). */
 @media (max-width: 980px) {
   :root {
     --services-gap: 32px;
-    --about-story-top: 0px;
-    --story-height: 330px;
-    --story-mascot: 260px;
-    --story-circle: 270px;
-    --story-bubble-outside: 0px;
   }
 }
 
-@media (max-width: 600px) {
-  :root {
-    --story-height: 300px;
-    --story-mascot: 220px;
-    --story-circle: 220px;
-    --story-bubble-width: 200px;
-    --story-bubble-padding: 12px 14px;
-  }
-}
-
-/* Hero orbit and intro row breakpoint, as in the design (900 px). */
+/* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
 @media (max-width: 900px) {
   :root {
+    --about-bottom: 110px;
     --hero-top: 110px;
     --hero-bottom: 20px;
     /* Mobile orbit same as the sketch (approved exception in diseno.md): same ellipse and tilt;
@@ -289,7 +261,6 @@
     /* Giant word on mobile: lower, and the content starts below it. */
     --giant-top: 22px;
     --giant-overlap: calc(0.04em + 18px);
-    --about-title: clamp(48px, 14vw, 64px);
     --section-lead: 16.5px;
     --giant-opacity-sand: 0.1;
     --services-title: clamp(42px, 12vw, 56px);
