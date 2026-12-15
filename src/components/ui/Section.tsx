@@ -6,10 +6,22 @@ export type SectionStripe = "lime" | "violet" | "ink";
 export type SectionHeight = "small" | "medium" | "large" | "extra";
 export type SectionPadding = "normal" | "hero" | "giant";
 
-type Props = {
+/** How screen readers name the section: a label, or the id of a heading inside it. */
+type Naming =
+  | {
+      /** Section name for screen readers. */
+      label: string;
+      labelledBy?: never;
+    }
+  | {
+      label?: never;
+      /** Id of the section's own heading, used as its name (avoids naming it twice). */
+      labelledBy: string;
+    };
+
+type Props = Naming & {
   id: string;
-  /** Section name for screen readers. */
-  label: string;
+  /** Background and text color. On the home page, PageTone fades the page to it on scroll. */
   tone: SectionTone;
   /** Color of the top stripe. No stripe if omitted. */
   stripe?: SectionStripe;
@@ -20,22 +32,40 @@ type Props = {
    * "giant" shrinks the top padding: the giant background word takes that space.
    */
   padding?: SectionPadding;
+  /** Static background texture over the tone (the Hero's dot grid, as in the sketch). */
+  pattern?: "dots";
   children?: ReactNode;
 };
 
-export function Section({ id, label, tone, stripe, height, padding = "normal", children }: Props) {
+export function Section({
+  id,
+  label,
+  labelledBy,
+  tone,
+  stripe,
+  height,
+  padding = "normal",
+  pattern,
+  children,
+}: Props) {
   const classes = [
     styles.section,
-    styles[`tone-${tone}`],
     stripe ? styles[`stripe-${stripe}`] : undefined,
     height ? styles[`height-${height}`] : undefined,
     padding === "normal" ? undefined : styles[`padding-${padding}`],
+    pattern ? styles[`pattern-${pattern}`] : undefined,
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <section id={id} aria-label={label} className={classes}>
+    <section
+      id={id}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      className={classes}
+      data-tone={tone}
+    >
       <div className={styles.container}>{children}</div>
     </section>
   );

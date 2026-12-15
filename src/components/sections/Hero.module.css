@@ -50,6 +50,8 @@
 
 /* Intro and buttons, side by side. */
 .row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -59,7 +61,6 @@
 
 .intro {
   max-width: var(--hero-intro-max);
-  color: var(--ink);
   font-weight: 500;
   font-size: var(--hero-intro);
   line-height: 1.35;

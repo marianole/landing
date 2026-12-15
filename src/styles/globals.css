@@ -28,6 +28,61 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Section tones: background and text color of each tone, in one place. They apply to each
+ * section (data-tone) and, on the home page, to the whole page (html[data-page-tone], set by
+ * PageTone). Approved exception (e) in diseno.md: the page fades between them as you scroll;
+ * instantly with reduced motion.
+ */
+[data-tone="cream"],
+[data-page-tone="cream"] {
+  --tone-bg: var(--cream);
+  --tone-text: var(--ink);
+}
+
+[data-tone="white"],
+[data-page-tone="white"] {
+  --tone-bg: var(--white);
+  --tone-text: var(--ink);
+}
+
+[data-tone="violet"],
+[data-page-tone="violet"] {
+  --tone-bg: var(--violet);
+  --tone-text: var(--white);
+}
+
+[data-tone="ink"],
+[data-page-tone="ink"] {
+  --tone-bg: var(--ink);
+  --tone-text: var(--sand);
+}
+
+[data-tone="lime-soft"],
+[data-page-tone="lime-soft"] {
+  --tone-bg: var(--lime-soft);
+  --tone-text: var(--ink);
+}
+
+[data-tone="lime"],
+[data-page-tone="lime"] {
+  --tone-bg: var(--lime);
+  --tone-text: var(--ink);
+}
+
+html[data-page-tone] body {
+  background: var(--tone-bg);
+  color: var(--tone-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-page-fade] body {
+    transition:
+      background-color var(--page-fade) var(--ease),
+      color var(--page-fade) var(--ease);
+  }
+}
+
 img,
 picture,
 svg {

@@ -13,16 +13,31 @@
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
+  /* As in the sketch: the word takes the text color of its tone, very faint. */
+  color: currentColor;
+  opacity: var(--giant-opacity-light);
 }
 
-.tone-white {
-  color: var(--white);
-  opacity: var(--giant-opacity);
+/* Without JavaScript: the opacity of the section's own tone. */
+[data-tone="violet"] .giant,
+[data-tone="ink"] .giant {
+  opacity: var(--giant-opacity-dark);
 }
 
-.tone-sand {
-  color: var(--sand);
-  opacity: var(--giant-opacity-sand);
+/* With the page tone (approved exception (e)): the opacity follows the page, as the color does. */
+:global(html[data-page-tone]) .giant {
+  opacity: var(--giant-opacity-light);
+}
+
+:global(html[data-page-tone="violet"]) .giant,
+:global(html[data-page-tone="ink"]) .giant {
+  opacity: var(--giant-opacity-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-page-fade]) .giant {
+    transition: opacity var(--page-fade) var(--ease);
+  }
 }
 
 .letter {

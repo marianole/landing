@@ -17,7 +17,6 @@ export const hero = {
   ],
   mascot: {
     alt: `${site.name}, nuestro peluche con bufanda, saludando`,
-    greeting: `¡Holaaa, soy ${site.name}!`,
   },
   /** Badges orbiting the mascot. Their images are decorative. */
   orbit: {
@@ -49,12 +48,7 @@ export const hero = {
         image: { src: "/img/badge-speech-bubble.webp", width: 443, height: 419 },
       },
     ],
-    pause: {
-      pause: { text: "Pausar", label: "Pausar el giro de las etiquetas" },
-      resume: { text: "Reanudar", label: "Reanudar el giro de las etiquetas" },
-    },
   },
 } as const;
 
 export type OrbitBadge = (typeof hero.orbit.badges)[number];
-export type OrbitPauseCopy = typeof hero.orbit.pause;

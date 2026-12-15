@@ -10,7 +10,7 @@ import { RotatingWord } from "./RotatingWord";
 /** Home page Hero (#inicio). The H1 is complete in the server HTML. */
 export function Hero() {
   return (
-    <Section id="inicio" label={home.sections.home} tone="cream" padding="hero">
+    <Section id="inicio" label={home.sections.home} tone="cream" padding="hero" pattern="dots">
       <h1 className={styles.title}>
         {hero.title.start} <span className="sr-only">{hero.title.end}</span>
         <span className={styles.typing} aria-hidden="true">
@@ -41,8 +41,8 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <HeroOrbit label={hero.orbit.label} badges={hero.orbit.badges} pause={hero.orbit.pause}>
-        <HeroMascot alt={hero.mascot.alt} greeting={hero.mascot.greeting} circle={false} />
+      <HeroOrbit label={hero.orbit.label} badges={hero.orbit.badges}>
+        <HeroMascot alt={hero.mascot.alt} />
       </HeroOrbit>
     </Section>
   );

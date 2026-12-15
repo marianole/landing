@@ -19,11 +19,11 @@ Solo estos. Se usan como variables desde `src/styles/tokens.css`, nunca como hex
 | `--white` (blanco) | #FFFFFF | Tarjetas, calendario, campos |
 | `--whatsapp` | #25D366 | Solo el botón de WhatsApp |
 
-Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1). La bufanda de la mascota es siempre lima.
+Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e)), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1). La bufanda de la mascota es siempre lima.
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px.
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo la excepción (d) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
 - **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5.
 - Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` y párrafos con `text-wrap: pretty`.
@@ -39,28 +39,38 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1), blanco sobre lima (`-
 
 - Etiquetas o "chips" arriba de un título (eyebrows).
 - Numeración tipo 01 / 02 / 03, salvo que el orden sea información necesaria.
-- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo la excepción (b) de abajo).
+- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo las excepciones (b) y (f) de abajo).
 - Bordes de color a un costado de tarjetas o avisos.
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva.
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración.
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo la excepción (a) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a) y (c) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero y las entradas al scrollear) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo.
-- El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla.
-- Transiciones de interfaz de 150 a 250 ms, con salida suave.
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo.
+- El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo la excepción (e) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
 
 Aprobadas por la persona el 14/12/2026, solo para el Hero. No valen para otras secciones.
 
-- **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro, fuera de pantalla y con un botón de pausa visible. Con movimiento reducido quedan quietas y el botón no aparece. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
+- **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro y fuera de pantalla. No hay botón de pausa, como en el bosquejo (aprobado por la persona el 15/12/2026): eso significa que desde el celular o con el teclado no hay forma de frenarlas, y se acepta como parte de la excepción. Con movimiento reducido quedan quietas. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
   - **En celular, igual al bosquejo:** mismo tamaño de tarjetas, letra de 13,5 px (la escala de profundidad achica toda la tarjeta, como en el bosquejo), misma inclinación y mismo alto de órbita (unos 500 px), aunque por momentos unas etiquetas tapen a otras o a la mascota.
 - **(b) Tarjetas de vidrio.** Las tarjetas de esa órbita usan fondo blanco translúcido con desenfoque (tipo vidrio), con los tokens `--badge-*`.
+
+Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras secciones.
+
+- **(c) Palabras que caen.** En la frase de Conocenos, las palabras arrancan invisibles y caen inclinadas, con un rebote chico, a medida que se scrollea. Sin JavaScript o con movimiento reducido, la frase se ve entera desde el inicio y no se mueve.
+- **(d) Palabras destacadas.** "personas," y "con vos," van en Hilo Bold y en lima, a 32 px en celular (por debajo de los 48 px de la regla).
+
+Aprobadas por la persona el 14/12/2026, para la portada.
+
+- **(e) El fondo cambia de color entre secciones.** Al scrollear, el fondo de la página pasa suavemente (unos 0,8 s, como en el bosquejo) al color de la sección que está en el medio de la pantalla. Es la animación del bosquejo y queda fuera de la regla de 150 a 250 ms. Con movimiento reducido el color cambia de golpe; sin JavaScript cada sección muestra su propio fondo, con cortes netos. Al entrar a Conocenos, "personas," y "con vos," pueden verse en lima sobre crema mientras el borde de arriba de Conocenos está en la mitad de abajo de la pantalla (al scrollear es un instante; con el scroll quieto o con movimiento reducido se queda), igual que en el bosquejo: aprobado como excepción a "nunca lima sobre crema" solo para ese paso.
+- **(f) Mancha crema detrás de la mascota.** Solo en el Hero: una mancha crema de bordes suaves detrás de la mascota y la órbita, como en el bosquejo, para que esa zona siga crema mientras el fondo cambia. Es una excepción a "halos".
 
 ## Checklist de cada sección
 

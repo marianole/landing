@@ -11,11 +11,50 @@ const expectedOrder = [
   "contacto",
 ];
 
+const aboutSentence =
+  "Del otro lado hay personas, no una plantilla. Te escuchamos sin apuro, te explicamos todo en simple y armamos tu web con vos, con fechas claras desde el principio.";
+
 /** Scrolls the page without animation and waits for the scroll to settle. */
 async function scrollTo(page: Page, y: number) {
   await page.evaluate((target) => window.scrollTo({ top: target, behavior: "instant" }), y);
   await page.waitForFunction((target) => Math.round(window.scrollY) === target, y);
 }
+
+/** Scrolls until the About sentence is fully in place (its top at 37% of the screen). */
+async function scrollToSentenceEnd(page: Page) {
+  const y = await page
+    .locator("#conocenos p")
+    .evaluate(
+      (element) =>
+        element.getBoundingClientRect().top + window.scrollY - Math.round(window.innerHeight * 0.3),
+    );
+  await scrollTo(page, Math.round(y));
+}
+
+const violet = "rgb(75, 46, 131)";
+
+/** Scrolls until the top of a section sits at 30% of the screen (it then crosses the middle). */
+async function scrollToSection(page: Page, id: string) {
+  const y = await page
+    .locator(`#${id}`)
+    .evaluate(
+      (element) =>
+        element.getBoundingClientRect().top + window.scrollY - Math.round(window.innerHeight * 0.3),
+    );
+  await scrollTo(page, Math.round(y));
+}
+
+test.describe("home without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("each section keeps its own background", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveAttribute("data-page-tone");
+    await expect(page.locator("#inicio")).toHaveCSS("background-color", "rgb(252, 248, 240)");
+    await expect(page.locator("#conocenos")).toHaveCSS("background-color", violet);
+    await expect(page.locator("#servicios")).toHaveCSS("background-color", "rgb(46, 27, 85)");
+  });
+});
 
 test.describe("home", () => {
   test.beforeEach(async ({ page }) => {
@@ -83,24 +122,19 @@ test.describe("home", () => {
     });
   }
 
-  test("the orbit shows seven badges and pauses with the keyboard", async ({ page }) => {
+  test("the orbit shows seven badges, has no pause button and stops on hover", async ({ page }) => {
     const list = page.getByRole("list", { name: "Modalidad de trabajo" });
     await expect(list.getByRole("listitem")).toHaveCount(7);
+    await expect(page.getByRole("button", { name: /giro de las etiquetas/ })).toHaveCount(0);
     const first = list.getByRole("listitem").first();
     const position = () => first.evaluate((li) => li.style.getPropertyValue("--cos"));
     await expect.poll(position).not.toBe("1.0000");
-    const pause = page.getByRole("button", { name: "Pausar el giro de las etiquetas" });
-    await pause.focus();
-    await page.keyboard.press("Enter");
-    const resume = page.getByRole("button", { name: "Reanudar el giro de las etiquetas" });
-    await expect(resume).toBeVisible();
-    await expect(resume).toBeFocused();
+    // Mouse over the orbit (its center is the mascot), as in the sketch's mouseenter.
+    await list.locator("..").hover();
+    await page.waitForTimeout(100);
     const still = await position();
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(500);
     expect(await position()).toBe(still);
-    await page.keyboard.press("Enter");
-    await expect(pause).toBeVisible();
-    await expect.poll(position).not.toBe(still);
   });
 
   test("with reduced motion the orbit stays still and has no pause button", async ({ page }) => {
@@ -144,39 +178,55 @@ test.describe("home", () => {
     await expect(word).toHaveText("tu negocio.");
   });
 
-  test("the mascot can be triggered with the keyboard", async ({ page }) => {
-    const mascot = page.getByRole("button", { name: /nuestro peluche con bufanda/ });
-    await mascot.focus();
-    await expect(mascot).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText(/Holaaa/);
-    await page.keyboard.press("Space");
-    await expect(page.locator("#inicio [aria-live='polite']")).toHaveText("");
+  test("the mascot is a still image, not focusable and without animation", async ({ page }) => {
+    const mascot = page.getByRole("img", { name: /nuestro peluche con bufanda/ });
+    await expect(mascot).toBeVisible();
+    await expect(page.getByRole("button", { name: /nuestro peluche con bufanda/ })).toHaveCount(0);
+    const still = await mascot.evaluate((img) => {
+      const chain = [img, img.parentElement].filter((el): el is HTMLElement => el !== null);
+      return {
+        focusable: img.tabIndex >= 0 || img.closest("button, a, [tabindex]") !== null,
+        animations: chain.map((el) => getComputedStyle(el).animationName),
+      };
+    });
+    expect(still.focusable).toBe(false);
+    expect(still.animations.every((name) => name === "none")).toBe(true);
   });
 
-  test("About is visible and the dots change the scene", async ({ page }) => {
+  test("About has its heading and the full sentence in the server HTML", async ({
+    page,
+    request,
+  }) => {
     const section = page.locator("#conocenos");
-    await expect(section.getByRole("heading", { level: 2, name: /^Somos/ })).toBeVisible();
-    await expect(section.getByText("Te escuchamos", { exact: true })).toBeVisible();
-    const dot = section.getByRole("button", { name: "Ver escena 2: Trabajamos en equipo" });
-    await dot.click();
-    await expect(dot).toHaveAttribute("aria-pressed", "true");
-    // Inactive scenes stay hidden from screen readers (and transparent on screen).
-    await expect(
-      section.locator("[aria-hidden='false']", { hasText: "Trabajamos en equipo" }),
-    ).toHaveCount(1);
-    await expect(section.locator("[aria-hidden='true']", { hasText: "Te escuchamos" })).toHaveCount(
-      1,
-    );
+    await expect(section.getByRole("heading", { level: 2, name: "Conocenos" })).toHaveCount(1);
+    await expect(page.getByRole("region", { name: "Conocenos" })).toHaveCount(1);
+    const html = await (await request.get("/")).text();
+    const text = html
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .replace(/&quot;/g, '"');
+    expect(text).toContain(aboutSentence);
   });
 
-  test("with reduced motion the About scenes do not advance on their own", async ({ page }) => {
+  test("with reduced motion all the About words are visible", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
-    const first = page.getByRole("button", { name: "Ver escena 1: Te escuchamos" });
-    await expect(first).toHaveAttribute("aria-pressed", "true");
-    await page.waitForTimeout(4000);
-    await expect(first).toHaveAttribute("aria-pressed", "true");
+    const words = page.locator("#conocenos p span");
+    await expect(words.first()).toBeAttached();
+    for (const word of await words.all()) {
+      await expect(word).toHaveCSS("opacity", "1");
+      await expect(word).toHaveCSS("transform", "none");
+    }
+  });
+
+  test("the About words fall into place when scrolling to the section", async ({ page }) => {
+    const text = page.locator("#conocenos p");
+    await expect(text).toHaveAttribute("data-fall", "");
+    await expect(text).toHaveText(aboutSentence);
+    await scrollToSentenceEnd(page);
+    for (const word of await text.locator("span").all()) {
+      await expect(word).toHaveCSS("opacity", "1");
+    }
   });
 
   test("Services shows its heading and three cards that link to Contact", async ({ page }) => {
@@ -269,6 +319,41 @@ test.describe("home", () => {
     expect(box?.y ?? -1).toBeGreaterThanOrEqual(0);
   });
 
+  test("the About words do not cause horizontal scroll while they fall", async ({ page }) => {
+    const text = page.locator("#conocenos p");
+    const top = await text.evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
+    const height = await page.evaluate(() => window.innerHeight);
+    for (const offset of [0.9, 0.7, 0.5, 0.3]) {
+      await scrollTo(page, Math.round(top - height * offset));
+      await page.waitForTimeout(300);
+      const overflows = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflows).toBe(false);
+    }
+  });
+
+  test("the page background fades to the section in the middle of the screen", async ({ page }) => {
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-page-tone", "cream");
+    await scrollToSection(page, "conocenos");
+    await expect(html).toHaveAttribute("data-page-tone", "violet");
+    await expect(page.locator("#conocenos")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    // Waits for the fade to finish.
+    await expect(page.locator("body")).toHaveCSS("background-color", violet);
+    await expect(page.locator("body")).toHaveCSS("color", "rgb(255, 255, 255)");
+  });
+
+  test("with reduced motion the page background changes at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "cream");
+    await scrollToSection(page, "conocenos");
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "violet");
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(background).toBe(violet);
+  });
+
   test("has no horizontal scroll", async ({ page }) => {
     const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -277,6 +362,13 @@ test.describe("home", () => {
   });
 
   test("has no serious accessibility issues", async ({ page }) => {
+    // The About words start invisible and fade while they fall: check once all are in place.
+    await scrollToSentenceEnd(page);
+    for (const word of await page.locator("#conocenos p span").all()) {
+      await expect(word).toHaveCSS("opacity", "1");
+    }
+    // The page background fades to violet: check once the fade is over.
+    await expect(page.locator("body")).toHaveCSS("background-color", violet);
     const result = await new AxeBuilder({ page }).analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",

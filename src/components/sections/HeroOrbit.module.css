@@ -1,5 +1,5 @@
-/* Hero orbit. Approved exceptions in diseno.md: it turns on its own, with pause, and the
-   cards have a translucent glass background. */
+/* Hero orbit. Approved exceptions in diseno.md: it turns on its own (no pause button, as in
+   the sketch), and the cards have a translucent glass background. */
 
 .root {
   display: flex;
@@ -14,6 +14,20 @@
   container-type: inline-size;
   width: min(100%, var(--orbit-width));
   height: var(--orbit-height);
+}
+
+/*
+ * Approved exception (f) in diseno.md: a soft cream patch behind the mascot, as in the sketch.
+ * While the page fades to the next section's color, the mascot area stays cream.
+ */
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: var(--orbit-patch-inset);
+  z-index: 0;
+  background: var(--cream);
+  mask: var(--orbit-patch-mask);
+  pointer-events: none;
 }
 
 .bars {
@@ -71,11 +85,10 @@
   transform: translate(-50%, -50%);
 }
 
-/* No z-index or transform here: that way the mascot and its bubble stack together with the
-   cards (the mascot between the back and front cards; the bubble above all of them). */
+/* No z-index or transform here: that way the mascot stacks together with the cards
+   (between the back and front cards). */
 .center {
   --mascot-layer: var(--orbit-layer-mascot);
-  --mascot-bubble-layer: var(--orbit-layer-bubble);
   position: absolute;
   left: 0;
   right: 0;
@@ -131,42 +144,4 @@
   font-weight: 800;
   font-size: var(--badge-text);
   line-height: 1.15;
-}
-
-.pause {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--orbit-pause-gap);
-  min-width: var(--touch-min);
-  min-height: var(--touch-min);
-  padding: var(--orbit-pause-padding);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  box-shadow: inset 0 0 0 var(--border-thick) var(--ink);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: var(--nav-text);
-  cursor: pointer;
-  transition:
-    background-color var(--transition),
-    color var(--transition);
-}
-
-.pause:hover,
-.pause:focus-visible {
-  background: var(--ink);
-  color: var(--white);
-}
-
-.icon {
-  width: var(--orbit-pause-icon);
-  height: var(--orbit-pause-icon);
-}
-
-/* With reduced motion the orbit is still: the button isn't needed. */
-@media (prefers-reduced-motion: reduce) {
-  .pause {
-    display: none;
-  }
 }
