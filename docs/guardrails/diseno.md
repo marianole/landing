@@ -39,20 +39,28 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1), blanco sobre lima (`-
 
 - Etiquetas o "chips" arriba de un título (eyebrows).
 - Numeración tipo 01 / 02 / 03, salvo que el orden sea información necesaria.
-- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos.
+- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo la excepción (b) de abajo).
 - Bordes de color a un costado de tarjetas o avisos.
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva.
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración.
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten.
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo la excepción (a) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero y las entradas al scrollear) se mantiene. No se suman efectos nuevos.
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero y las entradas al scrollear) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo.
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla.
 - Transiciones de interfaz de 150 a 250 ms, con salida suave.
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
+
+## Excepciones aprobadas
+
+Aprobadas por la persona el 14/12/2026, solo para el Hero. No valen para otras secciones.
+
+- **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro, fuera de pantalla y con un botón de pausa visible. Con movimiento reducido quedan quietas y el botón no aparece. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
+  - **En celular, igual al bosquejo:** mismo tamaño de tarjetas, letra de 13,5 px (la escala de profundidad achica toda la tarjeta, como en el bosquejo), misma inclinación y mismo alto de órbita (unos 500 px), aunque por momentos unas etiquetas tapen a otras o a la mascota.
+- **(b) Tarjetas de vidrio.** Las tarjetas de esa órbita usan fondo blanco translúcido con desenfoque (tipo vidrio), con los tokens `--badge-*`.
 
 ## Checklist de cada sección
 

@@ -92,6 +92,23 @@
   background: var(--violet);
 }
 
+/* Outline variant: transparent with an ink border; on hover the ink slides up. */
+.outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--border-thick) var(--ink);
+  color: var(--ink);
+  transition: color var(--transition);
+}
+
+.outline::before {
+  background: var(--ink);
+}
+
+.outline:hover,
+.outline:focus-visible {
+  color: var(--white);
+}
+
 /* The breakpoint is a number: CSS variables don't work inside @media. */
 @media (max-width: 600px) {
   .small {

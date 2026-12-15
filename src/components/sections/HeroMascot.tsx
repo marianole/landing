@@ -15,6 +15,8 @@ type Props = {
   alt: string;
   greeting: string;
   className?: string;
+  /** Violet circle behind the mascot. Not used inside the Hero orbit. */
+  circle?: boolean;
 };
 
 type CuddleKind = "hearts" | "sparkles";
@@ -49,7 +51,8 @@ const images = [
   { src: "/img/mascot-laughing-2.webp", width: 494, height: 554 },
 ] as const;
 
-const sizes = "(max-width: 980px) 300px, 30vw";
+/** Mascot width in the Hero orbit (`--orbit-mascot`). */
+const sizes = "(max-width: 900px) 220px, 340px";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,7 +64,7 @@ function prefersReducedMotion() {
  * With reduced motion it doesn't float, doesn't wave on its own and releases no particles.
  * The automatic wave isn't announced; only the bubble is announced when the person taps it.
  */
-export function HeroMascot({ alt, greeting, className }: Props) {
+export function HeroMascot({ alt, greeting, className, circle = true }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const timers = useRef(new Set<number>());
@@ -205,7 +208,7 @@ export function HeroMascot({ alt, greeting, className }: Props) {
 
   return (
     <div ref={stageRef} className={[styles.stage, className].filter(Boolean).join(" ")}>
-      <div className={styles.circle} aria-hidden="true" />
+      {circle ? <div className={styles.circle} aria-hidden="true" /> : null}
       <button
         ref={buttonRef}
         type="button"
