@@ -18,8 +18,9 @@ Solo estos. Se usan como variables desde `src/styles/tokens.css`, nunca como hex
 | `--line` (línea) | #EAE1D0 | Bordes y separadores; nunca texto |
 | `--white` (blanco) | #FFFFFF | Tarjetas, calendario, campos |
 | `--whatsapp` | #25D366 | Solo el botón de WhatsApp |
+| `--lime-deep` (lima oscuro) | #8CC010 | Solo "Juntos" en Equipo (excepción (s)) |
 
-Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e)), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1; salvo el instante de la excepción (o)). La bufanda de la mascota es siempre lima.
+Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e) y el "Juntos" de la excepción (s), en `--lime-deep`), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1; salvo el instante de la excepción (o)). La bufanda de la mascota es siempre lima.
 
 ## Tipografía
 
@@ -31,7 +32,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Imágenes
 
-- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo la excepción (k) de abajo).
+- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k) y (r) de abajo).
 - Formato WebP o AVIF con `next/image`, con ancho y alto declarados y `alt` que describa la imagen. Las decorativas llevan `alt=""`.
 - Solo fotos reales del equipo, y Clari nunca aparece.
 
@@ -43,15 +44,15 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Bordes de color a un costado de tarjetas o avisos (la barrita del paso abierto de Proceso no es una tarjeta: ver la excepción (m)).
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo la excepción (g) de abajo).
 - Tarjetas dentro de tarjetas.
-- Monospace como decoración.
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h) y (k) de abajo).
+- Monospace como decoración (la etiqueta "Experiencia en" de la excepción (r) va en Barlow).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p) y (q) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h) y (n) de abajo).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p) y (q) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
@@ -86,6 +87,13 @@ Aprobadas por la persona el 15/12/2026, solo para Proceso. No valen para otras s
 - **(m) Pasos que se abren solos.** Siempre hay un paso abierto (el primero al cargar). Un paso se abre al pasar el mouse, al llegar con el teclado o al tocarlo, y se cierra el anterior. El abierto lleva una barrita violeta a la izquierda. Sin JavaScript todos los pasos muestran su texto.
 - **(n) Transiciones del bosquejo.** Los pasos se abren y cierran en unos 0,3 a 0,45 s, y la pantalla del celular cambia en unos 0,45 a 0,6 s, como en el bosquejo. Con movimiento reducido no hay transiciones.
 - **(o) "proyecto." en violeta sobre tinta, un instante.** Al entrar a Proceso desde Servicios, "proyecto." puede verse en violeta sobre tinta mientras el fondo todavía es el de Servicios (al scrollear es un instante; con el scroll quieto o con movimiento reducido se queda), igual que en el bosquejo: aprobado como excepción a "nunca violeta sobre tinta" solo para ese paso. El resto del título sigue el color del fondo, así que se lee.
+
+Aprobadas por la persona el 16/12/2026, solo para Equipo. No valen para otras secciones.
+
+- **(p) Columnas que entran de los costados.** Las columnas de Programación y de Diseño entran desde los costados, corridas e inclinadas (unos 90 px y 3°), cuando se ve un 30 % de cada una; en celular suben desde abajo. Su título sube un poco después. Con el mouse encima, el círculo del ícono gira y crece un poco, con un rebote chico (unos 0,6 s), como en el bosquejo. Duran de 0,8 a 1 s, fuera de la regla de 150 a 250 ms. Sin JavaScript se ven quietas desde el inicio; con movimiento reducido no se mueve nada.
+- **(q) Contadores que corren.** Los números (6, 8+ y 100%) corren como un cuentakilómetros hasta su valor (unos 2,2 s, un dígito detrás del otro) cuando se ve un 60 % de cada uno, y vuelven a cero al salir de la pantalla. El número final está siempre en la página y es lo que leen los lectores de pantalla; sin JavaScript o con movimiento reducido se ve el número final, quieto.
+- **(r) Íconos de línea y etiqueta chica.** Los círculos de las columnas llevan los íconos de línea del bosquejo ("<>" y una paleta), al lado de los objetos de fieltro. La etiqueta "Experiencia en" va en mayúsculas de 12 px, en Barlow (el bosquejo usa una letra monoespaciada que no cargamos).
+- **(s) "Juntos" en verde sobre crema.** "Juntos" va en Hilo Bold en el verde del bosquejo (`--lime-deep`, #8CC010) sobre crema, aprobado sabiendo que su contraste es bajo (unos 2:1). El resto de la frase va en tinta.
 
 ## Checklist de cada sección
 

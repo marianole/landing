@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { GiantWord } from "@/components/ui/GiantWord";
+import { RevealWord } from "@/components/ui/RevealWord";
 import { Section } from "@/components/ui/Section";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
@@ -13,17 +14,6 @@ const { title } = services;
 /** Max image height (`--card-image-max`), to request the right size. */
 const imageHeight = 165;
 
-/** One title word that rises from below its line on reveal. */
-function TitleWord({ text, index }: { text: string; index: number }) {
-  return (
-    <span className={styles.word}>
-      <span className={styles.wordReveal} style={{ "--i": index } as CSSProperties}>
-        {text}
-      </span>
-    </span>
-  );
-}
-
 /** Home page Services section. Title and copy are complete in the server HTML. */
 export function Services() {
   return (
@@ -34,14 +24,14 @@ export function Services() {
           <h2 className={styles.title}>
             {title.words.map((word, i) => (
               <span key={word}>
-                <TitleWord text={word} index={i} />{" "}
+                <RevealWord text={word} index={i} />{" "}
               </span>
             ))}
             <span className={styles.accent}>
               {title.highlight.map((word, i) => (
                 <span key={word}>
                   {i > 0 ? " " : null}
-                  <TitleWord text={word} index={title.words.length + i} />
+                  <RevealWord text={word} index={title.words.length + i} />
                 </span>
               ))}
             </span>

@@ -4,6 +4,7 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
+import { Team } from "@/components/sections/Team";
 import { PageTone } from "@/components/ui/PageTone";
 import { Section } from "@/components/ui/Section";
 import { home } from "@/content/home";
@@ -19,13 +20,7 @@ export default function Home() {
         <About />
         <Services />
         <Process />
-        <Section
-          id="experiencia"
-          label={sections.experience}
-          tone="violet"
-          stripe="lime"
-          height="extra"
-        />
+        <Team />
         <Section id="preguntas" label={sections.faq} tone="white" stripe="violet" height="medium" />
         <Section id="contacto" label={sections.contact} tone="lime" stripe="ink" height="large" />
       </main>
