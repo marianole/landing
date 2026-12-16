@@ -2,6 +2,7 @@ import { About } from "@/components/sections/About";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
+import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { PageTone } from "@/components/ui/PageTone";
 import { Section } from "@/components/ui/Section";
@@ -17,13 +18,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
-        <Section
-          id="proceso"
-          label={sections.process}
-          tone="lime-soft"
-          stripe="violet"
-          height="medium"
-        />
+        <Process />
         <Section
           id="experiencia"
           label={sections.experience}

@@ -40,6 +40,12 @@ body {
   --tone-text: var(--ink);
 }
 
+[data-tone="sand"],
+[data-page-tone="sand"] {
+  --tone-bg: var(--sand);
+  --tone-text: var(--ink);
+}
+
 [data-tone="white"],
 [data-page-tone="white"] {
   --tone-bg: var(--white);

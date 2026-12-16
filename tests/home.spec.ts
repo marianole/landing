@@ -32,6 +32,32 @@ async function scrollToSentenceEnd(page: Page) {
 }
 
 const violet = "rgb(75, 46, 131)";
+const sand = "rgb(248, 239, 221)";
+
+const processSteps = [
+  ["Charlamos", "Nos contás qué hacés y qué necesitás. Sin compromiso."],
+  ["Te presupuestamos", "Te pasamos por escrito qué incluye, cuánto cuesta y cuándo está."],
+  ["Diseñamos", "Te mostramos cómo se va a ver y la ajustamos con vos."],
+  ["La armamos", "Cuando te gusta el diseño, la hacemos realidad."],
+  ["Publicamos", "La subimos a internet con tu dominio, por ejemplo tumarca.com.ar."],
+  ["Te acompañamos", "Seguimos a mano para cambios y dudas."],
+] as const;
+
+/** The Process step buttons, in order. */
+function processButtons(page: Page) {
+  return page.locator("#proceso ol").getByRole("button");
+}
+
+/** Checks that only the step at `open` is expanded and shows its text. */
+async function expectOnlyOpen(page: Page, open: number) {
+  const buttons = processButtons(page);
+  for (const [i, [, text]] of processSteps.entries()) {
+    await expect(buttons.nth(i)).toHaveAttribute("aria-expanded", String(i === open));
+    const panel = page.locator("#proceso ol").getByText(text);
+    if (i === open) await expect(panel).toBeVisible();
+    else await expect(panel).toBeHidden();
+  }
+}
 
 /** Scrolls until the top of a section sits at 30% of the screen (it then crosses the middle). */
 async function scrollToSection(page: Page, id: string) {
@@ -53,6 +79,22 @@ test.describe("home without JavaScript", () => {
     await expect(page.locator("#inicio")).toHaveCSS("background-color", "rgb(252, 248, 240)");
     await expect(page.locator("#conocenos")).toHaveCSS("background-color", violet);
     await expect(page.locator("#servicios")).toHaveCSS("background-color", "rgb(46, 27, 85)");
+    await expect(page.locator("#proceso")).toHaveCSS("background-color", sand);
+  });
+
+  test("every Process step shows its text and the phone shows the first screen", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const list = page.locator("#proceso ol");
+    for (const [title, text] of processSteps) {
+      await expect(list.getByRole("button", { name: title })).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+      await expect(list.getByText(text)).toBeVisible();
+    }
+    await expect(page.locator("#proceso [data-step]")).toHaveAttribute("data-step", "0");
   });
 });
 
@@ -372,6 +414,127 @@ test.describe("home", () => {
     expect(overflows).toBe(false);
   });
 
+  test("Process has its heading and the six steps in the server HTML", async ({
+    page,
+    request,
+  }) => {
+    const section = page.locator("#proceso");
+    await expect(
+      section.getByRole("heading", { level: 2, name: "Así arranca tu proyecto." }),
+    ).toBeVisible();
+    await expect(page.getByRole("region", { name: "Así arranca tu proyecto" })).toHaveCount(1);
+    await expect(section.locator("ol > li")).toHaveCount(6);
+    await expect(section.getByRole("heading", { level: 3 })).toHaveCount(6);
+    const html = await (await request.get("/")).text();
+    const text = html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    for (const [title, description] of processSteps) {
+      expect(text).toContain(title);
+      expect(text).toContain(description);
+    }
+  });
+
+  test("Process opens the first step and only one at a time", async ({ page }) => {
+    await expectOnlyOpen(page, 0);
+    const buttons = processButtons(page);
+    for (let i = 0; i < processSteps.length; i++) {
+      const button = buttons.nth(i);
+      const panelId = await button.getAttribute("aria-controls");
+      expect(panelId).toBeTruthy();
+      await expect(page.locator(`[id="${panelId}"]`)).toHaveCount(1);
+      // The heading wraps the button (not the other way around).
+      expect(await button.evaluate((b) => b.parentElement?.tagName)).toBe("H3");
+    }
+  });
+
+  test("a Process step opens on hover, focus and click", async ({ page }) => {
+    const buttons = processButtons(page);
+    const phone = page.locator("#proceso [data-step]");
+    await buttons.nth(2).scrollIntoViewIfNeeded();
+    await buttons.nth(2).hover();
+    await expectOnlyOpen(page, 2);
+    await expect(phone).toHaveAttribute("data-step", "2");
+    // Moves the mouse away: the steps change height and another one could end up under it.
+    await page.mouse.move(0, 0);
+    await buttons.nth(4).focus();
+    await expectOnlyOpen(page, 4);
+    await expect(phone).toHaveAttribute("data-step", "4");
+    await buttons.nth(1).click();
+    await expectOnlyOpen(page, 1);
+    await expect(phone).toHaveAttribute("data-step", "1");
+    // Clicking the open step keeps it open: there is always one open.
+    await buttons.nth(1).click();
+    await expectOnlyOpen(page, 1);
+  });
+
+  test("the Process steps are reachable with the keyboard and show the focus", async ({ page }) => {
+    const buttons = processButtons(page);
+    await buttons.first().focus();
+    for (let i = 0; i < processSteps.length; i++) {
+      if (i > 0) await page.keyboard.press("Tab");
+      const button = buttons.nth(i);
+      await expect(button).toBeFocused();
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+      await expect(button).not.toHaveCSS("outline-style", "none");
+      const box = await button.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("the Process phone is hidden from screen readers", async ({ page }) => {
+    const phone = page.locator("#proceso [data-step]");
+    await expect(phone).toHaveAttribute("aria-hidden", "true");
+    for (const image of await phone.locator("img").all()) {
+      await expect(image).toHaveAttribute("alt", "");
+      await expect(image).toHaveAttribute("loading", "lazy");
+    }
+  });
+
+  test("with reduced motion Process has no transitions or animations", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const section = page.locator("#proceso");
+    await section.scrollIntoViewIfNeeded();
+    await processButtons(page).nth(3).click();
+    await expectOnlyOpen(page, 3);
+    const moving = await section.evaluate(
+      (root) =>
+        [...root.querySelectorAll("ol *, [data-step] *")]
+          .map((element) => getComputedStyle(element))
+          .filter(
+            (style) =>
+              style.transitionDuration.split(",").some((d) => parseFloat(d) > 0) ||
+              style.animationName !== "none",
+          ).length,
+    );
+    expect(moving).toBe(0);
+  });
+
+  test("Process has no horizontal scroll at 390 px", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await scrollToSection(page, "proceso");
+    await processButtons(page).nth(5).click();
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflows).toBe(false);
+  });
+
+  test("the page background fades to sand at Process", async ({ page }) => {
+    await scrollToSection(page, "proceso");
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "sand");
+    await expect(page.locator("body")).toHaveCSS("background-color", sand);
+  });
+
+  test("Process has no serious accessibility issues", async ({ page }) => {
+    await scrollToSection(page, "proceso");
+    await expect(page.locator("body")).toHaveCSS("background-color", sand);
+    const result = await new AxeBuilder({ page }).include("#proceso").analyze();
+    const serious = result.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(serious).toEqual([]);
+  });
+
   test("shows the seven sections in order", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodes) => nodes.map((n) => n.id));
     expect(ids).toEqual(expectedOrder);
@@ -469,7 +632,10 @@ test.describe("home", () => {
     }
     // The page background fades to violet: check once the fade is over.
     await expect(page.locator("body")).toHaveCSS("background-color", violet);
-    const result = await new AxeBuilder({ page }).analyze();
+    // Process is far below and only reads right on its own sand tone: its steps are ink and
+    // "proyecto." is violet (as in the sketch), so on this violet page they would fail. It is
+    // checked once the page has faded to sand, in its own test.
+    const result = await new AxeBuilder({ page }).exclude("#proceso").analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",
     );

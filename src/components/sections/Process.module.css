@@ -1,0 +1,39 @@
+/* Process section, as in sketch v31. */
+
+/*
+ * The container measures the content width for the giant word, capped as in the sketch.
+ * The section ends with the sketch's bottom padding (the Section already adds --sec-pad).
+ */
+.root {
+  --giant-ratio: var(--giant-ratio-process);
+  --giant-max: var(--giant-max-process);
+  --giant-lift: var(--giant-lift-process);
+  --giant-overlap: var(--process-giant-gap);
+  container-type: inline-size;
+  padding-bottom: calc(var(--process-bottom) - var(--sec-pad));
+}
+
+/* Approved exception (l) in diseno.md: the title in Barlow 900, with the last word in Hilo. */
+.title {
+  --section-bar-width: var(--process-bar-width);
+  --section-bar-height: var(--process-bar-height);
+  --section-bar-top: var(--process-bar-top);
+  --section-bar-radius: var(--process-bar-radius);
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: var(--process-title);
+  line-height: 0.95;
+  letter-spacing: var(--services-title-tracking);
+  /* Follows the section (or page) tone, so it reads while the page is still Services' ink. */
+  color: inherit;
+  /* Plain wrapping, as in the sketch: on mobile "proyecto." drops alone to the second line. */
+  text-wrap: wrap;
+}
+
+.highlight {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--violet);
+}

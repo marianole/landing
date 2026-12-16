@@ -27,14 +27,7 @@ function TitleWord({ text, index }: { text: string; index: number }) {
 /** Home page Services section. Title and copy are complete in the server HTML. */
 export function Services() {
   return (
-    <Section
-      id="servicios"
-      label={home.sections.services}
-      tone="ink"
-      stripe="violet"
-      padding="giant"
-      width="wide"
-    >
+    <Section id="servicios" label={home.sections.services} tone="ink" padding="giant" width="wide">
       <RevealOnView className={styles.root}>
         <GiantWord text={services.background} />
         <div className={styles.head}>
