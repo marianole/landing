@@ -7,6 +7,7 @@ const expectedOrder = [
   "servicios",
   "proceso",
   "experiencia",
+  "opiniones",
   "preguntas",
   "contacto",
 ];
@@ -33,6 +34,7 @@ async function scrollToSentenceEnd(page: Page) {
 
 const violet = "rgb(75, 46, 131)";
 const sand = "rgb(248, 239, 221)";
+const lavender = "rgb(205, 191, 234)";
 
 const processSteps = [
   ["Charlamos", "Nos contás qué hacés y qué necesitás. Sin compromiso."],
@@ -80,6 +82,21 @@ test.describe("home without JavaScript", () => {
     await expect(page.locator("#conocenos")).toHaveCSS("background-color", violet);
     await expect(page.locator("#servicios")).toHaveCSS("background-color", "rgb(46, 27, 85)");
     await expect(page.locator("#proceso")).toHaveCSS("background-color", sand);
+  });
+
+  test("Reviews has its heading and the three cards, with hidden copies", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#opiniones");
+    await expect(section).toHaveCSS("background-color", lavender);
+    await expect(
+      section.getByRole("heading", { level: 2, name: "Lo que dicen de cada proyecto." }),
+    ).toBeVisible();
+    const cards = section.locator("figure");
+    await expect(cards).toHaveCount(6);
+    await expect(section.locator("figure:not([aria-hidden])")).toHaveCount(3);
+    for (const copy of await section.locator("figure[aria-hidden='true']").all()) {
+      await expect(copy).toHaveAttribute("inert", "");
+    }
   });
 
   test("every Process step shows its text and the phone shows the first screen", async ({
@@ -535,7 +552,100 @@ test.describe("home", () => {
     expect(serious).toEqual([]);
   });
 
-  test("shows the seven sections in order", async ({ page }) => {
+  test("Reviews shows three cards to screen readers, with placeholders and no invented names", async ({
+    page,
+  }) => {
+    const section = page.locator("#opiniones");
+    const visible = section.locator("figure:not([aria-hidden])");
+    await expect(visible).toHaveCount(3);
+    await expect(visible.getByText("[comentario real]")).toHaveCount(3);
+    await expect(visible.nth(0)).toContainText("Sol");
+    await expect(visible.nth(0)).toContainText("Un centro de salud");
+    for (const i of [1, 2]) {
+      await expect(visible.nth(i)).toContainText("[nombre]");
+      await expect(visible.nth(i)).toContainText("[rubro]");
+    }
+    const snapshot = await section.ariaSnapshot();
+    expect(snapshot.match(/comentario real/g)).toHaveLength(3);
+  });
+
+  test("the Reviews copies are not focusable", async ({ page }) => {
+    const copies = page.locator("#opiniones figure[aria-hidden='true']");
+    await expect(copies).toHaveCount(3);
+    const focusable = await copies.evaluateAll(
+      (nodes) =>
+        nodes.filter(
+          (node) =>
+            (node as HTMLElement).inert !== true || node.querySelector("a, button, [tabindex]"),
+        ).length,
+    );
+    expect(focusable).toBe(0);
+  });
+
+  test("the Reviews strip moves and stops on hover", async ({ page }) => {
+    await scrollToSection(page, "opiniones");
+    const track = page.locator("#opiniones figure").first().locator("..");
+    await expect(track).toHaveCSS("animation-play-state", "running");
+    const offset = () =>
+      track.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
+    const start = await offset();
+    await expect.poll(offset).toBeLessThan(start);
+    const box = await page.locator("#opiniones > div").last().boundingBox();
+    if (!box) throw new Error("Reviews strip not found");
+    await page.mouse.move(box.x + 200, box.y + box.height / 2);
+    await expect(track).toHaveCSS("animation-play-state", "paused");
+    const still = await offset();
+    await page.waitForTimeout(400);
+    expect(await offset()).toBe(still);
+  });
+
+  test("the Reviews strip pauses off screen", async ({ page }) => {
+    const track = page.locator("#opiniones figure").first().locator("..");
+    await expect(track).toHaveCSS("animation-play-state", "paused");
+  });
+
+  test("with reduced motion the Reviews strip stays still and starts at the left", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await scrollToSection(page, "opiniones");
+    const track = page.locator("#opiniones figure").first().locator("..");
+    await expect(track).toHaveCSS("animation-name", "none");
+    const left = await page
+      .locator("#opiniones figure")
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().left);
+    expect(left).toBe(0);
+  });
+
+  // Runs at 1440 px (desktop) and 390 px (mobile), the two projects.
+  test("Reviews has no horizontal scroll", async ({ page }) => {
+    await scrollToSection(page, "opiniones");
+    await page.waitForTimeout(300);
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflows).toBe(false);
+  });
+
+  test("the page background fades to lavender at Reviews", async ({ page }) => {
+    await scrollToSection(page, "opiniones");
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "lavender");
+    await expect(page.locator("body")).toHaveCSS("background-color", lavender);
+  });
+
+  test("Reviews has no serious accessibility issues", async ({ page }) => {
+    await scrollToSection(page, "opiniones");
+    await expect(page.locator("body")).toHaveCSS("background-color", lavender);
+    const result = await new AxeBuilder({ page }).include("#opiniones").analyze();
+    const serious = result.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(serious).toEqual([]);
+  });
+
+  test("shows the eight sections in order", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodes) => nodes.map((n) => n.id));
     expect(ids).toEqual(expectedOrder);
   });

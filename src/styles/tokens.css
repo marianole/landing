@@ -315,6 +315,26 @@
   --phone-enter: 0.5s;
   --phone-progress-duration: 3.6s;
   --phone-bounce-ease: cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  /* Reviews, as in the sketch (approved exception (t) in diseno.md). */
+  --reviews-top: 70px;
+  --reviews-bottom: 130px;
+  --reviews-title-top: 18px;
+  --reviews-strip-top: 52px;
+  --reviews-gap: 20px;
+  --reviews-card-width: 420px;
+  --reviews-card-radius: 28px;
+  --reviews-card-padding: 30px;
+  --reviews-card-gap: 22px;
+  --reviews-mark: 64px;
+  --reviews-mark-height: 28px;
+  --reviews-quote: 19px;
+  --reviews-quote-line: 1.45;
+  --reviews-avatar: 42px;
+  --reviews-author-gap: 12px;
+  --reviews-name: 16px;
+  --reviews-field: 15px;
+  --reviews-duration: 48s;
 }
 
 /* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
@@ -362,6 +382,13 @@
     --process-step-text: 16px;
     --phone-width: 210px;
     --phone-height: 360px;
+  }
+}
+
+/* Reviews cards on mobile, as in the sketch (600 px). */
+@media (max-width: 600px) {
+  :root {
+    --reviews-card-width: 300px;
   }
 }
 
