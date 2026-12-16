@@ -1,0 +1,542 @@
+/*
+ * Process phone, as in sketch v31 (approved exception (k) in diseno.md): a lime card tilted
+ * behind, and one screen per step. The open step sets data-step on the parent.
+ */
+
+.frame {
+  position: relative;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--phone-card-inset);
+  border-radius: var(--phone-card-radius);
+  background: var(--lime);
+  transform: rotate(var(--phone-card-tilt));
+}
+
+.phone {
+  position: relative;
+  height: var(--phone-height);
+  overflow: hidden;
+  border: var(--phone-border) solid var(--ink);
+  border-radius: var(--phone-radius);
+  background: var(--white);
+  box-shadow: var(--phone-shadow);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* The notch. */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: var(--phone-notch-top);
+  left: 50%;
+  z-index: 5;
+  width: var(--phone-notch-width);
+  height: var(--phone-notch-height);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--phone-gap);
+  padding: var(--phone-padding);
+  font-size: var(--phone-text);
+  line-height: normal;
+  opacity: 0;
+  transform: translateY(var(--phone-screen-shift));
+  pointer-events: none;
+}
+
+/* The screen of the open step (the first one without JavaScript). */
+[data-step="0"] .call,
+[data-step="1"] .budget,
+[data-step="2"] .design,
+[data-step="3"] .build,
+[data-step="4"] .publish,
+[data-step="5"] .support {
+  opacity: 1;
+  transform: none;
+}
+
+/* Shared pieces */
+.screenTitle {
+  font-weight: 900;
+  font-size: var(--phone-title);
+}
+
+.bubble {
+  max-width: 85%;
+  padding: var(--phone-bubble-padding);
+  border-radius: var(--phone-radius-mid);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: wrap;
+}
+
+.theirs {
+  align-self: flex-start;
+  border-bottom-left-radius: var(--phone-bubble-corner);
+  background: var(--phone-bubble);
+}
+
+.mine {
+  align-self: flex-end;
+  border-bottom-right-radius: var(--phone-bubble-corner);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.mascot,
+.mascotBig {
+  flex-shrink: 0;
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+  height: var(--phone-image);
+  object-fit: contain;
+  filter: var(--phone-image-shadow);
+}
+
+.mascotBig {
+  height: var(--phone-image-big);
+}
+
+/* A visible box where a felt object is still missing (no invented art). */
+.placeholder {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  align-self: center;
+  padding: var(--phone-gap);
+  border: var(--border-thick) dashed var(--phone-placeholder);
+  border-radius: var(--phone-radius-big);
+  color: var(--violet-gray);
+  font-size: var(--phone-text-tiny);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Step 1: video call */
+.status {
+  font-weight: 600;
+  font-size: var(--phone-text-small);
+  line-height: 1;
+}
+
+.video {
+  position: relative;
+  flex-shrink: 0;
+  height: var(--phone-video-height);
+  overflow: hidden;
+  border-radius: var(--phone-radius-big);
+  background: var(--violet);
+}
+
+.videoImage {
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  width: auto;
+  height: var(--phone-video-image);
+}
+
+.videoName {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  padding: var(--phone-label-padding);
+  border-radius: var(--phone-radius-tiny);
+  background: var(--phone-label);
+  color: var(--white);
+  font-weight: 600;
+  font-size: var(--phone-text-tiny);
+}
+
+.self {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: var(--phone-self-width);
+  height: var(--phone-self-height);
+  border-radius: 10px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: var(--phone-avatar);
+  height: var(--phone-avatar);
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: var(--phone-text-small);
+}
+
+.selfName {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: var(--phone-text-mini);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--phone-radius-small);
+  margin-top: auto;
+}
+
+.controls span {
+  width: var(--phone-button);
+  height: var(--phone-button);
+  border-radius: 50%;
+  background: var(--sand);
+}
+
+.controls .end {
+  background: var(--violet);
+}
+
+/* Step 2: budget */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--phone-gap);
+  padding: var(--phone-row-padding);
+  border-radius: var(--phone-radius-small);
+  background: var(--cream);
+}
+
+.row b {
+  font-weight: 800;
+}
+
+.when {
+  grid-column: 1 / -1;
+  color: var(--violet);
+  font-weight: 600;
+  font-size: var(--phone-text-tiny);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--phone-box-padding);
+  border-top: var(--border-thick) dashed var(--phone-dashed);
+  font-weight: 900;
+}
+
+.note {
+  margin-top: auto;
+  padding: var(--phone-box-padding);
+  border-radius: var(--phone-radius-small);
+  background: var(--lime);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Step 3: design */
+.palette {
+  display: flex;
+  gap: var(--phone-gap-small);
+}
+
+.palette span {
+  width: var(--phone-dot);
+  height: var(--phone-dot);
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+.palette span:nth-child(2) {
+  background: var(--lime);
+}
+
+.palette span:nth-child(3) {
+  background: var(--lavender);
+}
+
+.palette span:nth-child(4) {
+  background: var(--ink);
+}
+
+.sketchHero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--phone-gap);
+  padding: var(--phone-hero-padding);
+  border-radius: var(--phone-radius-mid);
+  background: var(--phone-bubble);
+}
+
+.lineLong,
+.lineShort {
+  width: 80%;
+  height: var(--phone-line);
+  border-radius: var(--phone-radius-tiny);
+  background: var(--violet);
+}
+
+.lineShort {
+  width: 55%;
+  background: var(--lavender);
+}
+
+.pill {
+  width: var(--phone-pill-width);
+  height: var(--phone-pill-height);
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--phone-gap);
+}
+
+.cards span {
+  height: var(--phone-card-height);
+  border-radius: var(--phone-radius-small);
+  background: var(--sand);
+}
+
+/* Step 4: build */
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--phone-gap);
+  margin-top: var(--phone-box-padding);
+}
+
+.block {
+  height: var(--phone-block);
+  border-radius: var(--phone-radius-small);
+  background: var(--phone-bubble);
+}
+
+.blockPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--phone-gap);
+}
+
+.blockPair span {
+  height: var(--phone-block-small);
+  border-radius: var(--phone-radius-small);
+  background: var(--sand);
+}
+
+.build .mascot {
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.progress {
+  flex-shrink: 0;
+  height: var(--phone-progress);
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: var(--phone-progress);
+  background: var(--sand);
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--lime);
+}
+
+.buildStatus {
+  font-weight: 700;
+  font-size: var(--phone-text-status);
+  text-align: center;
+}
+
+/* Step 5: publish */
+.address {
+  padding: var(--phone-address-padding);
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  font-weight: 600;
+  font-size: var(--phone-text-small);
+}
+
+.online {
+  display: flex;
+  flex-direction: column;
+  gap: var(--phone-radius-small);
+  padding: var(--phone-online-padding);
+  border-radius: var(--phone-radius-big);
+  background: var(--violet);
+  color: var(--white);
+}
+
+.online b {
+  font-weight: 900;
+  font-size: var(--phone-title-big);
+  line-height: 1.05;
+}
+
+.online span {
+  width: var(--phone-pill-big-width);
+  height: var(--phone-pill-big-height);
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+}
+
+.rocket {
+  width: var(--phone-rocket-width);
+  height: var(--phone-image);
+  margin-top: auto;
+}
+
+/* Step 6: support */
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--phone-gap);
+  padding: var(--phone-box-padding);
+  border-radius: var(--phone-radius-small);
+  background: var(--cream);
+  font-weight: 700;
+}
+
+.check span {
+  width: var(--phone-check);
+  height: var(--phone-check);
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.heart {
+  width: var(--phone-heart-width);
+  height: var(--phone-heart-height);
+}
+
+/*
+ * Approved exception (k) in diseno.md: the sketch's screen change and entrances (messages,
+ * rows, falling blocks, the progress bar and the mascot's bounce). None with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .screen {
+    transition:
+      opacity var(--phone-screen-fade),
+      transform var(--phone-screen-move) var(--ease);
+  }
+
+  [data-step="0"] .call .first {
+    animation: enter var(--phone-enter) 0.6s both;
+  }
+
+  [data-step="0"] .call .second {
+    animation: enter var(--phone-enter) 1.6s both;
+  }
+
+  [data-step="1"] .budget .row {
+    animation: enter 0.45s both;
+  }
+
+  [data-step="1"] .budget .row:nth-of-type(3) {
+    animation-delay: 0.12s;
+  }
+
+  [data-step="1"] .budget .row:nth-of-type(4) {
+    animation-delay: 0.24s;
+  }
+
+  [data-step="2"] .design .sketchHero,
+  [data-step="2"] .design .cards span {
+    animation: enter var(--phone-enter) both;
+  }
+
+  [data-step="2"] .design .cards span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  [data-step="3"] .build .blocks > * {
+    animation: fall var(--phone-enter) both;
+  }
+
+  [data-step="3"] .build .blocks > :nth-child(2) {
+    animation-delay: 0.3s;
+  }
+
+  [data-step="3"] .build .blocks > :nth-child(3) {
+    animation-delay: 0.6s;
+  }
+
+  [data-step="3"] .build .progress span {
+    animation: fill var(--phone-progress-duration) 0.4s ease-out forwards;
+  }
+
+  [data-step="1"] .budget .mascot,
+  [data-step="2"] .design .mascotBig,
+  [data-step="3"] .build .mascot,
+  [data-step="5"] .support .heart {
+    animation: bounce 0.8s var(--phone-bounce-ease) 0.3s both;
+  }
+
+  [data-step="4"] .publish .rocket {
+    animation: bounce 0.9s var(--phone-bounce-ease) both;
+  }
+
+  [data-step="5"] .support .first {
+    animation: enter var(--phone-enter) 0.3s both;
+  }
+
+  [data-step="5"] .support .second {
+    animation: enter var(--phone-enter) 1.2s both;
+  }
+}
+
+/* With reduced motion the progress bar shows full and still. */
+@media (prefers-reduced-motion: reduce) {
+  .progress span {
+    width: 100%;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@keyframes fall {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes bounce {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.8);
+  }
+}

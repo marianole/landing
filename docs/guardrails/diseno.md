@@ -19,19 +19,19 @@ Solo estos. Se usan como variables desde `src/styles/tokens.css`, nunca como hex
 | `--white` (blanco) | #FFFFFF | Tarjetas, calendario, campos |
 | `--whatsapp` | #25D366 | Solo el botón de WhatsApp |
 
-Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e)), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1). La bufanda de la mascota es siempre lima.
+Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e)), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1; salvo el instante de la excepción (o)). La bufanda de la mascota es siempre lima.
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i) y (j) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j) y (l) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5.
-- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i) y (j) de abajo) y párrafos con `text-wrap: pretty`.
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k)).
+- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j) y (l) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
 ## Imágenes
 
-- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla.
+- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo la excepción (k) de abajo).
 - Formato WebP o AVIF con `next/image`, con ancho y alto declarados y `alt` que describa la imagen. Las decorativas llevan `alt=""`.
 - Solo fotos reales del equipo, y Clari nunca aparece.
 
@@ -40,18 +40,18 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Etiquetas o "chips" arriba de un título (eyebrows).
 - Numeración tipo 01 / 02 / 03, salvo que el orden sea información necesaria.
 - Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo las excepciones (b) y (f) de abajo).
-- Bordes de color a un costado de tarjetas o avisos.
+- Bordes de color a un costado de tarjetas o avisos (la barrita del paso abierto de Proceso no es una tarjeta: ver la excepción (m)).
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo la excepción (g) de abajo).
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración.
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c) y (h) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h) y (k) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo.
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e) y (h) de abajo).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h) y (n) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
@@ -78,6 +78,14 @@ Aprobadas por la persona el 15/12/2026, solo para Servicios. No valen para otras
 - **(h) Tarjetas que se levantan.** Con el mouse encima o con el foco del teclado adentro, la tarjeta sube un poco y gira apenas, la placa de atrás se corre e inclina un poco más y la imagen sube, gira y crece un poco. Dura entre 0,5 y 0,6 s, como en el bosquejo (fuera de la regla de 150 a 250 ms). Con movimiento reducido no se mueve nada: solo cambia el color del botón.
 - **(i) Títulos de las tarjetas.** Van en Hilo Bold entre 26 y 34 px, por debajo de los 48 px de la regla, y se cortan en renglones como en el bosquejo (sin equilibrarlos).
 - **(j) Título de Servicios.** Como en el bosquejo, "Qué podemos hacer por" va en Barlow 900 blanco y solo "tu marca." en Hilo Bold lima, en un renglón en compu. En celular el título mide unos 33,5 px (como en el bosquejo), así que "tu marca." queda en Hilo Bold por debajo de los 48 px de la regla. Tampoco equilibra sus renglones, para cortarse igual que el bosquejo.
+
+Aprobadas por la persona el 15/12/2026, solo para Proceso. No valen para otras secciones.
+
+- **(k) Celular con pantallas que cambian.** Al lado de los pasos (arriba en celular) hay un celular dibujado con una tarjeta lima inclinada detrás, como en el bosquejo: es un mockup de pantalla y es decorativo (los lectores de pantalla no lo leen). Su pantalla cambia con el paso abierto: entra suave, los mensajes y filas aparecen de a uno, los bloques caen, hay una barra de progreso de 3,6 s en "La armamos" y la mascota entra con un rebote. Usa poses de Cuddie que ya tenemos; donde el bosquejo tiene el cohete y el corazón de fieltro, hay un recuadro marcado "[cohete de fieltro]" y "[corazón de fieltro]" hasta tener esas piezas. Sus textos chicos (de 9 a 13 px, en Barlow) son parte del dibujo. Las medidas que se repiten van en tokens `--phone-*`; las demás medidas chicas del celular (rellenos y radios de 2 a 16 px) son parte del dibujo, como en el bosquejo. Sin JavaScript muestra la primera pantalla; con movimiento reducido cambia sin animaciones.
+- **(l) Títulos en Barlow 900.** El título "Así arranca tu proyecto." va en Barlow 900, con "proyecto." en Hilo Bold violeta y sin costura. En celular el título mide unos 33,5 px (como en el bosquejo), así que "proyecto." queda en Hilo Bold por debajo de los 48 px de la regla, y no equilibra sus renglones, para cortarse igual que el bosquejo. Los nombres de los pasos van en Barlow 900, de 21 a 46 px (el abierto, más grande).
+- **(m) Pasos que se abren solos.** Siempre hay un paso abierto (el primero al cargar). Un paso se abre al pasar el mouse, al llegar con el teclado o al tocarlo, y se cierra el anterior. El abierto lleva una barrita violeta a la izquierda. Sin JavaScript todos los pasos muestran su texto.
+- **(n) Transiciones del bosquejo.** Los pasos se abren y cierran en unos 0,3 a 0,45 s, y la pantalla del celular cambia en unos 0,45 a 0,6 s, como en el bosquejo. Con movimiento reducido no hay transiciones.
+- **(o) "proyecto." en violeta sobre tinta, un instante.** Al entrar a Proceso desde Servicios, "proyecto." puede verse en violeta sobre tinta mientras el fondo todavía es el de Servicios (al scrollear es un instante; con el scroll quieto o con movimiento reducido se queda), igual que en el bosquejo: aprobado como excepción a "nunca violeta sobre tinta" solo para ese paso. El resto del título sigue el color del fondo, así que se lee.
 
 ## Checklist de cada sección
 

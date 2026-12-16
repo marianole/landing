@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import styles from "./Section.module.css";
 
-export type SectionTone = "cream" | "white" | "violet" | "ink" | "lime-soft" | "lime";
+export type SectionTone = "cream" | "sand" | "white" | "violet" | "ink" | "lime-soft" | "lime";
 export type SectionStripe = "lime" | "violet" | "ink";
 export type SectionHeight = "small" | "medium" | "large" | "extra";
 export type SectionPadding = "normal" | "hero" | "giant";

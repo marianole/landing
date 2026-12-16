@@ -1,0 +1,151 @@
+/* Process steps (accordion) and the phone column, as in sketch v31. */
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--process-phone-column);
+  gap: var(--process-gap);
+  align-items: center;
+  margin-top: var(--process-list-top);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  border-bottom: var(--process-step-line) solid var(--process-step-line-color);
+}
+
+/* Approved exception (m) in diseno.md: a violet bar marks the open step (not a card border). */
+.step::before {
+  content: "";
+  position: absolute;
+  top: var(--process-step-bar-inset);
+  bottom: var(--process-step-bar-inset);
+  left: 0;
+  width: var(--process-step-bar);
+  border-radius: var(--process-step-bar);
+  background: var(--violet);
+  transform: scaleY(0);
+}
+
+.step[data-open]::before {
+  transform: scaleY(1);
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: var(--process-step-title);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--process-step-muted);
+}
+
+.step[data-open] .heading {
+  font-size: var(--process-step-title-open);
+  color: var(--ink);
+}
+
+/* The whole row is the button (at least 44 px tall). */
+.button {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--process-step-pad-y) var(--process-step-pad-end) var(--process-step-pad-y)
+    var(--process-step-pad-start);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: var(--process-focus-radius);
+}
+
+.step[data-open] .button {
+  padding-bottom: 0;
+}
+
+/* The text folds with the row height, so a longer text simply wraps. */
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding: 0 var(--process-step-pad-end) 0 var(--process-step-pad-start);
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.text {
+  padding: var(--process-step-text-top) 0 var(--process-step-pad-y);
+  font-size: var(--process-step-text);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* With JavaScript only the open step shows its text (the others leave the reading order). */
+.layout[data-ready] .step:not([data-open]) .panel {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Approved exception (n) in diseno.md: the sketch's transitions (0.3 to 0.45 s). */
+@media (prefers-reduced-motion: no-preference) {
+  .layout[data-animate] .step::before {
+    transition: transform 0.35s;
+  }
+
+  .layout[data-animate] .heading {
+    transition:
+      font-size 0.45s var(--ease),
+      color 0.3s;
+  }
+
+  .layout[data-animate] .button {
+    transition: padding 0.45s var(--ease);
+  }
+
+  .layout[data-animate] .panel {
+    transition:
+      grid-template-rows 0.45s var(--ease),
+      opacity 0.35s,
+      visibility 0s;
+  }
+
+  .layout[data-animate] .step:not([data-open]) .panel {
+    transition:
+      grid-template-rows 0.45s var(--ease),
+      opacity 0.35s,
+      visibility 0s linear 0.45s;
+  }
+}
+
+.phone {
+  justify-self: center;
+  width: var(--phone-width);
+}
+
+/* As in the sketch: one column, with the phone centered above the steps. */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    order: -1;
+  }
+}

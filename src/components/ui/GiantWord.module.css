@@ -8,7 +8,8 @@
   margin-bottom: var(--giant-overlap);
   font-family: var(--font-body);
   font-weight: 900;
-  font-size: calc(100cqi / var(--giant-ratio));
+  /* A section may cap the word with --giant-max (as in the sketch's Process). */
+  font-size: min(calc(100cqi / var(--giant-ratio)), var(--giant-max, 100cqi));
   line-height: 0.8;
   letter-spacing: -0.04em;
   text-transform: uppercase;

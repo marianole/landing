@@ -214,6 +214,107 @@
   --button-gap-card: 12px;
   --button-arrow-card: 30px;
   --button-icon-card: 15px;
+
+  /* Process: accordion of steps and a phone (sketch v31) */
+  --giant-ratio-process: 3.96;
+  /* The sketch caps the word at 250 px (79% of the wide content at 1440 px). */
+  --giant-max-process: 250px;
+  /* Raises the word to the sketch's height on desktop (the title lands at 208 px). */
+  --giant-lift-process: -0.044em;
+  /* The heading starts just below the word (it does not overlap it, as in the sketch). */
+  --process-giant-gap: calc(18px - 0.06em);
+  --process-bottom: 100px;
+  --process-title: var(--services-title);
+  --process-bar-width: 56px;
+  --process-bar-height: 5px;
+  --process-bar-top: 18px;
+  --process-bar-radius: 5px;
+  --process-list-top: 36px;
+  --process-gap: 60px;
+  --process-phone-column: 270px;
+  --process-step-pad-y: 18px;
+  --process-step-pad-end: 4px;
+  --process-step-pad-start: 22px;
+  --process-step-line: 1.5px;
+  --process-step-line-color: color-mix(in srgb, var(--violet) 14%, transparent);
+  --process-step-bar: 4px;
+  --process-step-bar-inset: 22px;
+  --process-step-title: 26px;
+  --process-step-title-open: clamp(34px, 3.2vw, 46px);
+  /* Closed steps: the sketch's faded ink, opaque and a little darker so it passes 3:1. */
+  --process-step-muted: color-mix(in srgb, var(--ink) 55%, var(--sand));
+  --process-step-text: 18px;
+  --process-step-text-top: 8px;
+  --process-focus-radius: 10px;
+
+  /* Process phone */
+  --phone-width: 250px;
+  --phone-height: 470px;
+  --phone-border: 8px;
+  --phone-radius: 34px;
+  --phone-shadow: 0 30px 50px -30px color-mix(in srgb, var(--ink) 60%, transparent);
+  --phone-card-inset: 8px -10px -10px 10px;
+  --phone-card-radius: 40px;
+  --phone-card-tilt: 4deg;
+  --phone-notch-top: 7px;
+  --phone-notch-width: 60px;
+  --phone-notch-height: 15px;
+  --phone-padding: 28px 12px 14px;
+  --phone-gap: 8px;
+  --phone-text: 12px;
+  --phone-text-small: 11px;
+  --phone-text-tiny: 10px;
+  --phone-text-mini: 9px;
+  --phone-text-status: 13px;
+  --phone-title: 18px;
+  --phone-title-big: 22px;
+  --phone-radius-big: 16px;
+  --phone-radius-mid: 14px;
+  --phone-radius-small: 12px;
+  --phone-bubble: color-mix(in srgb, var(--lavender) 40%, var(--white));
+  --phone-bubble-padding: 9px 11px;
+  --phone-bubble-corner: 4px;
+  --phone-label: color-mix(in srgb, var(--ink) 60%, transparent);
+  --phone-dashed: color-mix(in srgb, var(--ink) 20%, transparent);
+  --phone-placeholder: color-mix(in srgb, var(--violet) 35%, transparent);
+  --phone-image-shadow: drop-shadow(0 8px 8px color-mix(in srgb, var(--ink) 18%, transparent));
+  --phone-video-height: 150px;
+  --phone-video-image: 140px;
+  --phone-self-width: 78px;
+  --phone-self-height: 62px;
+  --phone-avatar: 30px;
+  --phone-button: 34px;
+  --phone-dot: 26px;
+  --phone-check: 18px;
+  --phone-pill-width: 70px;
+  --phone-pill-height: 22px;
+  --phone-pill-big-width: 90px;
+  --phone-pill-big-height: 26px;
+  --phone-line: 12px;
+  --phone-card-height: 56px;
+  --phone-block: 40px;
+  --phone-block-small: 48px;
+  --phone-progress: 10px;
+  --phone-image: 150px;
+  --phone-image-big: 170px;
+  --phone-rocket-width: 145px;
+  --phone-heart-width: 130px;
+  --phone-heart-height: 113px;
+  --phone-gap-small: 6px;
+  --phone-box-padding: 10px;
+  --phone-row-padding: 7px 9px;
+  --phone-label-padding: 2px 6px;
+  --phone-radius-tiny: 6px;
+  --phone-hero-padding: 16px;
+  --phone-online-padding: 20px 14px;
+  --phone-address-padding: 8px 12px;
+  /* Phone timings, as in the sketch (approved exceptions (k) and (n) in diseno.md). */
+  --phone-screen-shift: 14px;
+  --phone-screen-fade: 0.45s;
+  --phone-screen-move: 0.6s;
+  --phone-enter: 0.5s;
+  --phone-progress-duration: 3.6s;
+  --phone-bounce-ease: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
 /* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
@@ -248,6 +349,19 @@
     /* On mobile depth shrinks the whole card, as in the sketch. */
     --badge-depth-card: 1;
     --badge-depth-image: 0;
+  }
+}
+
+/* Process breakpoint, as in the sketch (900 px): one column, phone above the steps. */
+@media (max-width: 900px) {
+  :root {
+    --giant-lift-process: 0px;
+    --process-step-title: 21px;
+    --process-step-title-open: 30px;
+    /* The sketch goes down to 15.5 px; kept at 16 px, the minimum in diseno.md. */
+    --process-step-text: 16px;
+    --phone-width: 210px;
+    --phone-height: 360px;
   }
 }
 
