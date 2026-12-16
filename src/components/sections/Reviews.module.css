@@ -1,0 +1,131 @@
+/* Reviews section, as in sketch v31. Approved exception (t) in diseno.md: title in Barlow 900. */
+
+/* The sketch's padding (70 px top, 130 px bottom); the Section already adds --sec-pad. */
+.title {
+  margin-top: calc(var(--reviews-top) - var(--sec-pad) + var(--reviews-title-top));
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: var(--services-title);
+  line-height: 0.95;
+  letter-spacing: var(--services-title-tracking);
+  /* Follows the section (or page) tone. */
+  color: inherit;
+  /* Approved exception (t): plain wrapping, so on mobile it breaks like the sketch. */
+  text-wrap: wrap;
+}
+
+/* Strip from edge to edge of the section, whatever the content box. */
+.strip {
+  margin-top: var(--reviews-strip-top);
+  margin-bottom: calc(var(--reviews-bottom) - var(--sec-pad));
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: var(--reviews-gap);
+  width: max-content;
+}
+
+/* Approved exception (t) in diseno.md: an endless, even loop; half the track per turn. */
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: reviews-loop var(--reviews-duration) linear infinite;
+  }
+
+  .track:hover,
+  .track:focus-within,
+  .strip[data-offscreen] .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes reviews-loop {
+  to {
+    transform: translateX(calc(-50% - var(--reviews-gap) / 2));
+  }
+}
+
+.card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--reviews-card-gap);
+  width: var(--reviews-card-width);
+  margin: 0;
+  padding: var(--reviews-card-padding);
+  border-radius: var(--reviews-card-radius);
+  color: var(--ink);
+}
+
+.cream {
+  background: var(--cream);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.white {
+  background: var(--white);
+}
+
+.mark {
+  display: block;
+  height: var(--reviews-mark-height);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: var(--reviews-mark);
+  line-height: 0.5;
+  color: var(--violet);
+}
+
+.ink .mark {
+  color: var(--lime);
+}
+
+.quote {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--reviews-quote);
+  line-height: var(--reviews-quote-line);
+  text-wrap: pretty;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--reviews-author-gap);
+  margin-top: auto;
+  font-size: var(--reviews-field);
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--reviews-avatar);
+  height: var(--reviews-avatar);
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--reviews-name);
+}
+
+.field {
+  display: block;
+}
+
+/* Titles on one line on desktop, as in the sketch. */
+@media (min-width: 901px) {
+  .title {
+    white-space: nowrap;
+  }
+}

@@ -23,10 +23,10 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j) y (l) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l) y (t) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k)).
-- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j) y (l) de abajo) y párrafos con `text-wrap: pretty`.
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k) y el rubro de las opiniones de la excepción (t)).
+- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l) y (t) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
 ## Imágenes
@@ -44,12 +44,12 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo la excepción (g) de abajo).
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración.
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h) y (k) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k) y (t) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Opiniones, (t)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
 - Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h) y (n) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
@@ -86,6 +86,10 @@ Aprobadas por la persona el 15/12/2026, solo para Proceso. No valen para otras s
 - **(m) Pasos que se abren solos.** Siempre hay un paso abierto (el primero al cargar). Un paso se abre al pasar el mouse, al llegar con el teclado o al tocarlo, y se cierra el anterior. El abierto lleva una barrita violeta a la izquierda. Sin JavaScript todos los pasos muestran su texto.
 - **(n) Transiciones del bosquejo.** Los pasos se abren y cierran en unos 0,3 a 0,45 s, y la pantalla del celular cambia en unos 0,45 a 0,6 s, como en el bosquejo. Con movimiento reducido no hay transiciones.
 - **(o) "proyecto." en violeta sobre tinta, un instante.** Al entrar a Proceso desde Servicios, "proyecto." puede verse en violeta sobre tinta mientras el fondo todavía es el de Servicios (al scrollear es un instante; con el scroll quieto o con movimiento reducido se queda), igual que en el bosquejo: aprobado como excepción a "nunca violeta sobre tinta" solo para ese paso. El resto del título sigue el color del fondo, así que se lee.
+
+Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras secciones.
+
+- **(t) Tira de opiniones que se desplaza sola.** Las tarjetas de opiniones forman una tira de lado a lado de la pantalla que avanza sola hacia la izquierda, despacio y sin cortes (una vuelta en 48 s, a ritmo parejo), como en el bosquejo. Para que no se corte, las tarjetas se repiten; las copias son invisibles para los lectores de pantalla y no se alcanzan con el teclado. Se pausa con el mouse encima, con el foco del teclado adentro y fuera de pantalla. Con movimiento reducido queda quieta, alineada a la izquierda. Como en el bosquejo, el rubro de cada opinión va en 15 px (por debajo de los 16 px de la regla), y el título "Lo que dicen de cada proyecto." va en Barlow 900, del mismo tamaño que el de Servicios, en un renglón en compu y sin equilibrar sus renglones en celular, para cortarse igual que el bosquejo.
 
 ## Checklist de cada sección
 

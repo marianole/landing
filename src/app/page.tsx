@@ -3,6 +3,7 @@ import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
+import { Reviews } from "@/components/sections/Reviews";
 import { Services } from "@/components/sections/Services";
 import { PageTone } from "@/components/ui/PageTone";
 import { Section } from "@/components/ui/Section";
@@ -26,6 +27,7 @@ export default function Home() {
           stripe="lime"
           height="extra"
         />
+        <Reviews />
         <Section id="preguntas" label={sections.faq} tone="white" stripe="violet" height="medium" />
         <Section id="contacto" label={sections.contact} tone="lime" stripe="ink" height="large" />
       </main>
