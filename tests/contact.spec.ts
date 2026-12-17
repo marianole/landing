@@ -1,7 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const times = ["10:00", "11:00", "12:00", "15:00", "16:00", "17:00", "18:00"];
+/** Every 30 minutes from 9:00 to 17:30, like the real agenda. */
+const times = Array.from({ length: 18 }, (_, i) => {
+  const minutes = 9 * 60 + i * 30;
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+});
 
 /** Today in Argentina (UTC-3), as "YYYY-MM-DD". */
 function todayInArgentina() {

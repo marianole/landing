@@ -85,10 +85,10 @@ Solo la Site Key de Turnstile empieza con `NEXT_PUBLIC_`, porque el navegador la
 
 ## Qué horarios se ofrecen
 
-- De lunes a viernes, a las 10, 11, 12, 15, 16, 17 y 18 h (hora de Argentina).
+- De lunes a viernes, de 9 a 18 h (hora de Argentina): una charla cada 30 minutos, la primera a las 9 y la última a las 17:30.
 - Charlas de 30 minutos.
 - Desde mañana y hasta 60 días adelante.
-- Se ocultan los horarios en los que ya tenés algo en el calendario.
+- Se ocultan los horarios en los que ya tenés algo en el calendario. La web lo consulta cada vez que alguien abre la agenda, así que un evento nuevo se refleja al recargar.
 
 ## Si algo se filtra
 

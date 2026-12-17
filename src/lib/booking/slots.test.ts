@@ -42,19 +42,16 @@ describe("slots", () => {
     expect(isBookableDay("2027-02-15", now)).toBe(false); // Monday, 61 days ahead
   });
 
-  it("builds the seven start times of each bookable day of a month", () => {
+  it("builds a start every 30 minutes from 9:00 to 17:30 on each bookable day of a month", () => {
     const slots = candidateSlots("2026-12", now);
     // From the 17th: 17, 18, 21, 22, 23, 24, 25, 28, 29, 30 and 31 (11 weekdays).
-    expect(slots).toHaveLength(11 * 7);
-    expect(slots.map((s) => localParts(s).time).slice(0, 7)).toEqual([
-      "10:00",
-      "11:00",
-      "12:00",
-      "15:00",
-      "16:00",
-      "17:00",
-      "18:00",
-    ]);
+    expect(slots).toHaveLength(11 * 18);
+    const times = slots.map((s) => localParts(s).time).slice(0, 18);
+    expect(times[0]).toBe("09:00");
+    expect(times[1]).toBe("09:30");
+    expect(times).toContain("13:00"); // no lunch break
+    expect(times[17]).toBe("17:30");
+    expect(times).not.toContain("18:00");
     expect(localParts(slots[0]!).date).toBe("2026-12-17");
     expect(candidateSlots("2026-11", now)).toEqual([]);
     expect(candidateSlots("2027-04", now)).toEqual([]);
@@ -91,10 +88,13 @@ describe("slots", () => {
   it("accepts only exact slots people can book now", () => {
     expect(isCandidateSlot("2026-12-21T13:00:00.000Z", now)).toBe(true);
     expect(isCandidateSlot("2026-12-21T10:00:00-03:00", now)).toBe(true);
-    expect(isCandidateSlot("2026-12-21T13:30:00.000Z", now)).toBe(false); // 10:30
-    expect(isCandidateSlot("2026-12-21T16:00:00.000Z", now)).toBe(false); // 13:00
+    expect(isCandidateSlot("2026-12-21T13:30:00.000Z", now)).toBe(true); // 10:30
+    expect(isCandidateSlot("2026-12-21T16:00:00.000Z", now)).toBe(true); // 13:00
+    expect(isCandidateSlot("2026-12-21T13:15:00.000Z", now)).toBe(false); // 10:15
+    expect(isCandidateSlot("2026-12-21T11:30:00.000Z", now)).toBe(false); // 8:30
+    expect(isCandidateSlot("2026-12-21T21:00:00.000Z", now)).toBe(false); // 18:00
     expect(isCandidateSlot("2026-12-19T13:00:00.000Z", now)).toBe(false); // Saturday
-    expect(isCandidateSlot("2026-12-16T21:00:00.000Z", now)).toBe(false); // today 18:00
+    expect(isCandidateSlot("2026-12-16T20:30:00.000Z", now)).toBe(false); // today 17:30
     expect(isCandidateSlot("not a date", now)).toBe(false);
   });
 });
