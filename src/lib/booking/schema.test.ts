@@ -101,7 +101,7 @@ describe("booking schema", () => {
   });
 
   it("rejects slots people can't book", () => {
-    expect(errorsOf({ ...valid, start: "2026-12-21T13:30:00.000Z" }).start).toBeDefined();
+    expect(errorsOf({ ...valid, start: "2026-12-21T13:15:00.000Z" }).start).toBeDefined();
     expect(errorsOf({ ...valid, start: "2026-12-19T13:00:00.000Z" }).start).toBeDefined();
   });
 
