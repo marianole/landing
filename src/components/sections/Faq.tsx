@@ -22,7 +22,7 @@ export function Faq() {
         <p className={styles.lead}>{faq.lead}</p>
         <div className={styles.grid}>
           <div className={styles.mascot}>
-            {/* Temporary pose (approved exception (u)): replace with the FAQ mascot when ready. */}
+            {/* Still "thinking" pose (approved exception (u)). */}
             <Image
               src={faq.mascot.src}
               width={faq.mascot.width}

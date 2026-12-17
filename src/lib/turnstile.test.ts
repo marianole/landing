@@ -5,7 +5,7 @@ vi.mock("server-only", () => ({}));
 const { isValidOutcome, verifyTurnstile, TurnstileNotConfiguredError } =
   await import("./turnstile");
 
-const real = { test: false, host: "cuddie.example" };
+const real = { test: false, host: "wowi.example" };
 
 describe("Turnstile outcome", () => {
   it("passes only with success true", () => {
@@ -17,7 +17,7 @@ describe("Turnstile outcome", () => {
 
   it("checks the action and the hostname when Cloudflare reports them", () => {
     expect(
-      isValidOutcome({ success: true, action: "booking", hostname: "cuddie.example" }, real),
+      isValidOutcome({ success: true, action: "booking", hostname: "wowi.example" }, real),
     ).toBe(true);
     expect(isValidOutcome({ success: true, action: "login" }, real)).toBe(false);
     expect(isValidOutcome({ success: true, hostname: "other.example" }, real)).toBe(false);

@@ -1,9 +1,9 @@
 /**
- * Agency details. The agency and the mascot are both called Cuddie: always use the name from here.
+ * Agency details. The agency and the mascot are both called Wowi: always use the name from here.
  * Values in square brackets are still to be defined.
  */
 export const site = {
-  name: "Cuddie",
+  name: "Wowi",
   domain: "[dominio]",
   email: "[hola@xxxx.com.ar]",
   /** WhatsApp number with country and area code (digits only once defined). */

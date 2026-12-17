@@ -20,7 +20,7 @@ Solo estos. Se usan como variables desde `src/styles/tokens.css`, nunca como hex
 | `--whatsapp` | #25D366 | Solo el botón de WhatsApp |
 | `--lime-deep` (lima oscuro) | #8CC010 | Solo "Juntos" en Equipo (excepción (s)) |
 
-Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e) y el "Juntos" de la excepción (s), en `--lime-deep`), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1; salvo el instante de la excepción (o)). La bufanda de la mascota es siempre lima.
+Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de la excepción (e) y el "Juntos" de la excepción (s), en `--lime-deep`), blanco sobre lima (`--white` sobre `--lime`, 1,7:1) ni violeta sobre tinta (`--violet` sobre `--ink`, 1,4:1; salvo el instante de la excepción (o)).
 
 ## Tipografía
 
@@ -32,7 +32,8 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Imágenes
 
-- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (r) y (v) de abajo).
+- Objetos e íconos son **de fieltro**. La mascota es **Wowi**, un erizo de peluche con púas violetas. Todos van con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (r) y (v) de abajo).
+- La referencia de la mascota es la página "Mascota" del archivo de diseño (Wowi y sus poses), que reemplaza a la mascota del bosquejo v31.
 - Formato WebP o AVIF con `next/image`, con ancho y alto declarados y `alt` que describa la imagen. Las decorativas llevan `alt=""`.
 - Solo fotos reales del equipo, y Clari nunca aparece.
 
@@ -82,7 +83,7 @@ Aprobadas por la persona el 15/12/2026, solo para Servicios. No valen para otras
 
 Aprobadas por la persona el 15/12/2026, solo para Proceso. No valen para otras secciones.
 
-- **(k) Celular con pantallas que cambian.** Al lado de los pasos (arriba en celular) hay un celular dibujado con una tarjeta lima inclinada detrás, como en el bosquejo: es un mockup de pantalla y es decorativo (los lectores de pantalla no lo leen). Su pantalla cambia con el paso abierto: entra suave, los mensajes y filas aparecen de a uno, los bloques caen, hay una barra de progreso de 3,6 s en "La armamos" y la mascota entra con un rebote. Usa poses de Cuddie que ya tenemos; donde el bosquejo tiene el cohete y el corazón de fieltro, hay un recuadro marcado "[cohete de fieltro]" y "[corazón de fieltro]" hasta tener esas piezas. Sus textos chicos (de 9 a 13 px, en Barlow) son parte del dibujo. Las medidas que se repiten van en tokens `--phone-*`; las demás medidas chicas del celular (rellenos y radios de 2 a 16 px) son parte del dibujo, como en el bosquejo. Sin JavaScript muestra la primera pantalla; con movimiento reducido cambia sin animaciones.
+- **(k) Celular con pantallas que cambian.** Al lado de los pasos (arriba en celular) hay un celular dibujado con una tarjeta lima inclinada detrás, como en el bosquejo: es un mockup de pantalla y es decorativo (los lectores de pantalla no lo leen). Su pantalla cambia con el paso abierto: entra suave, los mensajes y filas aparecen de a uno, los bloques caen, hay una barra de progreso de 3,6 s en "La armamos" y la mascota entra con un rebote. Usa poses de Wowi que ya tenemos (mascota actualizada a Wowi el 17/12/2026); donde el bosquejo tiene el cohete y el corazón de fieltro, hay un recuadro marcado "[cohete de fieltro]" y "[corazón de fieltro]" hasta tener esas piezas. Sus textos chicos (de 9 a 13 px, en Barlow) son parte del dibujo. Las medidas que se repiten van en tokens `--phone-*`; las demás medidas chicas del celular (rellenos y radios de 2 a 16 px) son parte del dibujo, como en el bosquejo. Sin JavaScript muestra la primera pantalla; con movimiento reducido cambia sin animaciones.
 - **(l) Títulos en Barlow 900.** El título "Así arranca tu proyecto." va en Barlow 900, con "proyecto." en Hilo Bold violeta y sin costura. En celular el título mide unos 33,5 px (como en el bosquejo), así que "proyecto." queda en Hilo Bold por debajo de los 48 px de la regla, y no equilibra sus renglones, para cortarse igual que el bosquejo. Los nombres de los pasos van en Barlow 900, de 21 a 46 px (el abierto, más grande).
 - **(m) Pasos que se abren solos.** Siempre hay un paso abierto (el primero al cargar). Un paso se abre al pasar el mouse, al llegar con el teclado o al tocarlo, y se cierra el anterior. El abierto lleva una barrita violeta a la izquierda. Sin JavaScript todos los pasos muestran su texto.
 - **(n) Transiciones del bosquejo.** Los pasos se abren y cierran en unos 0,3 a 0,45 s, y la pantalla del celular cambia en unos 0,45 a 0,6 s, como en el bosquejo. Con movimiento reducido no hay transiciones.
@@ -101,7 +102,7 @@ Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras
 
 Aprobadas por la persona el 16/12/2026, solo para Preguntas. No valen para otras secciones.
 
-- **(u) Preguntas como en el bosquejo.** El título "Las dudas más frecuentes." va entero en Barlow 900, sin Hilo, en un renglón en compu y sin equilibrar sus renglones (en celular se corta en dos, como en el bosquejo). Las preguntas van en Barlow 800 de 17 a 18 px y se cortan en renglones como en el bosquejo (sin equilibrarlos). Las preguntas se abren y cierran en 0,5 s y sus colores cambian en 0,3 s, como en el bosquejo (fuera de la regla de 150 a 250 ms); con movimiento reducido no hay transiciones. Al cargar están todas cerradas; un toque abre una y cierra las demás, y un segundo toque la cierra. Sin JavaScript se ven todas las respuestas. La mascota es por ahora una pose de Cuddie que ya tenemos, quieta, hasta tener la de esta sección.
+- **(u) Preguntas como en el bosquejo.** El título "Las dudas más frecuentes." va entero en Barlow 900, sin Hilo, en un renglón en compu y sin equilibrar sus renglones (en celular se corta en dos, como en el bosquejo). Las preguntas van en Barlow 800 de 17 a 18 px y se cortan en renglones como en el bosquejo (sin equilibrarlos). Las preguntas se abren y cierran en 0,5 s y sus colores cambian en 0,3 s, como en el bosquejo (fuera de la regla de 150 a 250 ms); con movimiento reducido no hay transiciones. Al cargar están todas cerradas; un toque abre una y cierra las demás, y un segundo toque la cierra. Sin JavaScript se ven todas las respuestas. La mascota es la pose "Pensando" de Wowi, quieta (mascota actualizada a Wowi el 17/12/2026).
 
 Aprobadas por la persona el 16/12/2026, solo para Contacto. No valen para otras secciones.
 

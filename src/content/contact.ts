@@ -82,8 +82,8 @@ export const contact = {
       again: "Cambiar día u horario",
       mascot: {
         src: "/img/mascot-celebrating.webp",
-        width: 616,
-        height: 640,
+        width: 643,
+        height: 709,
         alt: "La mascota festejando",
       },
     },

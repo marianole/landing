@@ -12,4 +12,4 @@ Diferencias que ya están decididas y mandan sobre el bosquejo:
 
 - El texto del hero dice "programamos". En la web va sin esa palabra (ver `textos.md`): por ejemplo, "Hacemos tu página web a medida, para que más gente te encuentre y te escriba".
 - Las opiniones de clientes son ejemplos (`[comentario real]`) hasta tener comentarios reales y su permiso.
-- Los datos de contacto (`[hola@xxxx.com.ar]`, `[@xxxx]`) se toman de `src/config/site.ts`. En la web, el nombre XXXX del bosquejo es **Cuddie** (agencia y mascota), también desde `src/config/site.ts`.
+- Los datos de contacto (`[hola@xxxx.com.ar]`, `[@xxxx]`) se toman de `src/config/site.ts`. En la web, el nombre XXXX del bosquejo es **Wowi** (agencia y mascota), también desde `src/config/site.ts`. La mascota cambió respecto del bosquejo: ahora es Wowi, un erizo de peluche, como en la página "Mascota" del archivo de diseño.

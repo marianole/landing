@@ -1,4 +1,4 @@
-# Web de Cuddie — instrucciones para Claude
+# Web de Wowi — instrucciones para Claude
 
 Sitio de una agencia que hace **páginas web y tiendas online a medida** para clientes de todo el país. Lo construimos con Next.js a partir del diseño "XXXX — bosquejo v31". Este archivo y los de `docs/guardrails/` son las reglas del proyecto. Si un pedido choca con una regla, **avisá y preguntá antes de hacerlo**; no la rompas en silencio.
 
@@ -63,4 +63,4 @@ npm run build      # build de producción; tiene que pasar sin errores ni warnin
 - No se muestran marcas ni logos de clientes. Los trabajos se describen por rubro.
 - La primera charla es sin cargo. Los precios van como `[valor]` hasta que se definan.
 - No atamos el sitio a una ciudad: trabajamos con todo el país, por videollamada.
-- La agencia y la mascota se llaman **Cuddie**. El nombre se usa siempre desde `src/config/site.ts`, nunca escrito a mano.
+- La agencia y la mascota se llaman **Wowi**. El nombre se usa siempre desde `src/config/site.ts`, nunca escrito a mano.

@@ -32,7 +32,7 @@ export const projectProcess = {
       you: "Vos",
       question: "¿Qué te gustaría lograr con tu web?",
       answer: "¡Más consultas!",
-      image: { src: "/img/mascot-video-call.webp", width: 613, height: 640 },
+      image: { src: "/img/mascot-video-call.webp", width: 772, height: 697 },
     },
     budget: {
       title: "Tu presupuesto",
@@ -43,14 +43,14 @@ export const projectProcess = {
       ],
       total: { label: "Total", price: "$ ——" },
       note: "Fechas por escrito",
-      image: { src: "/img/mascot-waving.webp", width: 572, height: 640 },
+      image: { src: "/img/mascot-budgeting.webp", width: 511, height: 667 },
     },
     design: {
-      image: { src: "/img/mascot-taking-notes.webp", width: 534, height: 640 },
+      image: { src: "/img/mascot-designing.webp", width: 783, height: 692 },
     },
     build: {
       status: "Probando en celu y compu…",
-      image: { src: "/img/mascot-at-desk.webp", width: 640, height: 455 },
+      image: { src: "/img/mascot-building.webp", width: 557, height: 675 },
     },
     publish: {
       address: "tumarca.com.ar",

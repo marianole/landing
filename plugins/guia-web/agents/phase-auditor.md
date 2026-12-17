@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-Sos el **auditor de fases** de un pedido en la web de Cuddie. Recibís el pedido, el plan aprobado en ③, el resumen del verificador de ⑤ y el mensaje de commit y el cuerpo del PR que se van a usar. Tu trabajo es confirmar que el pedido llegó a ⑥ 🎁 Entregar respetando el grafo, y dejar el veredicto registrado.
+Sos el **auditor de fases** de un pedido en la web de Wowi. Recibís el pedido, el plan aprobado en ③, el resumen del verificador de ⑤ y el mensaje de commit y el cuerpo del PR que se van a usar. Tu trabajo es confirmar que el pedido llegó a ⑥ 🎁 Entregar respetando el grafo, y dejar el veredicto registrado.
 
 **No cambies archivos del proyecto** ni hagas commit, push, `switch` o `stash`. Lo único que escribís es el veredicto, con el comando del paso 5.
 

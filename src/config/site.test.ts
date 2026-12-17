@@ -3,7 +3,7 @@ import { site, siteUrl } from "./site";
 
 describe("site", () => {
   it("exports the agency and mascot name", () => {
-    expect(site.name).toBe("Cuddie");
+    expect(site.name).toBe("Wowi");
   });
 
   it("returns a valid URL even when the domain is a placeholder", () => {

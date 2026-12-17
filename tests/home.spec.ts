@@ -295,9 +295,9 @@ test.describe("home", () => {
   });
 
   test("the mascot is a still image, not focusable and without animation", async ({ page }) => {
-    const mascot = page.getByRole("img", { name: /nuestro peluche con bufanda/ });
+    const mascot = page.getByRole("img", { name: /nuestro erizo de peluche/ });
     await expect(mascot).toBeVisible();
-    await expect(page.getByRole("button", { name: /nuestro peluche con bufanda/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /nuestro erizo de peluche/ })).toHaveCount(0);
     const still = await mascot.evaluate((img) => {
       const chain = [img, img.parentElement].filter((el): el is HTMLElement => el !== null);
       return {
