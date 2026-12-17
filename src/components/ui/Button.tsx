@@ -1,9 +1,19 @@
 import styles from "./Button.module.css";
 
-export type ButtonIcon = "right" | "down";
+export type ButtonIcon = "right" | "down" | "check";
 
-type Props = {
-  href: string;
+/** A link (with `href`) or, inside forms and widgets, a real button (with `type`). */
+type Target =
+  | { href: string; type?: never; onClick?: never; disabled?: never }
+  | {
+      href?: never;
+      type: "button" | "submit";
+      onClick?: () => void;
+      /** Disabled while something is in progress (for example, sending a form). */
+      disabled?: boolean;
+    };
+
+type Props = Target & {
   children: string;
   /**
    * "small" shrinks the button; on mobile only the arrow remains (the name stays for screen readers).
@@ -16,18 +26,25 @@ type Props = {
   variant?: "solid" | "outline";
   /** Where the arrow points. */
   icon?: ButtonIcon;
-  /** "full-on-mobile" takes the full width on screens of 700 px or less. */
-  width?: "normal" | "full-on-mobile";
+  /**
+   * "full-on-mobile" takes the full width on screens of 700 px or less.
+   * "full" always takes the full width, text and arrow at both ends (the booking buttons).
+   */
+  width?: "normal" | "full-on-mobile" | "full";
 };
 
 const paths: Record<ButtonIcon, string> = {
   right: "M5 12h14M13 6l6 6-6 6",
   down: "M12 5v14M6 13l6 6 6-6",
+  check: "M5 12.5l4.5 4.5L19 7.5",
 };
 
 /** Main button: violet (or ink, or outlined) with the lime arrow. */
 export function Button({
   href,
+  type,
+  onClick,
+  disabled,
   children,
   size = "normal",
   icon = "right",
@@ -43,12 +60,14 @@ export function Button({
     color === "ink" ? styles.ink : undefined,
     variant === "outline" ? styles.outline : undefined,
     width === "full-on-mobile" ? styles.fullOnMobile : undefined,
+    width === "full" ? styles.full : undefined,
+    icon === "check" ? styles.still : undefined,
   ]
     .filter(Boolean)
     .join(" ");
 
-  return (
-    <a href={href} className={classes} aria-label={small ? children : undefined}>
+  const content = (
+    <>
       <span className={styles.text}>{children}</span>
       <span className={styles.arrow} aria-hidden="true">
         <svg
@@ -62,6 +81,26 @@ export function Button({
           <path d={paths[icon]} />
         </svg>
       </span>
+    </>
+  );
+
+  if (type) {
+    return (
+      <button
+        type={type}
+        className={classes}
+        onClick={onClick}
+        disabled={disabled}
+        aria-label={small ? children : undefined}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href} className={classes} aria-label={small ? children : undefined}>
+      {content}
     </a>
   );
 }
