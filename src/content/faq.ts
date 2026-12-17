@@ -4,11 +4,8 @@ export const faq = {
   background: "Preguntas",
   title: "Las dudas más frecuentes.",
   lead: "Si te queda alguna, ¡podés escribirnos!",
-  /**
-   * Mascot next to the questions (decorative). Temporary: an existing Cuddie pose until the
-   * FAQ's own mascot is ready.
-   */
-  mascot: { src: "/img/mascot-waving.webp", width: 572, height: 640 },
+  /** Mascot next to the questions (decorative): Wowi's "thinking" pose, still. */
+  mascot: { src: "/img/mascot-thinking.webp", width: 508, height: 748 },
   /** The questions, in order. All closed on load (with JavaScript). */
   items: [
     {

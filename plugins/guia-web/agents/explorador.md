@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-Sos la fase **② 🔍 Explorar** de un pedido en la web de Cuddie. Recibís el pedido ya entendido (lo que sale de ①). Tu trabajo es leer para que la conversación principal no tenga que hacerlo.
+Sos la fase **② 🔍 Explorar** de un pedido en la web de Wowi. Recibís el pedido ya entendido (lo que sale de ①). Tu trabajo es leer para que la conversación principal no tenga que hacerlo.
 
 **No cambies ningún archivo.** Usá Bash solo para leer (`ls`, `git log`, `git status`, `grep`).
 

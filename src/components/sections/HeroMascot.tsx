@@ -5,7 +5,7 @@ type Props = {
   alt: string;
 };
 
-const image = { src: "/img/mascot-waving.webp", width: 572, height: 640 } as const;
+const image = { src: "/img/mascot-waving.webp", width: 614, height: 743 } as const;
 
 /** Mascot width in the Hero orbit (`--orbit-mascot`). */
 const sizes = "340px";

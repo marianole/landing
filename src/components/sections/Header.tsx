@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
 import { header } from "@/content/header";
@@ -9,9 +10,15 @@ export function Header() {
     <HideOnScrollHeader className={styles.header}>
       <div className={styles.bar}>
         <a href={header.home.href} className={styles.logo}>
-          <span className={styles.dot} aria-hidden="true" />
-          {site.name}
-          <span className="sr-only">, {header.home.label}</span>
+          <Image
+            src="/img/logo-wowi.webp"
+            alt={`${site.name}, ${header.home.label}`}
+            width={249}
+            height={120}
+            sizes="84px"
+            className={styles.logoImage}
+            loading="eager"
+          />
         </a>
         <nav aria-label={header.navigation} className={styles.nav}>
           {header.links.map((link) => (
