@@ -7,7 +7,7 @@
 - **CSS Modules** más las variables de `src/styles/tokens.css`. Nada de Tailwind ni librerías de componentes: el diseño es propio y tiene que verse igual al bosquejo.
 - Validación con **Zod**, con el mismo esquema en el formulario y en la API.
 - Pruebas con **Vitest** (lógica) y **Playwright** (navegador, más axe para accesibilidad).
-- Hosting en **Vercel** (a confirmar).
+- Hosting en **Cloudflare Workers**, con el adaptador **OpenNext** (`@opennextjs/cloudflare`) y `wrangler` (decidido el 16/12/2026). Publica GitHub Actions (job `deploy` de `ci.yml`) en cada push a `main`, solo si pasa `ci`, y crea un Release `vAAAA.MM.DD.N`. Cómo se configura y dónde van las claves: `docs/publicar-en-cloudflare.md`. El código de servidor corre en el runtime de Workers (con `nodejs_compat`): nada de `export const runtime = "edge"`, ni de escribir archivos en disco, ni de estado en memoria que tenga que compartirse entre pedidos.
 
 ## Estructura
 

@@ -11,3 +11,8 @@ playwright-report/
 next-env.d.ts
 *.tsbuildinfo
 .claude/task-state.json
+
+# Cloudflare (OpenNext + Wrangler)
+.open-next/
+.wrangler/
+.dev.vars*

@@ -1,11 +1,17 @@
 # Required gate: no PR gets into main unless this passes.
 # Enable on GitHub: Settings → Branches → rule for main →
 # "Require a pull request", "Require status checks to pass" (check "ci") and "Do not allow bypassing".
+#
+# On every push to main, once "ci" passes, the "deploy" job publishes the site to
+# Cloudflare Workers and creates a dated GitHub Release (see docs/publicar-en-cloudflare.md).
 name: ci
 on:
   pull_request:
   push:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   ci:
@@ -21,6 +27,8 @@ jobs:
       - run: npm run check
       - run: npm run test
       - run: npm run build
+      # Same build Cloudflare runs before publishing (it needs its own Next.js build).
+      - run: npm run build:cloudflare
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7
@@ -29,3 +37,49 @@ jobs:
           name: playwright-screenshots
           path: test-results/
           retention-days: 14
+
+  deploy:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Shows each deploy in the repo's "Deployments" list. No manual approval for now.
+    environment: production
+    # One deploy at a time; a newer merge waits instead of cancelling the running one.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pick the release tag (vYYYY.MM.DD.N)
+        id: version
+        env:
+          TZ: America/Argentina/Buenos_Aires
+        run: |
+          base="v$(date +%Y.%m.%d)"
+          n=1
+          while git rev-parse -q --verify "refs/tags/$base.$n" >/dev/null; do n=$((n + 1)); done
+          echo "tag=$base.$n" >> "$GITHUB_OUTPUT"
+      - name: Build for Cloudflare
+        run: npm run build:cloudflare
+        env:
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+      - name: Deploy to Cloudflare Workers
+        run: npx opennextjs-cloudflare deploy -- --tag "$TAG" --message "$GITHUB_SHA"
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Create the GitHub Release
+        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}

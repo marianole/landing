@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -24,9 +25,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Images in public/img are already sized WebP files: serve them as they are
+  // (Cloudflare Workers has no built-in image optimizer without Cloudflare Images).
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 
 export default nextConfig;
+
+// Lets `next dev` use the Cloudflare bindings, like the deployed Worker.
+initOpenNextCloudflareForDev();
