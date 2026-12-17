@@ -62,9 +62,7 @@
   --button-padding-arrow-only: 4px;
 
   /* Header logo and nav */
-  --logo-text: 21px;
-  --logo-dot: 14px;
-  --logo-gap: 8px;
+  --logo-height: 40px;
   --nav-text: 16px;
   --nav-gap: 28px;
   --nav-underline-bottom: 8px;
