@@ -33,5 +33,8 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // Cloudflare's public always-pass test site key, so the booking form renders its robot
+    // check in this build. The tests stand in for Cloudflare's script (no network).
+    env: { NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA" },
   },
 });

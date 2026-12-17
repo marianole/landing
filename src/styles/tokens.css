@@ -433,6 +433,87 @@
   --faq-open-duration: 0.5s;
   --faq-color-duration: 0.3s;
   --faq-color-delay: 0.1s;
+
+  /* Contact: talk rows and booking calendar (design file "mascota 3", exception (v)) */
+  --giant-ratio-contact: 4.68;
+  /* Where the giant word's capitals start, from the section top (as in the design). */
+  --contact-giant-cap: 20px;
+  --contact-bottom: 120px;
+  --contact-title-top: 4px;
+  --contact-grid-top: 44px;
+  --contact-gap: 56px;
+  --contact-gap-single: 36px;
+  --contact-talk-gap: 18px;
+  --contact-meta: 13px;
+  --contact-meta-tracking: 0.1em;
+  --contact-dot: 10px;
+  --contact-pulse: 8px;
+  --contact-pulse-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  --contact-pulse-duration: 1.6s;
+  --contact-rows-gap: 14px;
+  --contact-row-columns: 110px 1fr;
+  --contact-row-padding: 22px;
+  --contact-row-radius: 24px;
+  --contact-row-bg: color-mix(in srgb, var(--white) 55%, transparent);
+  --contact-row-shift: 8px;
+  --contact-row-duration: 0.4s;
+  --contact-row-bg-duration: 0.3s;
+  --contact-row-icon-width: 96px;
+  --contact-row-icon-height: 84px;
+  --contact-row-icon-shadow: drop-shadow(
+    0 8px 10px color-mix(in srgb, var(--ink) 25%, transparent)
+  );
+  --contact-row-title: 22px;
+  --contact-row-text: 17px;
+  --contact-card-radius: 28px;
+  --contact-card-padding: 32px;
+  --contact-card-shadow: 12px 12px 0 var(--ink);
+  --contact-card-end: 0px;
+  /* Room for the calendar step, so changing steps or loading doesn't move the page. */
+  --contact-card-min: 500px;
+  --contact-head-gap: 18px;
+  --contact-month: 24px;
+  --contact-arrow: 44px;
+  --contact-arrow-text: 22px;
+  --contact-calendar-gap: 6px;
+  /* Space between the day columns, and how far the day grid reaches into the card padding. */
+  --contact-calendar-column-gap: 6px;
+  --contact-calendar-bleed: 0px;
+  --contact-weekday: 12px;
+  --contact-weekday-padding: 8px 0;
+  --contact-day: 18px;
+  --contact-day-radius: 14px;
+  --contact-day-off: color-mix(in srgb, var(--ink) 30%, transparent);
+  --contact-step-title: 22px;
+  --contact-step-gap: 16px;
+  --contact-times-columns: 4;
+  --contact-times-gap: 8px;
+  --contact-time: 17px;
+  --contact-time-padding: 14px 4px;
+  --contact-time-ring: color-mix(in srgb, var(--ink) 12%, transparent);
+  --contact-summary-bg: color-mix(in srgb, var(--lavender) 40%, var(--white));
+  --contact-summary-padding: 14px 18px;
+  --contact-field-top: 12px;
+  --contact-field-gap: 6px;
+  --contact-input-padding: 13px 16px;
+  --contact-input-border: color-mix(in srgb, var(--ink) 15%, transparent);
+  --contact-input-radius: 14px;
+  --contact-textarea: 80px;
+  --contact-button-top: 18px;
+  /* Room for the Cloudflare Turnstile robot check (300 × 65 px when it shows up). */
+  --contact-turnstile-height: 65px;
+  --contact-turnstile-min-width: 300px;
+  --contact-done-padding: 30px;
+  --contact-done-mascot: 200px;
+  --contact-done-title: 40px;
+  --contact-done-text: 18px;
+  --contact-write-top: 48px;
+  --contact-write-padding: 28px;
+  --contact-write-gap: 10px;
+  --contact-write-line: color-mix(in srgb, var(--ink) 25%, transparent);
+  --contact-write-title: 18px;
+  --contact-write-link-padding: 12px 18px;
+  --contact-write-icon: 20px;
 }
 
 /* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
@@ -495,10 +576,34 @@
   }
 }
 
+/* Contact on mobile and tablet, as in the design file "mascota 3" (900 px). */
+@media (max-width: 900px) {
+  :root {
+    --contact-row-columns: 76px 1fr;
+    --contact-row-padding: 16px;
+    --contact-row-icon-width: 66px;
+    --contact-row-icon-height: 60px;
+    --contact-row-title: 18px;
+    /* The design goes down to 15 px; kept at 16 px, the minimum in diseno.md. */
+    --contact-row-text: 16px;
+  }
+}
+
 /* Reviews cards on mobile, as in the sketch (600 px). */
 @media (max-width: 600px) {
   :root {
     --reviews-card-width: 300px;
+    /* Contact calendar card on mobile, as in the design file "mascota 3". */
+    --contact-card-padding: 20px;
+    --contact-card-shadow: 8px 8px 0 var(--ink);
+    --contact-card-end: 10px;
+    --contact-day: 16px;
+    --contact-day-radius: 10px;
+    /* Days at least 44 × 44 px at 390 px: the grid reaches into the card padding. */
+    --contact-calendar-column-gap: 2px;
+    --contact-calendar-bleed: 10px;
+    --contact-times-columns: 3;
+    --contact-card-min: 330px;
   }
 }
 
@@ -511,6 +616,8 @@
     --giant-overlap: calc(0.04em + 18px);
     /* Team on mobile: the giant word sits lower, as in the sketch (title at 168 px). */
     --giant-lift-team: 43px;
+    /* Contact on mobile: the giant word lower, as in the design file "mascota 3". */
+    --contact-giant-cap: 100px;
     /* FAQ on mobile: the giant word lower, as in the sketch. */
     --faq-giant-top: 88px;
     --faq-title-top: 5px;

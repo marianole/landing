@@ -14,13 +14,13 @@ Lo más importante del proyecto: el sitio recibe datos de personas (en la agenda
 
 - Pedir solo lo necesario: nombre, WhatsApp, email y, si quiere, qué tiene en mente.
 - Los datos personales no viajan en la URL ni se escriben en logs. Si hace falta registrar algo, se registra el error, no lo que escribió la persona.
-- Se guardan solo donde se defina (todavía está por decidir), y se borran cuando ya no hacen falta.
+- Los datos de la agenda se guardan solo en el evento de Google Calendar que se crea para la charla (en la cuenta de la agencia). Nada más los guarda: ni el sitio, ni una base de datos, ni los logs. Se borran cuando ya no hacen falta.
 - Hay un texto de privacidad visible junto al formulario. Lo revisa una persona antes de publicar.
 
 ## Formularios y API
 
 - Toda entrada se valida en el servidor con Zod, aunque ya se haya validado en el navegador.
-- Anti-spam en la agenda y el contacto: un campo trampa, un límite de pedidos por IP y por tiempo y, si hace falta, Cloudflare Turnstile.
+- Anti-spam en la agenda y el contacto: un campo trampa, un límite de pedidos por IP y por tiempo y, si hace falta, Cloudflare Turnstile. En la agenda, Cloudflare Turnstile ya está activo: el servidor lo verifica antes de crear la charla y, en producción, sin sus claves no se agenda nada. Además, el nombre y el mensaje no aceptan links.
 - Las route handlers aceptan solo el método que usan y responden errores genéricos, sin detalles internos.
 - Nada de `dangerouslySetInnerHTML`, salvo el JSON-LD generado por el propio código (nunca con texto que escribió un usuario).
 - Los enlaces externos llevan `rel="noopener noreferrer"`.

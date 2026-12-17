@@ -24,15 +24,15 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l), (t) y (u) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l), (t), (u) y (v) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k) y el rubro de las opiniones de la excepción (t)).
-- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t) y (u) de abajo) y párrafos con `text-wrap: pretty`.
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t) y las etiquetas chicas de Contacto de la excepción (v)).
+- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t), (u) y (v) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
 ## Imágenes
 
-- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k) y (r) de abajo).
+- Objetos, íconos y mascota son **de fieltro**, con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (r) y (v) de abajo).
 - Formato WebP o AVIF con `next/image`, con ancho y alto declarados y `alt` que describa la imagen. Las decorativas llevan `alt=""`.
 - Solo fotos reales del equipo, y Clari nunca aparece.
 
@@ -42,17 +42,17 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Numeración tipo 01 / 02 / 03, salvo que el orden sea información necesaria.
 - Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo las excepciones (b) y (f) de abajo).
 - Bordes de color a un costado de tarjetas o avisos (la barrita del paso abierto de Proceso no es una tarjeta: ver la excepción (m)).
-- Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo la excepción (g) de abajo).
+- Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
-- Monospace como decoración (la etiqueta "Experiencia en" de la excepción (r) va en Barlow).
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q) y (t) de abajo).
+- Monospace como decoración (la etiqueta "Experiencia en" de la excepción (r) y la de "30 minutos por videollamada" de la excepción (v) van en Barlow).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t) y (v) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p), (q) y (u) de abajo).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p), (q), (u) y (v) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
@@ -102,6 +102,19 @@ Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras
 Aprobadas por la persona el 16/12/2026, solo para Preguntas. No valen para otras secciones.
 
 - **(u) Preguntas como en el bosquejo.** El título "Las dudas más frecuentes." va entero en Barlow 900, sin Hilo, en un renglón en compu y sin equilibrar sus renglones (en celular se corta en dos, como en el bosquejo). Las preguntas van en Barlow 800 de 17 a 18 px y se cortan en renglones como en el bosquejo (sin equilibrarlos). Las preguntas se abren y cierran en 0,5 s y sus colores cambian en 0,3 s, como en el bosquejo (fuera de la regla de 150 a 250 ms); con movimiento reducido no hay transiciones. Al cargar están todas cerradas; un toque abre una y cierra las demás, y un segundo toque la cierra. Sin JavaScript se ven todas las respuestas. La mascota es por ahora una pose de Cuddie que ya tenemos, quieta, hasta tener la de esta sección.
+
+Aprobadas por la persona el 16/12/2026, solo para Contacto. No valen para otras secciones.
+
+- **(v) Contacto como en el diseño "mascota 3".** Contacto sigue el archivo de diseño "mascota 3" en lugar del bosquejo v31: la palabra gigante "Hablemos" de fondo, el título, las tres filas de lo que charlamos al lado de la agenda propia y la franja "¿Preferís escribirnos?".
+  - **Título.** "Contanos tu idea." va en Barlow 900, con "tu idea." en Hilo Bold violeta, en un renglón en compu y sin equilibrar sus renglones. En celular el título mide unos 33,5 px, así que "tu idea." queda en Hilo Bold por debajo de los 48 px de la regla.
+  - **Punto que late.** Al lado de "30 minutos por videollamada" hay un punto tinta que late (un anillo que se abre y se apaga cada 1,6 s), como en el diseño.
+  - **Filas que se corren.** Las tres filas (ícono de fieltro, título y texto) se corren 8 px a la derecha con el mouse encima, en 0,4 s, y su fondo pasa de blanco translúcido a blanco en 0,3 s (fuera de la regla de 150 a 250 ms).
+  - **Tarjeta de la agenda.** Blanca, con borde tinta de 2 px y una sombra tinta dura, sin desenfoque, corrida 12 px (8 px en celular).
+  - **Medidas por debajo de las reglas (aprobadas por la persona el 16/12/2026).** "30 minutos por videollamada" va en mayúsculas de 13 px, en Barlow 600 (el diseño usa una letra monoespaciada que no cargamos). Las iniciales de los días (L M M J V S D) van en 12 px, en Barlow. Los títulos de la agenda (el mes, "Horarios del…", el resumen de la charla) van en Barlow 800 o 700, de 16 a 24 px, sin Hilo, y "¡Listo!" en Barlow 900 de 40 px, sin Hilo. Los días del calendario miden al menos 44 × 44 px, también en celular.
+  - **Íconos de línea (aprobados por la persona el 16/12/2026).** La franja "¿Preferís escribirnos?" lleva los íconos chicos de línea del diseño (WhatsApp, email e Instagram).
+  - **Control anti-robots.** Al enviar la agenda puede aparecer un momento el recuadro de Cloudflare Turnstile ("no soy un robot"), con el aspecto propio de Cloudflare, que no es del diseño. Casi siempre no se ve; su lugar queda reservado para que nada salte.
+  - Si los horarios no cargan, la tarjeta deja el mes arriba, dice "No pudimos cargar los horarios. Probá de nuevo en un rato." y ofrece el botón "Reintentar". No hay enlace a otra agenda.
+  - Con movimiento reducido no se mueve nada: el punto queda quieto y las filas no se corren. Sin JavaScript se ve todo el texto y la tarjeta dice "Para reservar, activá JavaScript o escribinos.", para usar la franja "¿Preferís escribirnos?" de abajo.
 
 ## Checklist de cada sección
 

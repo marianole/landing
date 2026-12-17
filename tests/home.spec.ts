@@ -903,11 +903,12 @@ test.describe("home", () => {
     // "proyecto." is violet (as in the sketch), so on this violet page they would fail. It is
     // checked once the page has faded to sand, in its own test.
     // Team, below Process, is ink on cream: it is checked on its own cream tone too.
-    // FAQ (ink on its cream tone) is checked the same way.
+    // FAQ (ink on its cream tone) is checked the same way, and so is Contact (on lime).
     const result = await new AxeBuilder({ page })
       .exclude("#proceso")
       .exclude("#experiencia")
       .exclude("#preguntas")
+      .exclude("#contacto")
       .analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",

@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
@@ -8,10 +9,6 @@ import { Reviews } from "@/components/sections/Reviews";
 import { Services } from "@/components/sections/Services";
 import { Team } from "@/components/sections/Team";
 import { PageTone } from "@/components/ui/PageTone";
-import { Section } from "@/components/ui/Section";
-import { home } from "@/content/home";
-
-const { sections } = home;
 
 export default function Home() {
   return (
@@ -25,7 +22,7 @@ export default function Home() {
         <Team />
         <Reviews />
         <Faq />
-        <Section id="contacto" label={sections.contact} tone="lime" stripe="ink" height="large" />
+        <Contact />
       </main>
       <Footer />
       <PageTone />
