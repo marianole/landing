@@ -1,0 +1,145 @@
+/* FAQ questions (open one at a time), as in sketch v31. */
+
+.list {
+  display: grid;
+  gap: var(--faq-list-gap);
+}
+
+.item {
+  border: var(--faq-border) solid var(--faq-border-color);
+  border-radius: var(--faq-radius);
+  background: var(--sand);
+}
+
+.item:hover {
+  border-color: var(--faq-border-hover);
+}
+
+.item[data-open] {
+  border-color: var(--violet);
+  background: var(--white);
+  box-shadow: var(--faq-shadow);
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--faq-question);
+  line-height: normal;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  /* Approved exception (u) in diseno.md: plain wrapping, as in the sketch. */
+  text-wrap: wrap;
+}
+
+/* The whole row is the button (56 px tall, over the 44 px minimum). */
+.button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--faq-icon-column);
+  align-items: center;
+  width: 100%;
+  min-height: var(--faq-button-min);
+  padding: var(--faq-button-padding);
+  border: 0;
+  border-radius: var(--faq-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* A "+" drawn with two bars; open, the circle turns violet and the "+" becomes a white "−". */
+.icon {
+  position: relative;
+  width: var(--faq-icon);
+  height: var(--faq-icon);
+  border-radius: 50%;
+  background: var(--faq-icon-bg);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--faq-icon-bar);
+  height: var(--faq-icon-bar-thickness);
+  margin: calc(var(--faq-icon-bar-thickness) / -2) 0 0 calc(var(--faq-icon-bar) / -2);
+  border-radius: var(--faq-icon-bar-thickness);
+  background: var(--violet);
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+.item[data-open] .icon {
+  background: var(--violet);
+  transform: rotate(180deg);
+}
+
+.item[data-open] .icon::before,
+.item[data-open] .icon::after {
+  background: var(--white);
+}
+
+.item[data-open] .icon::after {
+  transform: rotate(0deg);
+}
+
+/* The answer folds with the row height, so a longer text simply wraps. */
+.panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer {
+  padding: var(--faq-answer-padding);
+  font-size: var(--faq-answer);
+  line-height: 1.5;
+  color: var(--violet-gray);
+  text-wrap: pretty;
+}
+
+/* With JavaScript only the open question shows its answer (the others leave the reading order). */
+.list[data-ready] .item:not([data-open]) .panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+/* Approved exception (u) in diseno.md: the sketch's transitions (0.3 to 0.5 s). */
+@media (prefers-reduced-motion: no-preference) {
+  .list[data-animate] .item {
+    transition:
+      border-color var(--faq-color-duration) var(--faq-color-delay),
+      background-color var(--faq-color-duration) var(--faq-color-delay),
+      box-shadow var(--faq-color-duration) var(--faq-color-delay);
+  }
+
+  .list[data-animate] .panel {
+    transition:
+      grid-template-rows var(--faq-open-duration) var(--ease),
+      visibility var(--faq-open-duration);
+  }
+
+  .list[data-animate] .icon {
+    transition:
+      transform var(--faq-open-duration) var(--ease),
+      background-color var(--faq-color-duration);
+  }
+
+  .list[data-animate] .icon::before,
+  .list[data-animate] .icon::after {
+    transition:
+      transform var(--faq-open-duration) var(--ease),
+      background-color var(--faq-color-duration);
+  }
+}

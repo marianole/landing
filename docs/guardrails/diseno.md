@@ -24,10 +24,10 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l) y (t) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l), (t) y (u) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
 - **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k) y el rubro de las opiniones de la excepción (t)).
-- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l) y (t) de abajo) y párrafos con `text-wrap: pretty`.
+- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t) y (u) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
 ## Imágenes
@@ -50,9 +50,9 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p) y (q) de abajo).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p), (q) y (u) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
@@ -98,6 +98,10 @@ Aprobadas por la persona el 16/12/2026, solo para Equipo. No valen para otras se
 Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras secciones.
 
 - **(t) Tira de opiniones que se desplaza sola.** Las tarjetas de opiniones forman una tira de lado a lado de la pantalla que avanza sola hacia la izquierda, despacio y sin cortes (una vuelta en 48 s, a ritmo parejo), como en el bosquejo. Para que no se corte, las tarjetas se repiten; las copias son invisibles para los lectores de pantalla y no se alcanzan con el teclado. Se pausa con el mouse encima, con el foco del teclado adentro y fuera de pantalla. Con movimiento reducido queda quieta, alineada a la izquierda. Como en el bosquejo, el rubro de cada opinión va en 15 px (por debajo de los 16 px de la regla), y el título "Lo que dicen de cada proyecto." va en Barlow 900, del mismo tamaño que el de Servicios, en un renglón en compu y sin equilibrar sus renglones en celular, para cortarse igual que el bosquejo.
+
+Aprobadas por la persona el 16/12/2026, solo para Preguntas. No valen para otras secciones.
+
+- **(u) Preguntas como en el bosquejo.** El título "Las dudas más frecuentes." va entero en Barlow 900, sin Hilo, en un renglón en compu y sin equilibrar sus renglones (en celular se corta en dos, como en el bosquejo). Las preguntas van en Barlow 800 de 17 a 18 px y se cortan en renglones como en el bosquejo (sin equilibrarlos). Las preguntas se abren y cierran en 0,5 s y sus colores cambian en 0,3 s, como en el bosquejo (fuera de la regla de 150 a 250 ms); con movimiento reducido no hay transiciones. Al cargar están todas cerradas; un toque abre una y cierra las demás, y un segundo toque la cierra. Sin JavaScript se ven todas las respuestas. La mascota es por ahora una pose de Cuddie que ya tenemos, quieta, hasta tener la de esta sección.
 
 ## Checklist de cada sección
 

@@ -398,6 +398,41 @@
   --reviews-name: 16px;
   --reviews-field: 15px;
   --reviews-duration: 48s;
+
+  /* FAQ: questions that open one at a time (sketch v31) */
+  --giant-ratio-faq: 5.08;
+  /* Where the giant word's box starts, from the section top (measured in the sketch). */
+  --faq-giant-top: -3px;
+  --faq-bottom: 130px;
+  --faq-title: clamp(38px, 4vw, 62px);
+  --faq-title-top: 7px;
+  --faq-title-tracking: -0.035em;
+  --faq-lead: var(--services-lead);
+  --faq-lead-top: 10px;
+  --faq-grid-top: 40px;
+  --faq-gap: 64px;
+  --faq-gap-single: 36px;
+  --faq-mascot: 300px;
+  --faq-list-gap: 9px;
+  --faq-radius: 18px;
+  --faq-border: 1.5px;
+  --faq-border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  --faq-border-hover: color-mix(in srgb, var(--violet) 40%, transparent);
+  --faq-shadow: 0 18px 40px -28px color-mix(in srgb, var(--ink) 50%, transparent);
+  --faq-question: clamp(17px, 1.25vw, 19px);
+  --faq-button-min: 56px;
+  --faq-button-padding: 13px 18px;
+  --faq-icon: 30px;
+  --faq-icon-column: 34px;
+  --faq-icon-bg: color-mix(in srgb, var(--lavender) 40%, var(--white));
+  --faq-icon-bar: 14px;
+  --faq-icon-bar-thickness: 2.5px;
+  --faq-answer: 17px;
+  --faq-answer-padding: 0 60px 16px 18px;
+  /* Approved exception (u) in diseno.md: the sketch's timings. */
+  --faq-open-duration: 0.5s;
+  --faq-color-duration: 0.3s;
+  --faq-color-delay: 0.1s;
 }
 
 /* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
@@ -476,6 +511,9 @@
     --giant-overlap: calc(0.04em + 18px);
     /* Team on mobile: the giant word sits lower, as in the sketch (title at 168 px). */
     --giant-lift-team: 43px;
+    /* FAQ on mobile: the giant word lower, as in the sketch. */
+    --faq-giant-top: 88px;
+    --faq-title-top: 5px;
   }
 }
 

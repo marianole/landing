@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/About";
+import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
@@ -23,7 +24,7 @@ export default function Home() {
         <Process />
         <Team />
         <Reviews />
-        <Section id="preguntas" label={sections.faq} tone="white" stripe="violet" height="medium" />
+        <Faq />
         <Section id="contacto" label={sections.contact} tone="lime" stripe="ink" height="large" />
       </main>
       <Footer />

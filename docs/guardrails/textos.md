@@ -21,6 +21,8 @@ El sitio le habla a alguien que **no sabe nada de tecnología** y quiere su web.
 
 Ya confirmados: Mariano desarrolla desde 2020 (6 años de experiencia), tiene 8 o más desarrollos desde cero, es Técnico en Desarrollo de Apps Móviles (UNLaM) y pasó por MODO, PedidosYa, un servicio de emergencias médicas y Centro Psicosol. Todo lo hacemos 100% a medida. La primera charla es sin cargo. Trabajamos con todo el país, por videollamada.
 
+Confirmados por Mariano el 16/12/2026: en la primera charla damos un valor de referencia. El dominio y todos los archivos quedan a nombre del cliente y, si quiere, nos encargamos de los trámites. Hay un plan mensual para cambios y actualizaciones (precio: `[valor]`). Las fechas de cada etapa corren desde que tenemos los textos y las fotos del cliente. Si le falta algo (logo, fotos, textos), lo ayudamos a armarlo.
+
 ## Dónde viven los textos
 
 Todos en `src/content/` (un archivo por sección o página), no escritos dentro de los componentes. Así se pueden revisar y cambiar sin tocar el diseño.
