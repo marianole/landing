@@ -26,6 +26,9 @@
  * lines, so it breaks where the sketch does.
  */
 .title {
+  /* Timing of the words coming in (RevealWord), as in the sketch. */
+  --word-duration: 0.8s;
+  --word-stagger: 70ms;
   margin-top: var(--services-title-top);
   color: var(--white);
   font-family: var(--font-body);
@@ -41,19 +44,6 @@
   font-family: var(--font-headings);
   font-weight: 700;
   letter-spacing: var(--services-accent-tracking);
-}
-
-/* Each title word slides up from below, one by one. */
-.word {
-  display: inline-block;
-  /* Room for the descenders while the clip is on, without making the line taller. */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  vertical-align: top;
-}
-
-.wordReveal {
-  display: inline-block;
 }
 
 .lead {
@@ -232,23 +222,6 @@
 
 .delay1 {
   --delay: 0.1s;
-}
-
-/* The words rise from below their line; the clip is removed when done. */
-.root[data-reveal="waiting"] .word {
-  clip-path: inset(-0.5em -0.3em 0 -0.3em);
-}
-
-.root[data-reveal="waiting"] .wordReveal {
-  transform: translateY(105%);
-}
-
-.root[data-reveal="visible"] .word {
-  transition: clip-path 0s linear 1.2s;
-}
-
-.root[data-reveal="visible"] .wordReveal {
-  transition: transform 0.8s var(--ease) calc(var(--i) * 70ms);
 }
 
 /*

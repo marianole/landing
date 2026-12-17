@@ -1,0 +1,30 @@
+/* Each title word slides up from below, one by one. */
+.word {
+  display: inline-block;
+  /* Room for the descenders while the clip is on, without making the line taller. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.reveal {
+  display: inline-block;
+}
+
+/* The words rise from below their line; the clip is removed when done. */
+[data-reveal="waiting"] .word {
+  clip-path: inset(-0.5em -0.3em 0 -0.3em);
+}
+
+[data-reveal="waiting"] .reveal {
+  transform: translateY(105%);
+}
+
+[data-reveal="visible"] .word {
+  transition: clip-path 0s linear 1.2s;
+}
+
+[data-reveal="visible"] .reveal {
+  transition: transform var(--word-duration, 0.8s) var(--ease)
+    calc(var(--i) * var(--word-stagger, 70ms));
+}

@@ -13,6 +13,11 @@
 
   /* Derived from the sketch */
   --lime-soft: color-mix(in srgb, var(--lime) 22%, var(--white));
+  /*
+   * The sketch's deeper lime, only for "Juntos" in Team (approved exception (s) in diseno.md,
+   * knowing its low contrast on cream).
+   */
+  --lime-deep: #8cc010;
 
   /* Typefaces (the next/font variables are set on <html>) */
   --font-headings: var(--font-hilo), system-ui, sans-serif;
@@ -316,6 +321,64 @@
   --phone-progress-duration: 3.6s;
   --phone-bounce-ease: cubic-bezier(0.3, 1.5, 0.5, 1);
 
+  /* Team: two columns, a closing line, counters and places (sketch v31) */
+  /* "EQUIPO" is 3.04 em wide in Barlow 900; capped at 250 px as in Process. */
+  --giant-ratio-team: 3.04;
+  --giant-max-team: 250px;
+  --giant-lift-team: var(--giant-lift-process);
+  --team-giant-gap: var(--process-giant-gap);
+  --team-bottom: 40px;
+  /* Title width in em (~13.2, measured): caps its size to fit the content on one line. */
+  --team-title-ratio: 13.3;
+  --team-lead: clamp(16px, 2vw, 21px);
+  --team-columns-top: 76px;
+  --team-columns-max: 1240px;
+  --team-columns-gap: 90px;
+  --team-icon: 84px;
+  --team-icon-glyph: 34px;
+  --team-pill-width: 200px;
+  --team-pill-image: 76px;
+  --team-pill-gap: 10px;
+  --team-column-title: clamp(36px, 3.6vw, 56px);
+  --team-column-title-top: 26px;
+  --team-subtitle: 26px;
+  --team-subtitle-top: 10px;
+  --team-text: 19.5px;
+  --team-text-top: 14px;
+  --team-text-max: 40ch;
+  --team-closing-top: 150px;
+  --team-closing: clamp(30px, 3.6vw, 56px);
+  --team-closing-max: 24ch;
+  --team-counters-top: 56px;
+  --team-counters-max: 1000px;
+  --team-counter: clamp(64px, 7vw, 112px);
+  --team-counter-label: 17px;
+  --team-counter-gap: 10px;
+  --team-counter-padding: 0 20px;
+  --team-counters-gap-single: 26px;
+  --team-counter-padding-single: 22px;
+  --team-divider: color-mix(in srgb, var(--ink) 15%, transparent);
+  --team-divider-single: color-mix(in srgb, var(--ink) 12%, transparent);
+  --team-divider-under: color-mix(in srgb, var(--ink) 20%, transparent);
+  --team-places-top: 56px;
+  --team-places-gap: 10px;
+  --team-places-label: 12px;
+  --team-places-label-gap: 8px;
+  --team-place-height: 60px;
+  --team-place-padding: 0 26px;
+  --team-place-text: clamp(20px, 1.8vw, 26px);
+  /* Motion, as in the sketch (approved exception (p) and (q) in diseno.md). */
+  --team-enter-x: 90px;
+  --team-enter-tilt: 3deg;
+  --team-enter-y: 40px;
+  --team-title-rise: 24px;
+  --team-icon-tilt: -12deg;
+  --team-icon-scale: 1.08;
+  --team-enter-ease: cubic-bezier(0.2, 1, 0.3, 1);
+  --team-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --team-roll-ease: cubic-bezier(0.16, 0.9, 0.25, 1);
+  --team-roll: 2.2s;
+
   /* Reviews, as in the sketch (approved exception (t) in diseno.md). */
   --reviews-top: 70px;
   --reviews-bottom: 130px;
@@ -417,6 +480,18 @@
     --process-step-text: 16px;
     --phone-width: 210px;
     --phone-height: 360px;
+    /* Team on mobile, as in the sketch. */
+    --team-columns-top: 56px;
+    --team-icon: 68px;
+    --team-pill-width: 150px;
+    --team-pill-image: 60px;
+    --team-column-title: 34px;
+    --team-text: 17px;
+    --team-closing-top: 110px;
+    --team-places-gap: 8px;
+    --team-place-height: 46px;
+    --team-place-padding: 0 16px;
+    --team-place-text: 17px;
   }
 }
 
@@ -434,6 +509,8 @@
     /* Giant word on mobile: lower, and the content starts below it. */
     --giant-top: 22px;
     --giant-overlap: calc(0.04em + 18px);
+    /* Team on mobile: the giant word sits lower, as in the sketch (title at 168 px). */
+    --giant-lift-team: 43px;
     /* FAQ on mobile: the giant word lower, as in the sketch. */
     --faq-giant-top: 88px;
     --faq-title-top: 5px;

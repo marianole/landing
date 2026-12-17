@@ -4,9 +4,9 @@ El sitio le habla a alguien que **no sabe nada de tecnología** y quiere su web.
 
 ## Reglas
 
-- Hablamos de **páginas web y tiendas online**. No ofrecemos apps, kit de marca ni logos como servicio.
+- Hablamos de **páginas web y tiendas online**, y de la marca de cada proyecto (logos, paleta de colores y tipografías). No ofrecemos apps.
 - Se dice "hacemos tu web a medida", nunca "dibujamos" ni "programamos". Nada de jerga: ni SDK, framework, deploy, responsive ni SEO en los textos del sitio.
-- La agencia habla en plural ("hacemos", "te ayudamos"). La sección Experiencia habla de Mariano en tercera persona y del equipo de diseño sin nombres.
+- La agencia habla en plural ("hacemos", "te ayudamos"). La sección Experiencia habla de "un equipo" de programación y otro de diseño, sin nombres.
 - No suena a equipo chico ni a agencia gigante: es un equipo que te atiende directo.
 - Los botones dicen lo que pasa al tocarlos: "Agendá una charla", "Escribinos por WhatsApp".
 - Los errores dicen el problema y cómo se arregla: "Al email le falta la @", no "Dato inválido".
@@ -19,7 +19,7 @@ El sitio le habla a alguien que **no sabe nada de tecnología** y quiere su web.
 - Cantidades (proyectos, años, clientes): solo las que Mariano confirmó.
 - Marcas de clientes: nunca. Se describen por rubro ("una web de delivery", "un centro de salud").
 
-Ya confirmados: Mariano desarrolla desde 2020, tiene 8 o más desarrollos desde cero y pasó por MODO, PedidosYa, un servicio de emergencias médicas y Centro Psicosol. La primera charla es sin cargo. Trabajamos con todo el país, por videollamada.
+Ya confirmados: Mariano desarrolla desde 2020 (6 años de experiencia), tiene 8 o más desarrollos desde cero, es Técnico en Desarrollo de Apps Móviles (UNLaM) y pasó por MODO, PedidosYa, un servicio de emergencias médicas y Centro Psicosol. Todo lo hacemos 100% a medida. La primera charla es sin cargo. Trabajamos con todo el país, por videollamada.
 
 Confirmados por Mariano el 16/12/2026: en la primera charla damos un valor de referencia. El dominio y todos los archivos quedan a nombre del cliente y, si quiere, nos encargamos de los trámites. Hay un plan mensual para cambios y actualizaciones (precio: `[valor]`). Las fechas de cada etapa corren desde que tenemos los textos y las fotos del cliente. Si le falta algo (logo, fotos, textos), lo ayudamos a armarlo.
 
