@@ -16,6 +16,7 @@ case "$tool" in
     echo "$cmd" | grep -Eq '(cat|less|more|head|tail|grep|sed|awk|cp|mv|source|\.) .*\.env' && ! echo "$cmd" | grep -q '\.env\.example' && bloquear "los archivos .env no se leen ni se mueven."
     echo "$cmd" | grep -Eq '(curl|wget)[^|]*\| *(ba|z)?sh' && bloquear "no se ejecutan scripts descargados de internet."
     echo "$cmd" | grep -Eq '(vercel|netlify).*--prod' && bloquear "el deploy a producción lo hace una persona."
+    echo "$cmd" | grep -Eq '(wrangler +(deploy|versions +deploy|secret)|opennextjs-cloudflare +(deploy|upload)|npm +run +deploy)' && bloquear "publicar y cargar claves en Cloudflare lo hace una persona (o GitHub, cuando algo entra a main)."
     ;;
   Edit|Write|MultiEdit|Read)
     f="$(campo file_path)"
