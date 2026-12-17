@@ -61,6 +61,53 @@ async function expectOnlyOpen(page: Page, open: number) {
   }
 }
 
+const faqItems = [
+  [
+    "¿Cuánto tarda en estar lista mi web?",
+    "Depende de lo que necesites. En el presupuesto te pasamos las fechas de cada etapa, y empiezan a correr cuando tenemos tus textos y fotos.",
+  ],
+  [
+    "¿Cuánto cuesta?",
+    "Cada web se presupuesta según lo que necesites. En la primera charla, que es sin cargo, te damos un valor de referencia.",
+  ],
+  [
+    "¿El dominio y la web quedan a mi nombre?",
+    "Sí, siempre. El dominio y todos los archivos son tuyos. Si querés, nos encargamos nosotros de los trámites.",
+  ],
+  [
+    "¿Puedo pedir cambios?",
+    "Sí. Mientras la armamos, la ajustamos con vos. Después, si querés, sumás el plan mensual para cambios y actualizaciones.",
+  ],
+  [
+    "¿Qué pasa si todavía no tengo web?",
+    "Arrancamos de cero con vos. Ordenamos juntos lo que necesitás y armamos la web desde el principio.",
+  ],
+  [
+    "¿Qué necesitan de mí?",
+    "Que nos cuentes qué necesitás y nos pases tu logo, fotos y textos. Si te falta algo, te ayudamos a armarlo.",
+  ],
+  [
+    "¿Trabajan con gente de todo el país?",
+    "Sí. Hacemos todo por videollamada, así que no importa dónde estés.",
+  ],
+] as const;
+
+/** The FAQ question buttons, in order. */
+function faqButtons(page: Page) {
+  return page.locator("#preguntas h3").getByRole("button");
+}
+
+/** Checks that only the question at `open` (or none, with null) shows its answer. */
+async function expectFaqOpen(page: Page, open: number | null) {
+  const buttons = faqButtons(page);
+  for (const [i, [, answer]] of faqItems.entries()) {
+    await expect(buttons.nth(i)).toHaveAttribute("aria-expanded", String(i === open));
+    const panel = page.locator("#preguntas").getByText(answer);
+    if (i === open) await expect(panel).toBeVisible();
+    else await expect(panel).toBeHidden();
+  }
+}
+
 /** Scrolls until the top of a section sits at 30% of the screen (it then crosses the middle). */
 async function scrollToSection(page: Page, id: string) {
   const y = await page
@@ -112,6 +159,16 @@ test.describe("home without JavaScript", () => {
       await expect(list.getByText(text)).toBeVisible();
     }
     await expect(page.locator("#proceso [data-step]")).toHaveAttribute("data-step", "0");
+  });
+
+  test("every FAQ answer is visible", async ({ page }) => {
+    await page.goto("/");
+    for (const [question, answer] of faqItems) {
+      await expect(
+        page.locator("#preguntas").getByRole("button", { name: question }),
+      ).toHaveAttribute("aria-expanded", "true");
+      await expect(page.locator("#preguntas").getByText(answer)).toBeVisible();
+    }
   });
 });
 
@@ -645,6 +702,106 @@ test.describe("home", () => {
     expect(serious).toEqual([]);
   });
 
+  test("FAQ has its heading and every question and answer in the server HTML", async ({
+    page,
+    request,
+  }) => {
+    const section = page.locator("#preguntas");
+    await expect(
+      section.getByRole("heading", { level: 2, name: "Las dudas más frecuentes." }),
+    ).toBeVisible();
+    await expect(page.getByRole("region", { name: "Preguntas frecuentes" })).toHaveCount(1);
+    await expect(section.getByRole("heading", { level: 3 })).toHaveCount(faqItems.length);
+    const html = await (await request.get("/")).text();
+    const text = html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    for (const [question, answer] of faqItems) {
+      expect(text).toContain(question);
+      expect(text).toContain(answer);
+    }
+  });
+
+  test("FAQ starts closed, opens one at a time and closes on a second click", async ({ page }) => {
+    await expectFaqOpen(page, null);
+    const buttons = faqButtons(page);
+    for (let i = 0; i < faqItems.length; i++) {
+      const panelId = await buttons.nth(i).getAttribute("aria-controls");
+      expect(panelId).toBeTruthy();
+      await expect(page.locator(`[id="${panelId}"]`)).toHaveCount(1);
+    }
+    await buttons.nth(1).hover();
+    await expectFaqOpen(page, null);
+    await buttons.nth(1).click();
+    await expectFaqOpen(page, 1);
+    await buttons.nth(4).click();
+    await expectFaqOpen(page, 4);
+    await buttons.nth(4).click();
+    await expectFaqOpen(page, null);
+  });
+
+  test("FAQ works with the keyboard and focus alone opens nothing", async ({ page }) => {
+    const buttons = faqButtons(page);
+    await buttons.nth(2).focus();
+    await expectFaqOpen(page, null);
+    await page.keyboard.press("Enter");
+    await expectFaqOpen(page, 2);
+    await page.keyboard.press("Tab");
+    await expect(buttons.nth(3)).toBeFocused();
+    await page.keyboard.press("Space");
+    await expectFaqOpen(page, 3);
+    await page.keyboard.press("Space");
+    await expectFaqOpen(page, null);
+  });
+
+  test("with reduced motion FAQ has no transitions or animations", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const section = page.locator("#preguntas");
+    await section.scrollIntoViewIfNeeded();
+    await faqButtons(page).nth(0).click();
+    await expectFaqOpen(page, 0);
+    const moving = await section.evaluate(
+      (root) =>
+        [...root.querySelectorAll("h3, h3 *, h3 + div, h3 + div *")]
+          .map((element) => getComputedStyle(element))
+          .filter(
+            (style) =>
+              style.transitionDuration.split(",").some((d) => parseFloat(d) > 0) ||
+              style.animationName !== "none",
+          ).length,
+    );
+    expect(moving).toBe(0);
+  });
+
+  for (const width of [390, 1440]) {
+    test(`FAQ has no horizontal scroll at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await scrollToSection(page, "preguntas");
+      await faqButtons(page).nth(0).click();
+      const overflows = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflows).toBe(false);
+    });
+  }
+
+  test("the page background is cream at FAQ", async ({ page }) => {
+    await scrollToSection(page, "preguntas");
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "cream");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(252, 248, 240)");
+  });
+
+  test("FAQ has no serious accessibility issues", async ({ page }) => {
+    await scrollToSection(page, "preguntas");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(252, 248, 240)");
+    await faqButtons(page).nth(1).click();
+    await expectFaqOpen(page, 1);
+    const result = await new AxeBuilder({ page }).include("#preguntas").analyze();
+    const serious = result.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(serious).toEqual([]);
+  });
+
   test("shows the eight sections in order", async ({ page }) => {
     const ids = await page.locator("main > section").evaluateAll((nodes) => nodes.map((n) => n.id));
     expect(ids).toEqual(expectedOrder);
@@ -744,8 +901,12 @@ test.describe("home", () => {
     await expect(page.locator("body")).toHaveCSS("background-color", violet);
     // Process is far below and only reads right on its own sand tone: its steps are ink and
     // "proyecto." is violet (as in the sketch), so on this violet page they would fail. It is
-    // checked once the page has faded to sand, in its own test.
-    const result = await new AxeBuilder({ page }).exclude("#proceso").analyze();
+    // checked once the page has faded to sand, in its own test. FAQ (ink on its cream tone)
+    // is checked the same way.
+    const result = await new AxeBuilder({ page })
+      .exclude("#proceso")
+      .exclude("#preguntas")
+      .analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",
     );
