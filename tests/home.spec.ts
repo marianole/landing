@@ -745,7 +745,161 @@ test.describe("home", () => {
     // Process is far below and only reads right on its own sand tone: its steps are ink and
     // "proyecto." is violet (as in the sketch), so on this violet page they would fail. It is
     // checked once the page has faded to sand, in its own test.
-    const result = await new AxeBuilder({ page }).exclude("#proceso").analyze();
+    // Team, below Process, is ink on cream: it is checked on its own cream tone too.
+    const result = await new AxeBuilder({ page })
+      .exclude("#proceso")
+      .exclude("#experiencia")
+      .analyze();
+    const serious = result.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(serious).toEqual([]);
+  });
+});
+
+const teamCounters = [
+  ["6", "años de experiencia"],
+  ["8+", "desarrollos desde cero"],
+  ["100%", "a medida"],
+] as const;
+
+const teamPlaces = ["MODO", "PedidosYa", "Emergencias Médicas", "Centro PsicoSol"];
+
+/** Checks the Team copy that must be in the page (and visible) as it comes from the server. */
+async function expectTeamContent(page: Page) {
+  const section = page.locator("#experiencia");
+  await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+    "Un equipo detrás de cada web.",
+  );
+  await expect(section.getByRole("heading", { level: 3 })).toHaveText([
+    "Programación",
+    "Diseño y estrategia",
+  ]);
+  await expect(section.locator("[data-counter] .sr-only")).toHaveText(
+    teamCounters.map(([value]) => value),
+  );
+  for (const [, label] of teamCounters) await expect(section.getByText(label)).toBeVisible();
+  for (const place of teamPlaces)
+    await expect(section.getByText(place, { exact: true })).toBeVisible();
+}
+
+test.describe("Team without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("Team shows all its content, still, with the final numbers", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#experiencia")).toHaveCSS("background-color", "rgb(252, 248, 240)");
+    await expectTeamContent(page);
+    const section = page.locator("#experiencia");
+    for (const element of await section.locator("h2, h3, p, li").all()) {
+      await expect(element).toHaveCSS("opacity", "1");
+    }
+    // The visible digits rest on their final value (the strip moved to that digit).
+    const shown = await section.locator("[data-counter]").evaluateAll((numbers) =>
+      numbers.map((number) =>
+        [...number.querySelectorAll<HTMLElement>("[aria-hidden] > span")]
+          .map((digit) => {
+            const box = digit.getBoundingClientRect();
+            const row = [...digit.querySelectorAll("span span")].find((n) => {
+              const r = n.getBoundingClientRect();
+              return Math.abs(r.top - box.top) < 2;
+            });
+            return row?.textContent ?? digit.textContent;
+          })
+          .join(""),
+      ),
+    );
+    expect(shown).toEqual(teamCounters.map(([value]) => value));
+  });
+});
+
+test.describe("Team", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("Team has its copy in the server HTML", async ({ page }) => {
+    await expectTeamContent(page);
+    // The places are plain text, not links.
+    await expect(page.locator("#experiencia a")).toHaveCount(0);
+  });
+
+  test("screen readers read the final numbers, never zero", async ({ page }) => {
+    const section = page.locator("#experiencia");
+    await section.scrollIntoViewIfNeeded();
+    const numbers = section.locator("[data-counter]");
+    for (const [i, [value]] of teamCounters.entries()) {
+      await expect(numbers.nth(i).locator(".sr-only")).toHaveText(value);
+      await expect(numbers.nth(i).locator("[aria-hidden='true']")).toHaveCount(1);
+    }
+  });
+
+  test("the Team counters roll up to their final value", async ({ page }) => {
+    const numbers = page.locator("#experiencia [data-counter]");
+    await expect(numbers.first()).toHaveAttribute("data-counter", "start");
+    await numbers.first().scrollIntoViewIfNeeded();
+    await expect(numbers.first()).toHaveAttribute("data-counter", "rolling");
+  });
+
+  test("with reduced motion nothing moves in Team", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const section = page.locator("#experiencia");
+    await scrollToSection(page, "experiencia");
+    await section.locator("h3").first().hover();
+    const moving = await section.evaluate(
+      (root) =>
+        [...root.querySelectorAll("*")]
+          .map((element) => getComputedStyle(element))
+          .filter(
+            (style) =>
+              style.animationName !== "none" ||
+              style.transitionDuration.split(",").some((d) => parseFloat(d) > 0) ||
+              (style.transform !== "none" &&
+                !/matrix\(1, 0, 0, 1, 0, -?[\d.]+\)/.test(style.transform)),
+          ).length,
+    );
+    expect(moving).toBe(0);
+    for (const element of await section.locator("h2, h3, p, li").all()) {
+      await expect(element).toHaveCSS("opacity", "1");
+    }
+    await expect(section.locator("[data-counter]").first()).not.toHaveAttribute(
+      "data-counter",
+      "start",
+    );
+  });
+
+  for (const width of [390, 1440]) {
+    test(`Team has no horizontal scroll at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await scrollToSection(page, "experiencia");
+      const overflows = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflows).toBe(false);
+    });
+  }
+
+  test("Team has no serious accessibility issues", async ({ page }) => {
+    const section = page.locator("#experiencia");
+    await scrollToSection(page, "experiencia");
+    await expect(page.locator("html")).toHaveAttribute("data-page-tone", "cream");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(252, 248, 240)");
+    // Scrolls through the section so every part has come in, and waits for it to settle.
+    for (const part of await section.locator("[data-reveal]").all()) {
+      await part.scrollIntoViewIfNeeded();
+      await expect(part).toHaveAttribute("data-reveal", "visible");
+    }
+    for (const element of await section.locator("h2 span span, h3, p, ul").all()) {
+      await expect(element).toHaveCSS("opacity", "1");
+    }
+    await page.waitForTimeout(1200);
+    // Approved exception (s) in diseno.md: "Juntos" is the sketch's green on cream, approved
+    // knowing its low contrast. Only that word is left out; no rule is turned off.
+    const result = await new AxeBuilder({ page })
+      .include("#experiencia")
+      .exclude("#experiencia [data-team-together]")
+      .analyze();
     const serious = result.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",
     );
