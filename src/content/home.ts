@@ -8,6 +8,7 @@ export const home = {
     services: "Servicios",
     process: "Así arranca tu proyecto",
     experience: "Experiencia",
+    reviews: "Opiniones",
     faq: "Preguntas frecuentes",
     contact: "Contacto",
   },

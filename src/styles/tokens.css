@@ -378,6 +378,26 @@
   --team-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
   --team-roll-ease: cubic-bezier(0.16, 0.9, 0.25, 1);
   --team-roll: 2.2s;
+
+  /* Reviews, as in the sketch (approved exception (t) in diseno.md). */
+  --reviews-top: 70px;
+  --reviews-bottom: 130px;
+  --reviews-title-top: 18px;
+  --reviews-strip-top: 52px;
+  --reviews-gap: 20px;
+  --reviews-card-width: 420px;
+  --reviews-card-radius: 28px;
+  --reviews-card-padding: 30px;
+  --reviews-card-gap: 22px;
+  --reviews-mark: 64px;
+  --reviews-mark-height: 28px;
+  --reviews-quote: 19px;
+  --reviews-quote-line: 1.45;
+  --reviews-avatar: 42px;
+  --reviews-author-gap: 12px;
+  --reviews-name: 16px;
+  --reviews-field: 15px;
+  --reviews-duration: 48s;
 }
 
 /* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
@@ -437,6 +457,13 @@
     --team-place-height: 46px;
     --team-place-padding: 0 16px;
     --team-place-text: 17px;
+  }
+}
+
+/* Reviews cards on mobile, as in the sketch (600 px). */
+@media (max-width: 600px) {
+  :root {
+    --reviews-card-width: 300px;
   }
 }
 

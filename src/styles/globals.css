@@ -70,6 +70,12 @@ body {
   --tone-text: var(--ink);
 }
 
+[data-tone="lavender"],
+[data-page-tone="lavender"] {
+  --tone-bg: var(--lavender);
+  --tone-text: var(--ink);
+}
+
 [data-tone="lime"],
 [data-page-tone="lime"] {
   --tone-bg: var(--lime);

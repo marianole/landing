@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import styles from "./Section.module.css";
 
-export type SectionTone = "cream" | "sand" | "white" | "violet" | "ink" | "lime-soft" | "lime";
+export type SectionTone =
+  "cream" | "sand" | "white" | "violet" | "ink" | "lime-soft" | "lavender" | "lime";
 export type SectionStripe = "lime" | "violet" | "ink";
 export type SectionHeight = "small" | "medium" | "large" | "extra";
 export type SectionPadding = "normal" | "hero" | "giant";
@@ -38,6 +39,8 @@ type Props = Naming & {
   /** Static background texture over the tone (the Hero's dot grid, as in the sketch). */
   pattern?: "dots";
   children?: ReactNode;
+  /** Content that spans the whole section width, after the content box (the Reviews strip). */
+  fullWidth?: ReactNode;
 };
 
 export function Section({
@@ -51,6 +54,7 @@ export function Section({
   width = "normal",
   pattern,
   children,
+  fullWidth,
 }: Props) {
   const classes = [
     styles.section,
@@ -77,6 +81,7 @@ export function Section({
       >
         {children}
       </div>
+      {fullWidth}
     </section>
   );
 }

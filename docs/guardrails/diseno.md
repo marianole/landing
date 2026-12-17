@@ -24,10 +24,10 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j) y (l) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l) y (t) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k)).
-- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j) y (l) de abajo) y párrafos con `text-wrap: pretty`.
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k) y el rubro de las opiniones de la excepción (t)).
+- Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l) y (t) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
 ## Imágenes
@@ -45,12 +45,12 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo la excepción (g) de abajo).
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración (la etiqueta "Experiencia en" de la excepción (r) va en Barlow).
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p) y (q) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q) y (t) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
 - Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p) y (q) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
@@ -94,6 +94,10 @@ Aprobadas por la persona el 16/12/2026, solo para Equipo. No valen para otras se
 - **(q) Contadores que corren.** Los números (6, 8+ y 100%) corren como un cuentakilómetros hasta su valor (unos 2,2 s, un dígito detrás del otro) cuando se ve un 60 % de cada uno, y vuelven a cero al salir de la pantalla. El número final está siempre en la página y es lo que leen los lectores de pantalla; sin JavaScript o con movimiento reducido se ve el número final, quieto.
 - **(r) Íconos de línea y etiqueta chica.** Los círculos de las columnas llevan los íconos de línea del bosquejo ("<>" y una paleta), al lado de los objetos de fieltro. La etiqueta "Experiencia en" va en mayúsculas de 12 px, en Barlow (el bosquejo usa una letra monoespaciada que no cargamos).
 - **(s) "Juntos" en verde sobre crema.** "Juntos" va en Hilo Bold en el verde del bosquejo (`--lime-deep`, #8CC010) sobre crema, aprobado sabiendo que su contraste es bajo (unos 2:1). El resto de la frase va en tinta.
+
+Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras secciones.
+
+- **(t) Tira de opiniones que se desplaza sola.** Las tarjetas de opiniones forman una tira de lado a lado de la pantalla que avanza sola hacia la izquierda, despacio y sin cortes (una vuelta en 48 s, a ritmo parejo), como en el bosquejo. Para que no se corte, las tarjetas se repiten; las copias son invisibles para los lectores de pantalla y no se alcanzan con el teclado. Se pausa con el mouse encima, con el foco del teclado adentro y fuera de pantalla. Con movimiento reducido queda quieta, alineada a la izquierda. Como en el bosquejo, el rubro de cada opinión va en 15 px (por debajo de los 16 px de la regla), y el título "Lo que dicen de cada proyecto." va en Barlow 900, del mismo tamaño que el de Servicios, en un renglón en compu y sin equilibrar sus renglones en celular, para cortarse igual que el bosquejo.
 
 ## Checklist de cada sección
 
