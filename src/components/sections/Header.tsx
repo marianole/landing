@@ -13,9 +13,9 @@ export function Header() {
           <Image
             src="/img/logo-wowi.webp"
             alt={`${site.name}, ${header.home.label}`}
-            width={249}
-            height={120}
-            sizes="84px"
+            width={943}
+            height={458}
+            sizes="108px"
             className={styles.logoImage}
             loading="eager"
           />

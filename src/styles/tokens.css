@@ -61,8 +61,8 @@
   --button-padding-small: 4px 4px 4px 18px;
   --button-padding-arrow-only: 4px;
 
-  /* Header logo and nav */
-  --logo-height: 40px;
+  /* Header logo and nav. Logo height as in the design "wowi-web final" (42 px on mobile). */
+  --logo-height: 52px;
   --nav-text: 16px;
   --nav-gap: 28px;
   --nav-underline-bottom: 8px;
@@ -522,6 +522,7 @@
     --services-giant-cap: 98px;
     --services-lead: 16.5px;
     --about-bottom: 110px;
+    --logo-height: 42px;
     --hero-top: 110px;
     --hero-bottom: 20px;
     /* Mobile orbit same as the sketch (approved exception in diseno.md): same ellipse and tilt;
