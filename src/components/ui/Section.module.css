@@ -58,20 +58,33 @@
   min-height: var(--height-extra);
 }
 
-/* Hero padding: leaves room for the fixed header. */
+/* Hero padding: leaves room for the fixed header. What pokes out sideways (the fan's outer
+   cards on tablets) is clipped, as in the design. */
 .padding-hero {
   padding-top: var(--hero-top);
   padding-bottom: var(--hero-bottom);
+  overflow-x: clip;
 }
 
-/* Static dot grid, as in the sketch's Hero. The orbit's cream patch covers it behind the mascot. */
+/* Static dot grid, as in the Hero's design: it fades out toward the bottom. It sits behind the
+   content (isolation keeps it above the section's own background). */
 .pattern-dots {
+  isolation: isolate;
+}
+
+.pattern-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-image: radial-gradient(
     var(--hero-dots) var(--hero-dot-size),
     transparent var(--hero-dot-fade)
   );
   background-size: var(--hero-dot-gap) var(--hero-dot-gap);
-  background-position: center;
+  background-position: center top;
+  mask: var(--hero-dots-mask);
+  pointer-events: none;
 }
 
 /* Padding for sections with a giant word: at the top, only the air up to the word. */

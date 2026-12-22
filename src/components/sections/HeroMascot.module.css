@@ -1,17 +1,7 @@
-/* Hero mascot: a still image, as in sketch v31. */
-
-/* The width is set by the parent (in the Hero, --orbit-mascot). */
-.stage {
-  position: relative;
-  aspect-ratio: 1 / 1;
-}
-
+/* Hero mascot: a still image, as in the design. The width is set by the parent (--fan-mascot);
+   its shadow is the soft oval on the floor, drawn by the fan. */
 .image {
-  position: absolute;
-  inset: 4% 4% 0;
-  z-index: var(--mascot-layer);
-  width: 92%;
-  height: 96%;
-  object-fit: contain;
-  filter: var(--mascot-shadow);
+  display: block;
+  width: 100%;
+  height: auto;
 }
