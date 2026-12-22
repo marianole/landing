@@ -152,10 +152,12 @@
   --section-bar-top: 14px;
   --section-bar-radius: 4px;
 
-  /* About: a single sentence whose words fall into place (sketch v31) */
-  --about-top: 200px;
+  /* About: a single sentence whose words fall into place, left-aligned under the giant word
+     (design "wowi-web final"). --about-giant-top is where the word starts, --about-top where
+     the sentence area starts. */
+  --about-top: 262px;
   --about-bottom: 150px;
-  --about-giant-top: 28px;
+  --about-giant-top: 90px;
   --about-text-top: 26px;
   --about-text: clamp(32px, 4.6vw, 72px);
   --about-text-leading: 1.08;
@@ -521,6 +523,9 @@
     --services-title: clamp(30px, 8.6vw, 40px);
     --services-giant-cap: 98px;
     --services-lead: 16.5px;
+    /* About on mobile: the sentence closer to the giant word, as in the design. */
+    --about-top: 134px;
+    --about-giant-top: 60px;
     --about-bottom: 110px;
     --hero-top: 110px;
     --hero-bottom: 20px;
