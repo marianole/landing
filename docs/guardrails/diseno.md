@@ -24,9 +24,9 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l), (t), (u) y (v) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (b), (d), (i), (j), (l), (t), (u) y (v) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t) y las etiquetas chicas de Contacto de la excepción (v)).
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo las tarjetas del abanico de la excepción (b), los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t) y las etiquetas chicas de Contacto de la excepción (v)).
 - Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t), (u) y (v) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
@@ -41,7 +41,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 - Etiquetas o "chips" arriba de un título (eyebrows).
 - Numeración tipo 01 / 02 / 03, salvo que el orden sea información necesaria.
-- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo las excepciones (b) y (f) de abajo).
+- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo la sombra de la excepción (f) de abajo).
 - Bordes de color a un costado de tarjetas o avisos (la barrita del paso abierto de Proceso no es una tarjeta: ver la excepción (m)).
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
@@ -51,18 +51,17 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v)).
-- El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p), (q), (u) y (v) de abajo).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en el Hero, (a); en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v)).
+- El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver las excepciones (a) y (c) de abajo: si el JavaScript no corre, el abanico se ve abierto y la frase se ve entera).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (a), (e), (h), (n), (p), (q), (u) y (v) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
 
-Aprobadas por la persona el 14/12/2026, solo para el Hero. No valen para otras secciones.
+Aprobadas por la persona el 22/12/2026, solo para el Hero. No valen para otras secciones. El Hero sigue el archivo de diseño "wowi-web" en lugar del bosquejo v31: reemplazan a la órbita que giraba y a sus tarjetas de vidrio (aprobadas el 14/12/2026).
 
-- **(a) Órbita que gira.** Las etiquetas alrededor de la mascota giran solas y despacio (una vuelta en unos 48 s). Se pausan con el mouse encima, con el foco del teclado adentro y fuera de pantalla. No hay botón de pausa, como en el bosquejo (aprobado por la persona el 15/12/2026): eso significa que desde el celular o con el teclado no hay forma de frenarlas, y se acepta como parte de la excepción. Con movimiento reducido quedan quietas. En compu el texto de las tarjetas va en 16 px y no se achica con la profundidad (solo el ícono).
-  - **En celular, igual al bosquejo:** mismo tamaño de tarjetas, letra de 13,5 px (la escala de profundidad achica toda la tarjeta, como en el bosquejo), misma inclinación y mismo alto de órbita (unos 500 px), aunque por momentos unas etiquetas tapen a otras o a la mascota.
-- **(b) Tarjetas de vidrio.** Las tarjetas de esa órbita usan fondo blanco translúcido con desenfoque (tipo vidrio), con los tokens `--badge-*`.
+- **(a) Abanico de tarjetas.** Debajo del título, las siete tarjetas de "Modalidad de trabajo" se abren como un abanico detrás de Wowi cuando esa zona entra en pantalla, con un rebote chico (1 s), y se vuelven a cerrar al salir. Abiertas, flotan despacio, subiendo y bajando unos 12 px cada 3,4 s, un poco desfasadas. Con el mouse encima, una tarjeta se pone adelante, sube y crece un poco, con un rebote chico (0,4 s) y deja de flotar. Todo como en el diseño, fuera de la regla de 150 a 250 ms. Cerradas, las tarjetas no se ven: por eso, sin JavaScript o con movimiento reducido el abanico se ve abierto desde el inicio y quieto.
+- **(b) Medidas del Hero por debajo de las reglas.** Como en el diseño, el título ocupa la primera pantalla, centrado, y en celular mide unos 39 px (en Hilo Bold, por debajo de los 48 px de la regla), para que "Hacemos la web de" entre en un renglón. Las tarjetas del abanico tienen el título en Barlow 800 de 17 px y una frase de 13 px debajo; en celular son más chicas, con el título en 11,5 px, sin la frase (queda solo para los lectores de pantalla) y, como en el diseño, unas tapan en parte a otras.
 
 Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras secciones.
 
@@ -72,7 +71,7 @@ Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras
 Aprobadas por la persona el 14/12/2026, para la portada.
 
 - **(e) El fondo cambia de color entre secciones.** Al scrollear, el fondo de la página pasa suavemente (unos 0,8 s, como en el bosquejo) al color de la sección que está en el medio de la pantalla. Es la animación del bosquejo y queda fuera de la regla de 150 a 250 ms. Con movimiento reducido el color cambia de golpe; sin JavaScript cada sección muestra su propio fondo, con cortes netos. Al entrar a Conocenos, "personas," y "con vos," pueden verse en lima sobre crema mientras el borde de arriba de Conocenos está en la mitad de abajo de la pantalla (al scrollear es un instante; con el scroll quieto o con movimiento reducido se queda), igual que en el bosquejo: aprobado como excepción a "nunca lima sobre crema" solo para ese paso.
-- **(f) Mancha crema detrás de la mascota.** Solo en el Hero: una mancha crema de bordes suaves detrás de la mascota y la órbita, como en el bosquejo, para que esa zona siga crema mientras el fondo cambia. Es una excepción a "halos".
+- **(f) Sombra debajo de la mascota.** Solo en el Hero (aprobada el 22/12/2026): una sombra ovalada y suave en el piso, debajo de Wowi, como en el diseño "wowi-web". Es una excepción a "halos". Reemplaza a la mancha crema que había detrás de la mascota: ahora los puntitos del fondo se desvanecen hacia abajo, y la zona de la mascota toma el color del fondo cuando cambia.
 
 Aprobadas por la persona el 15/12/2026, solo para Servicios. No valen para otras secciones.
 

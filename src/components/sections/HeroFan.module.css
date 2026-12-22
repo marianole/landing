@@ -1,0 +1,178 @@
+/* Hero fan. Approved exception (a) in diseno.md: the cards open like a fan behind the mascot,
+   float slowly and lift on hover, as in the design. */
+
+/* Fixed height: the space is reserved even before anything loads. */
+.root {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  height: var(--fan-height);
+  margin: var(--fan-top) auto 0;
+}
+
+/* Soft oval shadow under the mascot (approved exception (f) in diseno.md). */
+.root::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: var(--fan-floor-bottom);
+  z-index: var(--fan-layer-floor);
+  width: var(--fan-floor-width);
+  height: var(--fan-floor-height);
+  border-radius: 50%;
+  background: var(--fan-floor-shadow);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Every card hangs from the same point, low behind the mascot, and turns around it. */
+.fan {
+  position: absolute;
+  left: 50%;
+  bottom: var(--fan-pivot-bottom);
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Open by default (server HTML, no JavaScript, reduced motion). */
+.blade {
+  position: absolute;
+  left: calc(var(--fan-card-width) / -2);
+  bottom: 0;
+  width: var(--fan-card-width);
+  transform-origin: 50% var(--fan-radius);
+  transform: rotate(calc(var(--k) * var(--fan-angle))) translateY(var(--fan-lift));
+}
+
+/* With JavaScript the fan starts folded and hidden, and opens as it comes into view. */
+.root[data-motion] .blade {
+  opacity: 0;
+  transform: rotate(0deg) translateY(var(--fan-drop));
+  transition:
+    transform var(--fan-open) var(--fan-bounce),
+    opacity var(--fan-fade);
+}
+
+.root[data-motion][data-open] .blade {
+  opacity: 1;
+  transform: rotate(calc(var(--k) * var(--fan-angle))) translateY(var(--fan-lift));
+  animation: float var(--fan-float) ease-in-out infinite;
+  animation-delay: calc(var(--k) * var(--fan-float-step));
+}
+
+.root[data-motion] .blade:hover {
+  z-index: var(--fan-layer-hover);
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 var(--fan-float-lift);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--fan-card-padding);
+  border-radius: var(--fan-card-radius);
+  box-shadow: var(--fan-card-shadow);
+  text-align: center;
+}
+
+.root[data-motion] .card {
+  transition: transform var(--fan-hover) var(--fan-hover-bounce);
+}
+
+.root[data-motion] .blade:hover .card {
+  transform: translateY(var(--fan-hover-lift)) scale(var(--fan-hover-scale));
+}
+
+.violet {
+  background: var(--violet);
+  color: var(--white);
+}
+
+.lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.lavender {
+  background: var(--lavender);
+  color: var(--ink);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.image {
+  width: var(--fan-card-image);
+  height: var(--fan-card-image);
+  object-fit: contain;
+  filter: var(--fan-image-shadow);
+}
+
+.text {
+  margin-top: var(--fan-card-title-top);
+  font-weight: 800;
+  font-size: var(--fan-card-title);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.detail {
+  margin-top: var(--fan-card-detail-top);
+  font-weight: 500;
+  font-size: var(--fan-card-detail);
+  line-height: 1.3;
+  opacity: var(--fan-card-detail-opacity);
+}
+
+/* The mascot stands in front of the middle cards. */
+.mascot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: var(--fan-layer-mascot);
+  width: var(--fan-mascot);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Breakpoints are numbers: CSS variables don't work inside @media. On mobile the detail line is
+   only for screen readers, as in the design (it hides it). */
+@media (max-width: 900px) {
+  .detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-motion] .blade,
+  .root[data-motion] .card {
+    transition: none;
+    animation: none;
+  }
+}

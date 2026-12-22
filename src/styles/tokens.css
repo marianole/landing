@@ -74,68 +74,73 @@
   --height-extra: 1120px;
   --height-footer: 180px;
 
-  /* Hero */
+  /* Hero, as in the design "wowi-web" (22/12/2026): title, intro and buttons fill the first
+     screen, centered. */
   --hero-top: 130px;
-  --hero-bottom: 40px;
-  --hero-title: clamp(48px, 7vw, 106px);
-  --hero-row-top: 30px;
-  --hero-row-gap: 40px;
-  --hero-row-gap-mobile: 24px;
-  --hero-intro: clamp(21px, 2vw, 29px);
-  --hero-intro-max: 36ch;
+  --hero-bottom: 70px;
+  --hero-lead-height: calc(100svh - 150px);
+  --hero-title: clamp(56px, 9vw, 150px);
+  --hero-row-top: 40px;
+  --hero-row-gap: 30px;
+  --hero-intro: clamp(20px, 1.9vw, 28px);
+  --hero-intro-max: 34ch;
   --hero-buttons-gap: 14px;
   --patch-shadow: 0 16px 26px -16px color-mix(in srgb, var(--ink) 40%, transparent);
 
-  /* Hero orbit. The ellipse is measured on the orbit's width (cqw). */
-  --orbit-top: 10px;
-  --orbit-width: 900px;
-  --orbit-height: 760px;
-  --orbit-rx: min(450px, 50cqw - 80px);
-  --orbit-ry: 235px;
-  --orbit-ring-width: 900px;
-  --orbit-ring-height: 470px;
-  --orbit-ring-border: 1.5px;
-  --orbit-ring-color: color-mix(in srgb, var(--violet) 22%, transparent);
-  --orbit-bars-height: 560px;
-  --orbit-bars-bottom: 40px;
-  --orbit-bars-gap: 16px;
-  --orbit-bar-width: 100px;
-  --orbit-mascot: 340px;
-  --orbit-mascot-bottom: 22px;
-  /* Layers inside the orbit: ring, bars, back cards 10, mascot 20, front cards 30. */
-  --orbit-layer-ring: 0;
-  --orbit-layer-bars: 1;
-  --orbit-layer-back: 10;
-  --orbit-layer-mascot: 20;
-  --orbit-layer-front: 30;
-  /* Cream patch behind the mascot (approved exception (f) in diseno.md, sketch v31). */
-  --orbit-patch-inset: -60px -260px -40px;
-  --orbit-patch-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-  /* Orbit cards: translucent glass, approved exception in diseno.md. */
-  --badge-width: 150px;
-  --badge-radius: 20px;
-  --badge-image: 56px;
-  --badge-image-margin: 10px 0 4px;
-  --badge-text: 16px;
-  --badge-text-padding: 0 8px 12px;
-  /* What the depth scale shrinks (1 = yes, 0 = no): on desktop only the image. */
-  --badge-depth-card: 0;
-  --badge-depth-image: 1;
-  --badge-background: color-mix(in srgb, var(--white) 72%, transparent);
-  --badge-blur: blur(12px);
-  --badge-shadow:
-    inset 0 0 0 1.5px color-mix(in srgb, var(--white) 95%, transparent),
-    0 20px 34px -24px color-mix(in srgb, var(--ink) 55%, transparent);
+  /* Hero fan (approved exception (a) in diseno.md). Every card hangs from one point,
+     --fan-pivot-bottom above the floor, and turns around a center --fan-radius below its top. */
+  --fan-top: 30px;
+  --fan-height: 640px;
+  --fan-pivot-bottom: 320px;
+  --fan-radius: 620px;
+  --fan-angle: 19deg;
+  --fan-lift: -20px;
+  --fan-drop: 40px;
+  --fan-mascot: 330px;
+  /* Layers inside the fan: cards, floor shadow 4, mascot 5, card under the mouse 9. */
+  --fan-layer-floor: 4;
+  --fan-layer-mascot: 5;
+  --fan-layer-hover: 9;
+  --fan-card-width: 178px;
+  --fan-card-radius: 24px;
+  --fan-card-padding: 18px 16px 16px;
+  --fan-card-image: 62px;
+  --fan-card-title: 17px;
+  --fan-card-title-top: 10px;
+  --fan-card-detail: 13px;
+  --fan-card-detail-top: 6px;
+  --fan-card-detail-opacity: 0.85;
+  --fan-card-shadow: 0 22px 40px -26px color-mix(in srgb, var(--ink) 55%, transparent);
+  --fan-image-shadow: drop-shadow(0 8px 8px color-mix(in srgb, var(--ink) 22%, transparent));
+  /* Soft oval shadow on the floor, under the mascot (approved exception (f) in diseno.md). */
+  --fan-floor-width: 290px;
+  --fan-floor-height: 46px;
+  --fan-floor-bottom: -6px;
+  --fan-floor-shadow: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ink) 42%, transparent),
+    color-mix(in srgb, var(--ink) 14%, transparent) 60%,
+    transparent
+  );
+  /* Fan motion, as in the design: it opens with a small overshoot, floats, and a card lifts
+     under the mouse. */
+  --fan-open: 1s;
+  --fan-fade: 0.5s;
+  --fan-bounce: cubic-bezier(0.3, 1.35, 0.5, 1);
+  --fan-hover: 0.4s;
+  --fan-hover-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --fan-hover-lift: -28px;
+  --fan-hover-scale: 1.07;
+  --fan-float: 3.4s;
+  --fan-float-lift: -12px;
+  --fan-float-step: -0.45s;
 
-  /* Hero mascot: copy of sketch v31, exception approved by Mariano */
-  --mascot-shadow: drop-shadow(0 30px 30px color-mix(in srgb, var(--ink) 18%, transparent));
-  --mascot-layer: 1;
-
-  /* Hero dot grid (sketch v31) */
+  /* Hero dot grid, fading out toward the bottom (design "wowi-web") */
   --hero-dots: color-mix(in srgb, var(--violet) 22%, transparent);
   --hero-dot-size: 1.4px;
   --hero-dot-fade: 1.6px;
   --hero-dot-gap: 22px;
+  --hero-dots-mask: linear-gradient(#000 0, #000 72%, transparent 99%);
 
   /* Sections with a giant background word (sketch v31) */
   --giant-top: 16px;
@@ -514,7 +519,7 @@
   --contact-write-icon: 20px;
 }
 
-/* Hero orbit, intro row and About breakpoint, as in the design (900 px). */
+/* Hero fan, intro and About breakpoint, as in the design (900 px). */
 @media (max-width: 900px) {
   :root {
     /* Services title, lead and giant word on mobile, as in the sketch. */
@@ -522,30 +527,30 @@
     --services-giant-cap: 98px;
     --services-lead: 16.5px;
     --about-bottom: 110px;
+    /* Hero on mobile, as in the design: the title at about 39 px (approved exception (b)). */
     --hero-top: 110px;
-    --hero-bottom: 20px;
-    /* Mobile orbit same as the sketch (approved exception in diseno.md): same ellipse and tilt;
-       at times some badges cover others or the mascot. */
-    --orbit-height: 500px;
-    --orbit-patch-inset: -30px -20px;
-    --orbit-rx: calc(50cqw - 52px);
-    --orbit-ry: 170px;
-    --orbit-ring-width: 96%;
-    --orbit-ring-height: 320px;
-    --orbit-bars-height: 330px;
-    --orbit-bars-bottom: 26px;
-    --orbit-bars-gap: 8px;
-    --orbit-bar-width: 48px;
-    --orbit-mascot-bottom: 14px;
-    /* Cards the size of the sketch on mobile, with 13.5 px text (approved exception). */
-    --badge-width: 96px;
-    --badge-image: 50px;
-    --badge-image-margin: 10px 0 3px;
-    --badge-text: 13.5px;
-    --badge-text-padding: 0 8px 12px;
-    /* On mobile depth shrinks the whole card, as in the sketch. */
-    --badge-depth-card: 1;
-    --badge-depth-image: 0;
+    --hero-lead-height: calc(100svh - 120px);
+    --hero-title: min(44px, 10.1vw);
+    --hero-row-top: 26px;
+    --hero-row-gap: 24px;
+    --hero-intro: 19px;
+    --hero-buttons-gap: 12px;
+    /* Mobile fan, as in the design: smaller cards and a narrower opening, without the detail
+       line (approved exception (b)). */
+    --fan-height: 500px;
+    --fan-pivot-bottom: 230px;
+    --fan-radius: 400px;
+    --fan-angle: 6.5deg;
+    --fan-mascot: 220px;
+    --fan-card-width: 94px;
+    --fan-card-radius: 18px;
+    --fan-card-padding: 11px 6px 10px;
+    --fan-card-image: 34px;
+    --fan-card-title: 11.5px;
+    --fan-card-title-top: 6px;
+    --fan-floor-width: 190px;
+    --fan-floor-height: 32px;
+    --fan-floor-bottom: -4px;
   }
 }
 
@@ -608,7 +613,6 @@
 /* Mobile breakpoint for the Hero and sections, as in the sketch (700 px). */
 @media (max-width: 700px) {
   :root {
-    --hero-title: clamp(48px, 11vw, 52px);
     /* Giant word on mobile: lower, and the content starts below it. */
     --giant-top: 22px;
     --giant-overlap: calc(0.04em + 18px);
