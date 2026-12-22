@@ -135,7 +135,7 @@
   font-weight: 700;
 }
 
-/* Closing line, counters and places. */
+/* Closing line and counters. */
 .closing {
   margin-top: var(--team-closing-top);
   text-align: center;
@@ -239,56 +239,6 @@
   color: var(--violet-gray);
 }
 
-.places {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--team-places-gap);
-  margin-top: var(--team-places-top);
-}
-
-/* Approved exception (r) in diseno.md: the small uppercase label of the sketch, in Barlow. */
-.placesLabel {
-  margin-right: var(--team-places-label-gap);
-  font-weight: 600;
-  font-size: var(--team-places-label);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--violet-gray);
-}
-
-.placesList {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--team-places-gap);
-  padding: 0;
-  list-style: none;
-}
-
-.place {
-  display: inline-flex;
-  align-items: center;
-  height: var(--team-place-height);
-  padding: var(--team-place-padding);
-  border-radius: var(--radius-pill);
-  box-shadow: inset 0 0 0 var(--border-thick) var(--ink);
-  font-weight: 900;
-  font-size: var(--team-place-text);
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  white-space: nowrap;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-}
-
-.place:hover {
-  background-color: var(--ink);
-  color: var(--white);
-}
-
 /*
  * Reveal on view. Everything is visible from the start: it only hides when JavaScript
  * sets data-reveal="waiting", and comes back with "visible".
@@ -306,10 +256,6 @@
 
 .closing > .reveal:nth-child(2) {
   --delay: 0.1s;
-}
-
-.closing > .reveal:nth-child(3) {
-  --delay: 0.2s;
 }
 
 /* Approved exception (p) in diseno.md: the columns come in from the sides, tilted. */
@@ -397,11 +343,6 @@
   .counter:first-child {
     padding-top: 0;
     border-top: 0;
-  }
-
-  .placesLabel {
-    flex-basis: 100%;
-    margin-right: 0;
   }
 }
 

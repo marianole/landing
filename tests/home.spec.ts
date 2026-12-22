@@ -923,8 +923,6 @@ const teamCounters = [
   ["100%", "a medida"],
 ] as const;
 
-const teamPlaces = ["MODO", "PedidosYa", "Emergencias Médicas", "Centro PsicoSol"];
-
 /** Checks the Team copy that must be in the page (and visible) as it comes from the server. */
 async function expectTeamContent(page: Page) {
   const section = page.locator("#experiencia");
@@ -939,8 +937,6 @@ async function expectTeamContent(page: Page) {
     teamCounters.map(([value]) => value),
   );
   for (const [, label] of teamCounters) await expect(section.getByText(label)).toBeVisible();
-  for (const place of teamPlaces)
-    await expect(section.getByText(place, { exact: true })).toBeVisible();
 }
 
 test.describe("Team without JavaScript", () => {
@@ -980,8 +976,8 @@ test.describe("Team", () => {
 
   test("Team has its copy in the server HTML", async ({ page }) => {
     await expectTeamContent(page);
-    // The places are plain text, not links.
-    await expect(page.locator("#experiencia a")).toHaveCount(0);
+    // The places the team has worked are not listed (removed in the "wowi-web final" design).
+    await expect(page.locator("#experiencia").getByText("Experiencia en")).toHaveCount(0);
   });
 
   test("screen readers read the final numbers, never zero", async ({ page }) => {

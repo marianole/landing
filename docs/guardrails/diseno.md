@@ -45,7 +45,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Bordes de color a un costado de tarjetas o avisos (la barrita del paso abierto de Proceso no es una tarjeta: ver la excepción (m)).
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
-- Monospace como decoración (la etiqueta "Experiencia en" de la excepción (r) y la de "30 minutos por videollamada" de la excepción (v) van en Barlow).
+- Monospace como decoración (la etiqueta "30 minutos por videollamada" de la excepción (v) va en Barlow).
 - Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t) y (v) de abajo).
 - Mostrar código o animaciones "de programación".
 
@@ -93,7 +93,7 @@ Aprobadas por la persona el 16/12/2026, solo para Equipo. No valen para otras se
 
 - **(p) Columnas que entran de los costados.** Las columnas de Programación y de Diseño entran desde los costados, corridas e inclinadas (unos 90 px y 3°), cuando se ve un 30 % de cada una; en celular suben desde abajo. Su título sube un poco después. Con el mouse encima, el círculo del ícono gira y crece un poco, con un rebote chico (unos 0,6 s), como en el bosquejo. Duran de 0,8 a 1 s, fuera de la regla de 150 a 250 ms. Sin JavaScript se ven quietas desde el inicio; con movimiento reducido no se mueve nada.
 - **(q) Contadores que corren.** Los números (6, 8+ y 100%) corren como un cuentakilómetros hasta su valor (unos 2,2 s, un dígito detrás del otro) cuando se ve un 60 % de cada uno, y vuelven a cero al salir de la pantalla. El número final está siempre en la página y es lo que leen los lectores de pantalla; sin JavaScript o con movimiento reducido se ve el número final, quieto.
-- **(r) Íconos de línea y etiqueta chica.** Los círculos de las columnas llevan los íconos de línea del bosquejo ("<>" y una paleta), al lado de los objetos de fieltro. La etiqueta "Experiencia en" va en mayúsculas de 12 px, en Barlow (el bosquejo usa una letra monoespaciada que no cargamos).
+- **(r) Íconos de línea.** Los círculos de las columnas llevan los íconos de línea del bosquejo ("<>" y una paleta), al lado de los objetos de fieltro. (La línea "Experiencia en" con los lugares donde trabajó el equipo se sacó el 22/12/2026, como en el diseño "wowi-web final".)
 - **(s) "Juntos" en verde sobre crema.** "Juntos" va en Hilo Bold en el verde del bosquejo (`--lime-deep`, #8CC010) sobre crema, aprobado sabiendo que su contraste es bajo (unos 2:1). El resto de la frase va en tinta.
 
 Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras secciones.
