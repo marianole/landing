@@ -1,13 +1,30 @@
-/* Hero fan. Approved exception (a) in diseno.md: the cards open like a fan behind the mascot,
-   float slowly and lift on hover, as in the design. */
+/* Hero fan. Approved exception (a) in diseno.md: on desktop the cards open like a fan behind
+   the mascot, float slowly and lift on hover; on mobile they go in rows above the mascot. As in
+   the design. */
 
-/* Fixed height: the space is reserved even before anything loads. */
+/* Fixed height on desktop: the space is reserved even before anything loads. */
 .root {
   position: relative;
   width: 100%;
   max-width: var(--max-width);
   height: var(--fan-height);
   margin: var(--fan-top) auto 0;
+}
+
+/* Cream halo behind the fan, melting into the dots (approved exception (f) in diseno.md): the
+   mascot area stays cream while the page fades to the next section's color. */
+.root::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: var(--fan-layer-halo);
+  width: var(--fan-halo-width);
+  height: var(--fan-halo-height);
+  background: var(--cream);
+  mask: var(--fan-halo-mask);
+  transform: translate(-50%, calc(-50% - var(--fan-halo-lift)));
+  pointer-events: none;
 }
 
 /* Soft oval shadow under the mascot (approved exception (f) in diseno.md). */
@@ -30,6 +47,7 @@
   position: absolute;
   left: 50%;
   bottom: var(--fan-pivot-bottom);
+  z-index: var(--fan-layer-front);
   width: 0;
   height: 0;
   margin: 0;
@@ -145,20 +163,65 @@
   opacity: var(--fan-card-detail-opacity);
 }
 
-/* The mascot stands in front of the middle cards. */
+/* The mascot stands in front of the cards. */
 .mascot {
   position: absolute;
   left: 50%;
   bottom: 0;
-  z-index: var(--fan-layer-mascot);
+  z-index: var(--fan-layer-front);
   width: var(--fan-mascot);
   transform: translateX(-50%);
   pointer-events: none;
 }
 
-/* Breakpoints are numbers: CSS variables don't work inside @media. On mobile the detail line is
-   only for screen readers, as in the design (it hides it). */
+/* Breakpoints are numbers: CSS variables don't work inside @media. On mobile the cards go in
+   rows above the mascot, slightly turned and without floating; the detail line is only for
+   screen readers, as in the design (it hides it). */
 @media (max-width: 900px) {
+  .root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    padding-bottom: var(--fan-rows-padding-bottom);
+  }
+
+  .fan {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--fan-rows-gap);
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--fan-rows-bottom);
+  }
+
+  .blade,
+  .root[data-motion][data-open] .blade {
+    position: relative;
+    left: auto;
+    transform-origin: 50% 50%;
+    transform: rotate(calc(var(--k) * var(--fan-row-angle)));
+    animation: none;
+  }
+
+  .root[data-motion] .blade {
+    transform: translateY(var(--fan-row-drop)) rotate(calc(var(--k) * var(--fan-row-angle-closed)));
+    transition:
+      transform var(--fan-row-open) var(--fan-bounce),
+      opacity var(--fan-row-fade);
+    transition-delay: calc((var(--k) + 3) * var(--fan-row-step));
+  }
+
+  .mascot {
+    position: relative;
+    left: auto;
+    transform: none;
+  }
+
   .detail {
     position: absolute;
     width: 1px;

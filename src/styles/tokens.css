@@ -90,17 +90,24 @@
   /* Hero fan (approved exception (a) in diseno.md). Every card hangs from one point,
      --fan-pivot-bottom above the floor, and turns around a center --fan-radius below its top. */
   --fan-top: 30px;
-  --fan-height: 640px;
-  --fan-pivot-bottom: 320px;
-  --fan-radius: 620px;
-  --fan-angle: 19deg;
-  --fan-lift: -20px;
+  --fan-height: 720px;
+  --fan-pivot-bottom: 330px;
+  --fan-radius: 700px;
+  --fan-angle: 12.5deg;
+  --fan-lift: -150px;
   --fan-drop: 40px;
-  --fan-mascot: 330px;
-  /* Layers inside the fan: cards, floor shadow 4, mascot 5, card under the mouse 9. */
+  --fan-mascot: 310px;
+  /* Layers inside the fan: cream halo 0, cards and mascot 2 (the mascot in front), floor
+     shadow 4. A card under the mouse goes up to 9 among the cards. */
+  --fan-layer-halo: 0;
+  --fan-layer-front: 2;
   --fan-layer-floor: 4;
-  --fan-layer-mascot: 5;
   --fan-layer-hover: 9;
+  /* Cream halo behind the fan, melting into the dots (approved exception (f) in diseno.md). */
+  --fan-halo-width: 1500px;
+  --fan-halo-height: 900px;
+  --fan-halo-lift: 20px;
+  --fan-halo-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
   --fan-card-width: 178px;
   --fan-card-radius: 24px;
   --fan-card-padding: 18px 16px 16px;
@@ -520,6 +527,7 @@
 }
 
 /* Hero fan, intro and About breakpoint, as in the design (900 px). */
+
 @media (max-width: 900px) {
   :root {
     /* Services title, lead and giant word on mobile, as in the sketch. */
@@ -535,22 +543,30 @@
     --hero-row-gap: 24px;
     --hero-intro: 19px;
     --hero-buttons-gap: 12px;
-    /* Mobile fan, as in the design: smaller cards and a narrower opening, without the detail
-       line (approved exception (b)). */
-    --fan-height: 500px;
-    --fan-pivot-bottom: 230px;
-    --fan-radius: 400px;
-    --fan-angle: 6.5deg;
-    --fan-mascot: 220px;
-    --fan-card-width: 94px;
-    --fan-card-radius: 18px;
-    --fan-card-padding: 11px 6px 10px;
-    --fan-card-image: 34px;
-    --fan-card-title: 11.5px;
+    /* Mobile fan, as in the design: the cards go in rows above the mascot, slightly turned,
+       smaller and without the detail line (approved exceptions (a) and (b)). */
+    --fan-mascot: 200px;
+    --fan-rows-gap: 12px 7px;
+    --fan-rows-bottom: 22px;
+    --fan-rows-padding-bottom: 6px;
+    --fan-row-angle: 2.2deg;
+    --fan-row-angle-closed: -3deg;
+    --fan-row-drop: 24px;
+    --fan-row-open: 0.8s;
+    --fan-row-fade: 0.6s;
+    --fan-row-step: 70ms;
+    --fan-card-width: 79px;
+    --fan-card-radius: 16px;
+    --fan-card-padding: 10px 4px 9px;
+    --fan-card-image: 30px;
+    --fan-card-title: 10.5px;
     --fan-card-title-top: 6px;
     --fan-floor-width: 190px;
     --fan-floor-height: 32px;
-    --fan-floor-bottom: -4px;
+    --fan-floor-bottom: 2px;
+    --fan-halo-width: 700px;
+    --fan-halo-height: 640px;
+    --fan-halo-lift: 10px;
   }
 }
 
@@ -634,5 +650,12 @@
     --height-large: 560px;
     --height-extra: 840px;
     --height-footer: 160px;
+  }
+}
+
+/* The smallest phones: narrower fan cards, as in the design. */
+@media (max-width: 360px) {
+  :root {
+    --fan-card-width: 72px;
   }
 }

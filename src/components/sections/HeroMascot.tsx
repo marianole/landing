@@ -8,7 +8,7 @@ type Props = {
 const image = { src: "/img/mascot-waving.webp", width: 614, height: 743 } as const;
 
 /** Mascot width in the Hero fan (desktop `--fan-mascot`). */
-const sizes = "330px";
+const sizes = "310px";
 
 /**
  * Hero mascot: a still image, as in the design (no floating, waving or cuddles).

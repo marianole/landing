@@ -25,9 +25,9 @@ const openBand = "-12% 0px -22% 0px";
 const imageSizes = "62px";
 
 /**
- * Hero fan (approved exception (a) in diseno.md): the cards open like a fan behind the mascot
- * as it comes into view, float slowly and lift on hover. The server renders the fan already
- * open: if JavaScript fails or motion is reduced, it stays open and still.
+ * Hero fan (approved exception (a) in diseno.md): as it comes into view, the cards open behind
+ * the mascot (a fan that floats and lifts on hover on desktop, rows on mobile). The server
+ * renders the fan already open: if JavaScript fails or motion is reduced, it stays open and still.
  */
 export function HeroFan({ label, cards, children }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
