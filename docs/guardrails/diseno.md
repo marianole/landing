@@ -24,15 +24,15 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l), (t), (u) y (v) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (d), (i), (j), (l), (t), (u), (v) y (x) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t) y las etiquetas chicas de Contacto de la excepción (v)).
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t), las etiquetas chicas de Contacto de la excepción (v) y la lista y el botón de las tarjetas de Servicios de la excepción (x)).
 - Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t), (u) y (v) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
 ## Imágenes
 
-- Objetos e íconos son **de fieltro**. La mascota es **Wowi**, un erizo de peluche con púas violetas. Todos van con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (r) y (v) de abajo).
+- Objetos e íconos son **de fieltro**. La mascota es **Wowi**, un erizo de peluche con púas violetas. Todos van con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (r), (v) y (x) de abajo).
 - La referencia de la mascota es la página "Mascota" del archivo de diseño (Wowi y sus poses), que reemplaza a la mascota del bosquejo v31.
 - Formato WebP o AVIF con `next/image`, con ancho y alto declarados y `alt` que describa la imagen. Las decorativas llevan `alt=""`.
 - Solo fotos reales del equipo, y Clari nunca aparece.
@@ -46,14 +46,14 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración (la etiqueta "Experiencia en" de la excepción (r) y la de "30 minutos por videollamada" de la excepción (v) van en Barlow).
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t) y (v) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t), (v) y (x) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v); en Servicios, (x)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver la excepción (c) de abajo: si el JavaScript no corre, la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p), (q), (u) y (v) de abajo).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (e), (h), (n), (p), (q), (u), (v) y (x) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
@@ -116,6 +116,14 @@ Aprobadas por la persona el 16/12/2026, solo para Contacto. No valen para otras 
   - **Control anti-robots.** Al enviar la agenda puede aparecer un momento el recuadro de Cloudflare Turnstile ("no soy un robot"), con el aspecto propio de Cloudflare, que no es del diseño. Casi siempre no se ve; su lugar queda reservado para que nada salte.
   - Si los horarios no cargan, la tarjeta deja el mes arriba, dice "No pudimos cargar los horarios. Probá de nuevo en un rato." y ofrece el botón "Reintentar". No hay enlace a otra agenda.
   - Con movimiento reducido no se mueve nada: el punto queda quieto y las filas no se corren. Sin JavaScript se ve todo el texto y la tarjeta dice "Para reservar, activá JavaScript o escribinos.", para usar la franja "¿Preferís escribirnos?" de abajo.
+
+Aprobadas por la persona el 22/12/2026, solo para Servicios. No valen para otras secciones.
+
+- **(x) Tarjetas que se dan vuelta.** Las tres tarjetas de Servicios siguen el diseño "wowi-web final": en el dorso dicen qué incluye cada servicio (una lista con tildes y el mismo botón del frente).
+  - **En compu y tablet** la tarjeta gira sobre sí misma (unos 0,85 s, con un rebote chico al final, fuera de la regla de 150 a 250 ms) con el mouse encima, al tocarla o con el botón "Ver qué incluye", y vuelve al frente cuando el mouse sale. Con el teclado, el botón la da vuelta y el foco pasa al dorso, donde aparece "Volver al frente", que solo se ve con el teclado. Sigue valiendo la excepción (h): la tarjeta se levanta un poco con el mouse encima.
+  - **En celular**, como en el diseño, las tres tarjetas van juntas y compactas (imagen, botón y título en una fila, sin el texto del frente) y el botón abre la lista debajo de la tarjeta. Sin JavaScript la lista se ve abierta; en compu, sin JavaScript la tarjeta gira solo con el mouse encima.
+  - **Medidas por debajo de las reglas.** El botón "Ver qué incluye" es una pastilla tinta de 12,5 px (12 px en celular), en Barlow 700, con un ícono de línea de dos flechas que giran; en celular toda la tarjeta se puede tocar, así que el toque sigue siendo grande. La lista va en Barlow 600 de 15,5 px (15 px en celular), y cada punto lleva un círculo violeta (tinta en la tarjeta lima) con un tilde lima de línea. El nombre del servicio en el dorso va en Hilo Bold de 24 a 30 px, sin equilibrar sus renglones.
+  - Con movimiento reducido la tarjeta cambia de lado de golpe, sin girar.
 
 ## Checklist de cada sección
 
