@@ -48,11 +48,6 @@ export const team = {
     { value: "8", suffix: "+", label: "desarrollos desde cero" },
     { value: "100", suffix: "%", label: "a medida" },
   ],
-  /** Where the team has worked. Plain names, not links or logos. */
-  experience: {
-    label: "Experiencia en",
-    places: ["MODO", "PedidosYa", "Emergencias Médicas", "Centro PsicoSol"],
-  },
 } as const;
 
 export type TeamColumn = (typeof team.columns)[number];

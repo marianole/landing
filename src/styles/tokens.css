@@ -331,7 +331,7 @@
   --phone-progress-duration: 3.6s;
   --phone-bounce-ease: cubic-bezier(0.3, 1.5, 0.5, 1);
 
-  /* Team: two columns, a closing line, counters and places (sketch v31) */
+  /* Team: two columns, a closing line and counters (sketch v31) */
   /* "EQUIPO" is 3.04 em wide in Barlow 900; capped at 250 px as in Process. */
   --giant-ratio-team: 3.04;
   --giant-max-team: 250px;
@@ -370,13 +370,6 @@
   --team-divider: color-mix(in srgb, var(--ink) 15%, transparent);
   --team-divider-single: color-mix(in srgb, var(--ink) 12%, transparent);
   --team-divider-under: color-mix(in srgb, var(--ink) 20%, transparent);
-  --team-places-top: 56px;
-  --team-places-gap: 10px;
-  --team-places-label: 12px;
-  --team-places-label-gap: 8px;
-  --team-place-height: 60px;
-  --team-place-padding: 0 26px;
-  --team-place-text: clamp(20px, 1.8vw, 26px);
   /* Motion, as in the sketch (approved exception (p) and (q) in diseno.md). */
   --team-enter-x: 90px;
   --team-enter-tilt: 3deg;
@@ -588,10 +581,6 @@
     --team-column-title: 34px;
     --team-text: 17px;
     --team-closing-top: 110px;
-    --team-places-gap: 8px;
-    --team-place-height: 46px;
-    --team-place-padding: 0 16px;
-    --team-place-text: 17px;
   }
 }
 
