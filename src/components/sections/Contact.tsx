@@ -61,14 +61,7 @@ const writeLinks = [
  */
 export function Contact() {
   return (
-    <Section
-      id="contacto"
-      label={contact.label}
-      tone="lime"
-      stripe="ink"
-      padding="giant"
-      width="wide"
-    >
+    <Section id="contacto" label={contact.label} tone="lime" padding="giant" width="wide">
       <RevealOnView className={styles.root}>
         <GiantWord text={contact.background} />
         {/* Approved exception (v): Barlow 900 with the highlight in Hilo Bold, as in the design. */}
