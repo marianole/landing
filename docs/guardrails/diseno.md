@@ -46,14 +46,14 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración (la etiqueta "30 minutos por videollamada" de la excepción (v) va en Barlow).
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t), (v) y (x) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t), (v), (w) y (x) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en el Hero, (a); en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v); en Servicios, (x)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en el Hero, (a); en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v); en las palabras gigantes de fondo, (w); en Servicios, (x)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver las excepciones (a) y (c) de abajo: si el JavaScript no corre, el abanico se ve abierto y la frase se ve entera).
-- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (a), (e), (h), (n), (p), (q), (u), (v) y (x) de abajo).
+- Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (a), (e), (h), (n), (p), (q), (u), (v), (w) y (x) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
 
 ## Excepciones aprobadas
@@ -115,6 +115,10 @@ Aprobadas por la persona el 16/12/2026, solo para Contacto. No valen para otras 
   - **Control anti-robots.** Al enviar la agenda puede aparecer un momento el recuadro de Cloudflare Turnstile ("no soy un robot"), con el aspecto propio de Cloudflare, que no es del diseño. Casi siempre no se ve; su lugar queda reservado para que nada salte.
   - Si los horarios no cargan, la tarjeta deja el mes arriba, dice "No pudimos cargar los horarios. Probá de nuevo en un rato." y ofrece el botón "Reintentar". No hay enlace a otra agenda.
   - Con movimiento reducido no se mueve nada: el punto queda quieto y las filas no se corren. Sin JavaScript se ve todo el texto y la tarjeta dice "Para reservar, activá JavaScript o escribinos.", para usar la franja "¿Preferís escribirnos?" de abajo.
+
+Aprobada por la persona el 22/12/2026, para las palabras gigantes de fondo de la portada ("Nosotros", "Servicios", "Proceso", "Equipo", "Preguntas", "Hablemos").
+
+- **(w) Palabras gigantes que aparecen.** Como en el diseño "wowi-web final", cada palabra gigante aparece suave y sube unos 46 px (0,9 s) cuando su borde de arriba llega a un 86 % del alto de la pantalla, entera y no letra por letra. Aparece una sola vez. Si ya se ve al cargar la página, no se anima. Queda fuera de la regla de 150 a 250 ms. Son decorativas (los lectores de pantalla no las leen); sin JavaScript o con movimiento reducido se ven desde el inicio y no se mueven.
 
 Aprobadas por la persona el 22/12/2026, solo para Servicios. No valen para otras secciones.
 
