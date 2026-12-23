@@ -6,7 +6,7 @@ const { call, budget, design, build, publish, support } = projectProcess.phone;
 
 type PhoneImage = { src: string; width: number; height: number };
 
-/** A decorative mascot inside the phone: lazy, with `alt=""`. `height` is its CSS height in px. */
+/** A decorative image (mascot or felt object) inside the phone: lazy, with `alt=""`. `height` is its CSS height in px. */
 function mascot(image: PhoneImage, height: number, className?: string) {
   return (
     <Image
@@ -106,7 +106,7 @@ export function ProcessPhone() {
             <b>{publish.title}</b>
             <span />
           </div>
-          <div className={[styles.placeholder, styles.rocket].join(" ")}>{publish.placeholder}</div>
+          {mascot(publish.image, 150, [styles.mascot, styles.rocket].join(" "))}
         </div>
 
         <div className={[styles.screen, styles.support].join(" ")}>
@@ -121,7 +121,7 @@ export function ProcessPhone() {
               {check}
             </div>
           ))}
-          <div className={[styles.placeholder, styles.heart].join(" ")}>{support.placeholder}</div>
+          {mascot(support.image, 113, [styles.mascot, styles.heart].join(" "))}
         </div>
       </div>
     </div>

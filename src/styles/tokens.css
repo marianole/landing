@@ -339,7 +339,6 @@
   --phone-bubble-corner: 4px;
   --phone-label: color-mix(in srgb, var(--ink) 60%, transparent);
   --phone-dashed: color-mix(in srgb, var(--ink) 20%, transparent);
-  --phone-placeholder: color-mix(in srgb, var(--violet) 35%, transparent);
   --phone-image-shadow: drop-shadow(0 8px 8px color-mix(in srgb, var(--ink) 18%, transparent));
   --phone-video-height: 150px;
   --phone-video-image: 140px;
@@ -360,8 +359,6 @@
   --phone-progress: 10px;
   --phone-image: 150px;
   --phone-image-big: 170px;
-  --phone-rocket-width: 145px;
-  --phone-heart-width: 130px;
   --phone-heart-height: 113px;
   --phone-gap-small: 6px;
   --phone-box-padding: 10px;

@@ -55,14 +55,14 @@ export const projectProcess = {
     publish: {
       address: "tumarca.com.ar",
       title: "¡Ya estás online!",
-      placeholder: "[cohete de fieltro]",
+      image: { src: "/img/felt-rocket.webp", width: 355, height: 450 },
     },
     support: {
       title: "Soporte",
       question: "¿Pueden cambiar los precios?",
       answer: "¡Listo, ya están actualizados!",
       checks: ["Respaldo semanal", "Actualizaciones"],
-      placeholder: "[corazón de fieltro]",
+      image: { src: "/img/felt-heart.webp", width: 384, height: 340 },
     },
   },
 } as const;
