@@ -6,6 +6,8 @@ type Props = {
   className?: string;
   /** How much of the element must be on screen to reveal it (as in the sketch). */
   threshold?: number;
+  /** Grows or shrinks the screen area that counts as "in view" (IntersectionObserver rootMargin). */
+  margin?: string;
   children: ReactNode;
 };
 
@@ -14,7 +16,7 @@ type Props = {
  * Sets data-reveal="waiting" and then "visible"; the section's CSS decides what moves.
  * Without JavaScript, with reduced motion, or if already visible on load, it hides nothing.
  */
-export function RevealOnView({ className, threshold = 0.15, children }: Props) {
+export function RevealOnView({ className, threshold = 0.15, margin, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,14 +33,14 @@ export function RevealOnView({ className, threshold = 0.15, children }: Props) {
         element.dataset.reveal = "visible";
         observer.disconnect();
       },
-      { threshold },
+      { threshold, rootMargin: margin },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
       delete element.dataset.reveal;
     };
-  }, [threshold]);
+  }, [threshold, margin]);
 
   return (
     <div ref={ref} className={className}>

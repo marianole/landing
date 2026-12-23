@@ -150,6 +150,9 @@
   --hero-dots-mask: linear-gradient(#000 0, #000 72%, transparent 99%);
 
   /* Sections with a giant background word (sketch v31) */
+  /* It fades in and rises this much as it comes into view (approved exception (w)). */
+  --giant-rise: 46px;
+  --giant-reveal: 0.9s;
   --giant-top: 16px;
   /* Width of each word in Barlow 900, in em: this makes the word span the content width. */
   --giant-ratio-about: 4.71;
