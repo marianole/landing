@@ -392,6 +392,12 @@ test.describe("home", () => {
     for (const card of await cards.all()) {
       await expect(card.getByRole("heading", { level: 3 })).toBeVisible();
     }
+    // On mobile each card's button is inside the list that opens under it.
+    if ((page.viewportSize()?.width ?? 0) < 901) {
+      for (const button of await section.getByRole("button", { name: "Ver qué incluye" }).all())
+        await button.click();
+    }
+    // Only one of each card's two buttons (front and back) is reachable at a time.
     const links = section.getByRole("link");
     await expect(links).toHaveCount(3);
     for (const link of await links.all()) {
@@ -400,13 +406,20 @@ test.describe("home", () => {
   });
 
   test("the Services buttons are reachable with the keyboard", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 901, "On mobile the buttons are in the lists");
+    const section = page.locator("#servicios");
     const names = ["Quiero mi web", "Quiero renovarla", "Quiero que la cuiden"];
-    const first = page.locator("#servicios").getByRole("link", { name: names[0] });
+    const first = section.getByRole("link", { name: names[0] });
     await first.focus();
     await expect(first).toBeFocused();
-    for (const name of names.slice(1)) {
+    // Each card starts with its "Ver qué incluye" button, then its link.
+    for (const [i, name] of names.slice(1).entries()) {
       await page.keyboard.press("Tab");
-      await expect(page.locator("#servicios").getByRole("link", { name })).toBeFocused();
+      await expect(
+        section.getByRole("button", { name: "Ver qué incluye" }).nth(i + 1),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(section.getByRole("link", { name })).toBeFocused();
     }
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#contacto$/);
@@ -418,7 +431,7 @@ test.describe("home", () => {
     const section = page.locator("#servicios");
     await section.scrollIntoViewIfNeeded();
     await expect(section.locator("[data-reveal]")).toHaveCount(0);
-    for (const element of await section.locator("h2, p, article").all()) {
+    for (const element of await section.locator("h2, h2 + p, article").all()) {
       await expect(element).toBeVisible();
       await expect(element).toHaveCSS("opacity", "1");
     }
@@ -434,7 +447,7 @@ test.describe("home", () => {
       "Renovamos la que ya tenés",
       "La cuidamos con vos",
     ]);
-    await expect(section.locator("article p")).toHaveText([
+    await expect(section.locator("article h3 + p")).toHaveText([
       "Para mostrar lo que hacés, contar tus servicios o vender online. Una sola página o un sitio completo, con tienda si la necesitás.",
       "Si tu web quedó vieja o se ve mal en el celular, la ponemos al día sin perder lo que ya tenés.",
       "Actualizaciones, nuevos productos y respaldos. Nos ocupamos todos los meses para que no tengas que pensar en eso.",
@@ -484,6 +497,44 @@ test.describe("home", () => {
       });
     expect(tops["ya"]).toBe(tops["Renovamos"]);
     expect(tops["tenés"]).toBeGreaterThan(tops["ya"] ?? Number.POSITIVE_INFINITY);
+  });
+
+  test("a Services card turns around to show what it includes", async ({ page }) => {
+    const section = page.locator("#servicios");
+    const card = section.locator("article").nth(1);
+    const open = card.getByRole("button", { name: "Ver qué incluye" });
+    const list = card.getByRole("listitem");
+    await card.scrollIntoViewIfNeeded();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(list).toHaveCount(0);
+    await open.focus();
+    await page.keyboard.press("Enter");
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+    await expect(list).toHaveText([
+      "Nuevo diseño, respetando tu marca",
+      "Pasamos tus textos y fotos sin perder nada",
+      "La adaptamos al celular",
+      "Más rápida al cargar",
+      "Ordenamos todo para que te escriban",
+      "Mantenés tu dominio",
+    ]);
+    // The front's link hides once the card is edgewise: look for it on the back.
+    const backId = await open.getAttribute("aria-controls");
+    await expect(
+      card.locator(`[id="${backId}"]`).getByRole("link", { name: "Quiero renovarla" }),
+    ).toBeVisible();
+    if ((page.viewportSize()?.width ?? 0) >= 901) {
+      // On desktop the focus goes to the back, and its keyboard-only button turns it back.
+      const back = card.getByRole("button", { name: "Volver al frente" });
+      await expect(back).toBeFocused();
+      await expect(back).toBeVisible();
+      await page.keyboard.press("Enter");
+      await expect(open).toBeFocused();
+    } else {
+      await page.keyboard.press("Enter");
+    }
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(list).toHaveCount(0);
   });
 
   test("with reduced motion the Services cards do not move on hover", async ({ page }) => {
