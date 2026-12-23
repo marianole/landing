@@ -110,21 +110,6 @@
   height: var(--phone-image-big);
 }
 
-/* A visible box where a felt object is still missing (no invented art). */
-.placeholder {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  align-self: center;
-  padding: var(--phone-gap);
-  border: var(--border-thick) dashed var(--phone-placeholder);
-  border-radius: var(--phone-radius-big);
-  color: var(--violet-gray);
-  font-size: var(--phone-text-tiny);
-  font-weight: 600;
-  text-align: center;
-}
-
 /* Step 1: video call */
 .status {
   font-weight: 600;
@@ -343,7 +328,9 @@
   background: var(--sand);
 }
 
-.build .mascot {
+.build .mascot,
+.publish .rocket,
+.support .heart {
   flex-shrink: 1;
   min-height: 0;
 }
@@ -403,8 +390,6 @@
 }
 
 .rocket {
-  width: var(--phone-rocket-width);
-  height: var(--phone-image);
   margin-top: auto;
 }
 
@@ -427,7 +412,6 @@
 }
 
 .heart {
-  width: var(--phone-heart-width);
   height: var(--phone-heart-height);
 }
 
