@@ -68,6 +68,8 @@ Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras
 - **(c) Palabras que caen.** En la frase de Conocenos, las palabras arrancan invisibles y caen inclinadas, con un rebote chico, a medida que se scrollea. Sin JavaScript o con movimiento reducido, la frase se ve entera desde el inicio y no se mueve.
 - **(d) Palabras destacadas.** "personas," y "con vos," van en Hilo Bold y en lima, a 32 px en celular (por debajo de los 48 px de la regla).
 
+Desde el 22/12/2026, la frase de Conocenos sigue el diseño "wowi-web final" en lugar del bosquejo v31: va alineada a la izquierda, a la par de la palabra gigante "Nosotros", con más aire arriba en compu y justo debajo de la palabra en celular.
+
 Aprobadas por la persona el 14/12/2026, para la portada.
 
 - **(e) El fondo cambia de color entre secciones.** Al scrollear, el fondo de la página pasa suavemente (unos 0,8 s, como en el bosquejo) al color de la sección que está en el medio de la pantalla. Es la animación del bosquejo y queda fuera de la regla de 150 a 250 ms. Con movimiento reducido el color cambia de golpe; sin JavaScript cada sección muestra su propio fondo, con cortes netos. Al entrar a Conocenos, "personas," y "con vos," pueden verse en lima sobre crema mientras el borde de arriba de Conocenos está en la mitad de abajo de la pantalla (al scrollear es un instante; con el scroll quieto o con movimiento reducido se queda), igual que en el bosquejo: aprobado como excepción a "nunca lima sobre crema" solo para ese paso.

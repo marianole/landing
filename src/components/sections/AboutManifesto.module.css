@@ -1,14 +1,14 @@
-/* About sentence, as in sketch v31. */
+/* About sentence, left-aligned as in the design "wowi-web final". */
 .text {
   position: relative;
   z-index: 1;
   max-width: var(--about-text-max);
-  margin: var(--about-text-top) auto 0;
+  margin: var(--about-text-top) 0 0;
   font-weight: 800;
   font-size: var(--about-text);
   line-height: var(--about-text-leading);
   letter-spacing: var(--about-text-tracking);
-  text-align: center;
+  text-align: left;
 }
 
 .word {
