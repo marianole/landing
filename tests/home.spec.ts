@@ -205,13 +205,12 @@ test.describe("home", () => {
   });
 
   for (const width of [390, 1440, 1920]) {
-    test(`at ${width} px the heading fits and sits above the orbit`, async ({ page }) => {
+    test(`at ${width} px the heading fits and sits above the fan`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       const measures = await page.evaluate(() => {
         const heading = document.querySelector("h1");
-        const list = document.querySelector("#inicio ul");
-        const orbit = list?.parentElement;
-        if (!heading || !orbit) return null;
+        const fan = document.querySelector("#inicio ul")?.parentElement;
+        if (!heading || !fan) return null;
         // Measures the visible text (not the screen-reader copy) and the space reserved for
         // the longest phrase of the rotating word.
         const edges: number[] = [];
@@ -229,42 +228,79 @@ test.describe("home", () => {
           textEnd: Math.max(...edges),
           viewportWidth: document.documentElement.clientWidth,
           headingBottom: heading.getBoundingClientRect().bottom,
-          orbitTop: orbit.getBoundingClientRect().top,
+          fanTop: fan.getBoundingClientRect().top,
         };
       });
-      if (!measures) throw new Error("The Hero heading or orbit is missing");
+      if (!measures) throw new Error("The Hero heading or fan is missing");
       expect(measures.textEnd).toBeLessThanOrEqual(measures.viewportWidth);
-      expect(measures.headingBottom).toBeLessThanOrEqual(measures.orbitTop);
+      expect(measures.headingBottom).toBeLessThanOrEqual(measures.fanTop);
     });
   }
 
-  test("the orbit shows seven badges, has no pause button and stops on hover", async ({ page }) => {
+  test("the fan shows seven cards with their detail line", async ({ page }) => {
     const list = page.getByRole("list", { name: "Modalidad de trabajo" });
     await expect(list.getByRole("listitem")).toHaveCount(7);
-    await expect(page.getByRole("button", { name: /giro de las etiquetas/ })).toHaveCount(0);
-    const first = list.getByRole("listitem").first();
-    const position = () => first.evaluate((li) => li.style.getPropertyValue("--cos"));
-    await expect.poll(position).not.toBe("1.0000");
-    // Mouse over the orbit (its center is the mascot), as in the sketch's mouseenter.
-    await list.locator("..").hover();
-    await page.waitForTimeout(100);
-    const still = await position();
-    await page.waitForTimeout(500);
-    expect(await position()).toBe(still);
+    await expect(list.getByRole("listitem").first()).toHaveText(
+      /100% online\s*Todo el proceso es a distancia\./,
+    );
   });
 
-  test("with reduced motion the orbit stays still and has no pause button", async ({ page }) => {
+  test("the fan opens when it comes into view and folds when it leaves", async ({ page }) => {
+    const list = page.getByRole("list", { name: "Modalidad de trabajo" });
+    const fan = list.locator("..");
+    const open = () => fan.evaluate((element) => element.hasAttribute("data-open"));
+    await expect.poll(() => fan.getAttribute("data-motion")).toBe("on");
+    await expect.poll(open).toBe(false);
+    await list.scrollIntoViewIfNeeded();
+    await expect.poll(open).toBe(true);
+    await expect
+      .poll(() =>
+        list
+          .getByRole("listitem")
+          .first()
+          .evaluate((li) => getComputedStyle(li).opacity),
+      )
+      .toBe("1");
+    await scrollTo(page, 0);
+    await expect.poll(open).toBe(false);
+  });
+
+  test("with reduced motion the fan is open from the start and still", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
     const list = page.getByRole("list", { name: "Modalidad de trabajo" });
-    const first = list.getByRole("listitem").first();
-    await expect(first).toBeVisible();
-    await page.waitForTimeout(800);
-    expect(await first.evaluate((li) => li.style.getPropertyValue("--cos"))).toBe("1.0000");
-    await expect(page.getByRole("button", { name: /giro de las etiquetas/ })).toBeHidden();
+    const cards = list.getByRole("listitem");
+    await expect(cards).toHaveCount(7);
+    expect(await list.locator("..").getAttribute("data-motion")).toBeNull();
+    const styles = await cards.evaluateAll((items) =>
+      items.map((li) => {
+        const style = getComputedStyle(li);
+        return {
+          opacity: style.opacity,
+          animation: style.animationName,
+          transform: style.transform,
+        };
+      }),
+    );
+    expect(styles.every((style) => style.opacity === "1" && style.animation === "none")).toBe(true);
+    // Open: the outer cards are turned.
+    expect(styles[0]?.transform).not.toBe(styles[3]?.transform);
   });
 
-  test("at 390 px the badges stay inside the screen", async ({ page }) => {
+  test("without JavaScript the fan is open", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/");
+    const cards = page.getByRole("list", { name: "Modalidad de trabajo" }).getByRole("listitem");
+    await expect(cards).toHaveCount(7);
+    const opacities = await cards.evaluateAll((items) =>
+      items.map((li) => getComputedStyle(li).opacity),
+    );
+    expect(opacities.every((opacity) => opacity === "1")).toBe(true);
+    await context.close();
+  });
+
+  test("at 390 px the cards stay inside the screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
@@ -356,6 +392,12 @@ test.describe("home", () => {
     for (const card of await cards.all()) {
       await expect(card.getByRole("heading", { level: 3 })).toBeVisible();
     }
+    // On mobile each card's button is inside the list that opens under it.
+    if ((page.viewportSize()?.width ?? 0) < 901) {
+      for (const button of await section.getByRole("button", { name: "Ver qué incluye" }).all())
+        await button.click();
+    }
+    // Only one of each card's two buttons (front and back) is reachable at a time.
     const links = section.getByRole("link");
     await expect(links).toHaveCount(3);
     for (const link of await links.all()) {
@@ -364,13 +406,20 @@ test.describe("home", () => {
   });
 
   test("the Services buttons are reachable with the keyboard", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 901, "On mobile the buttons are in the lists");
+    const section = page.locator("#servicios");
     const names = ["Quiero mi web", "Quiero renovarla", "Quiero que la cuiden"];
-    const first = page.locator("#servicios").getByRole("link", { name: names[0] });
+    const first = section.getByRole("link", { name: names[0] });
     await first.focus();
     await expect(first).toBeFocused();
-    for (const name of names.slice(1)) {
+    // Each card starts with its "Ver qué incluye" button, then its link.
+    for (const [i, name] of names.slice(1).entries()) {
       await page.keyboard.press("Tab");
-      await expect(page.locator("#servicios").getByRole("link", { name })).toBeFocused();
+      await expect(
+        section.getByRole("button", { name: "Ver qué incluye" }).nth(i + 1),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(section.getByRole("link", { name })).toBeFocused();
     }
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#contacto$/);
@@ -382,7 +431,7 @@ test.describe("home", () => {
     const section = page.locator("#servicios");
     await section.scrollIntoViewIfNeeded();
     await expect(section.locator("[data-reveal]")).toHaveCount(0);
-    for (const element of await section.locator("h2, p, article").all()) {
+    for (const element of await section.locator("h2, h2 + p, article").all()) {
       await expect(element).toBeVisible();
       await expect(element).toHaveCSS("opacity", "1");
     }
@@ -398,7 +447,7 @@ test.describe("home", () => {
       "Renovamos la que ya tenés",
       "La cuidamos con vos",
     ]);
-    await expect(section.locator("article p")).toHaveText([
+    await expect(section.locator("article h3 + p")).toHaveText([
       "Para mostrar lo que hacés, contar tus servicios o vender online. Una sola página o un sitio completo, con tienda si la necesitás.",
       "Si tu web quedó vieja o se ve mal en el celular, la ponemos al día sin perder lo que ya tenés.",
       "Actualizaciones, nuevos productos y respaldos. Nos ocupamos todos los meses para que no tengas que pensar en eso.",
@@ -448,6 +497,44 @@ test.describe("home", () => {
       });
     expect(tops["ya"]).toBe(tops["Renovamos"]);
     expect(tops["tenés"]).toBeGreaterThan(tops["ya"] ?? Number.POSITIVE_INFINITY);
+  });
+
+  test("a Services card turns around to show what it includes", async ({ page }) => {
+    const section = page.locator("#servicios");
+    const card = section.locator("article").nth(1);
+    const open = card.getByRole("button", { name: "Ver qué incluye" });
+    const list = card.getByRole("listitem");
+    await card.scrollIntoViewIfNeeded();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(list).toHaveCount(0);
+    await open.focus();
+    await page.keyboard.press("Enter");
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+    await expect(list).toHaveText([
+      "Nuevo diseño, respetando tu marca",
+      "Pasamos tus textos y fotos sin perder nada",
+      "La adaptamos al celular",
+      "Más rápida al cargar",
+      "Ordenamos todo para que te escriban",
+      "Mantenés tu dominio",
+    ]);
+    // The front's link hides once the card is edgewise: look for it on the back.
+    const backId = await open.getAttribute("aria-controls");
+    await expect(
+      card.locator(`[id="${backId}"]`).getByRole("link", { name: "Quiero renovarla" }),
+    ).toBeVisible();
+    if ((page.viewportSize()?.width ?? 0) >= 901) {
+      // On desktop the focus goes to the back, and its keyboard-only button turns it back.
+      const back = card.getByRole("button", { name: "Volver al frente" });
+      await expect(back).toBeFocused();
+      await expect(back).toBeVisible();
+      await page.keyboard.press("Enter");
+      await expect(open).toBeFocused();
+    } else {
+      await page.keyboard.press("Enter");
+    }
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await expect(list).toHaveCount(0);
   });
 
   test("with reduced motion the Services cards do not move on hover", async ({ page }) => {
@@ -923,8 +1010,6 @@ const teamCounters = [
   ["100%", "a medida"],
 ] as const;
 
-const teamPlaces = ["MODO", "PedidosYa", "Emergencias Médicas", "Centro PsicoSol"];
-
 /** Checks the Team copy that must be in the page (and visible) as it comes from the server. */
 async function expectTeamContent(page: Page) {
   const section = page.locator("#experiencia");
@@ -939,8 +1024,6 @@ async function expectTeamContent(page: Page) {
     teamCounters.map(([value]) => value),
   );
   for (const [, label] of teamCounters) await expect(section.getByText(label)).toBeVisible();
-  for (const place of teamPlaces)
-    await expect(section.getByText(place, { exact: true })).toBeVisible();
 }
 
 test.describe("Team without JavaScript", () => {
@@ -980,8 +1063,8 @@ test.describe("Team", () => {
 
   test("Team has its copy in the server HTML", async ({ page }) => {
     await expectTeamContent(page);
-    // The places are plain text, not links.
-    await expect(page.locator("#experiencia a")).toHaveCount(0);
+    // The places the team has worked are not listed (removed in the "wowi-web final" design).
+    await expect(page.locator("#experiencia").getByText("Experiencia en")).toHaveCount(0);
   });
 
   test("screen readers read the final numbers, never zero", async ({ page }) => {

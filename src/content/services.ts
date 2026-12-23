@@ -13,6 +13,12 @@ export const services = {
     highlight: ["tu", "marca."],
   },
   lead: "Elegí por dónde empezar. En la primera charla vemos juntos qué te conviene.",
+  /** The button that turns each card around to show what it includes (approved exception (x)). */
+  flip: {
+    open: "Ver qué incluye",
+    /** Only shows when reached with the keyboard on the back of the card. */
+    close: "Volver al frente",
+  },
   cards: [
     {
       tone: "white",
@@ -30,6 +36,14 @@ export const services = {
         alt: "Un atril de fieltro con una página web",
       },
       button: { href: "#contacto", text: "Quiero mi web" },
+      includes: [
+        "Diseño a medida con tu marca",
+        "Una página o un sitio con varias secciones",
+        "Tienda online, si vendés",
+        "Botón de WhatsApp y formulario de contacto",
+        "Se ve bien en celular y computadora",
+        "Lista para aparecer en Google",
+      ],
     },
     {
       tone: "lime",
@@ -46,6 +60,14 @@ export const services = {
         alt: "Una carpeta de tela vieja y remendada al lado de una nueva y prolija",
       },
       button: { href: "#contacto", text: "Quiero renovarla" },
+      includes: [
+        "Nuevo diseño, respetando tu marca",
+        "Pasamos tus textos y fotos sin perder nada",
+        "La adaptamos al celular",
+        "Más rápida al cargar",
+        "Ordenamos todo para que te escriban",
+        "Mantenés tu dominio",
+      ],
     },
     {
       tone: "white",
@@ -62,6 +84,14 @@ export const services = {
         alt: "Una caja de herramientas tejida y una llave",
       },
       button: { href: "#contacto", text: "Quiero que la cuiden" },
+      includes: [
+        "Cambios de textos, fotos y precios",
+        "Carga de productos nuevos",
+        "Respaldos todos los meses",
+        "Actualizaciones de seguridad",
+        "Revisamos que todo funcione",
+        "Te respondemos nosotros, sin bots",
+      ],
     },
   ],
 } as const;

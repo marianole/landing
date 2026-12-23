@@ -1,3 +1,14 @@
+/* Title, intro and buttons fill the first screen, centered, as in the design. The fan comes
+   into view below. */
+.lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hero-lead-height);
+  text-align: center;
+}
+
 .title {
   position: relative;
   z-index: 3;
@@ -13,7 +24,7 @@
 .typing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
+  justify-items: center;
   align-items: start;
   min-height: 1.05em;
   margin-top: 0.04em;
@@ -48,22 +59,25 @@
   content: "\00a0";
 }
 
-/* Intro and buttons, side by side. */
+/* Intro above the buttons, centered. */
 .row {
   position: relative;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: var(--hero-row-gap);
+  width: 100%;
   margin-top: var(--hero-row-top);
 }
 
 .intro {
   max-width: var(--hero-intro-max);
+  margin-inline: auto;
   font-weight: 500;
   font-size: var(--hero-intro);
   line-height: 1.35;
+  text-wrap: pretty;
 }
 
 /* Lime marker behind the highlighted part, as in Services. */
@@ -76,33 +90,22 @@
 
 .buttons {
   display: flex;
-  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--hero-buttons-gap);
 }
 
 /* Breakpoints are numbers: CSS variables don't work inside @media. */
 @media (max-width: 900px) {
-  .row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--hero-row-gap-mobile);
-  }
-
   .buttons {
-    flex-wrap: wrap;
+    flex-direction: column;
   }
 }
 
 @media (max-width: 700px) {
   .title {
     white-space: normal;
-  }
-
-  .buttons {
-    flex-direction: column;
-    align-items: stretch;
-    align-self: stretch;
   }
 }
 

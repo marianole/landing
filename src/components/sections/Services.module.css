@@ -70,44 +70,241 @@
  * The ::after repeats the card's background so the plate only shows around the edges.
  */
 .card {
+  --face: var(--white);
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  padding: var(--card-padding);
   border-radius: var(--card-radius);
-  background: var(--white);
   color: var(--ink);
+  cursor: pointer;
   transition: transform var(--card-hover-duration) var(--ease);
 }
 
-.card::before,
-.card::after {
+.card::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-}
-
-.card::before {
-  z-index: -2;
+  z-index: -1;
   background: var(--lime);
   transform: translate(var(--card-plate-offset), var(--card-plate-offset))
     rotate(var(--card-plate-tilt));
   transition: transform var(--card-hover-duration) var(--ease);
 }
 
-.card::after {
-  z-index: -1;
-  background: inherit;
-}
-
 .lime {
-  background: var(--lime);
+  --face: var(--lime);
 }
 
 .lime::before {
   background: var(--white);
+}
+
+/*
+ * Approved exception (x) in diseno.md: the card has a front and a back (what the service
+ * includes). Both faces carry the card's color; the plate stays behind them.
+ */
+.inner {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.front,
+.back {
+  border-radius: var(--card-radius);
+  background: var(--face);
+}
+
+.front {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-padding);
+}
+
+.back {
+  flex-direction: column;
+  padding: var(--flip-back-padding);
+}
+
+/* The button that turns the card around: an ink pill with two arrows going around. */
+.flip {
+  position: absolute;
+  top: var(--flip-pill-inset);
+  right: var(--flip-pill-inset);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--flip-pill-gap);
+  padding: var(--flip-pill-padding);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow: var(--flip-pill-shadow);
+  color: var(--white);
+  font: 700 var(--flip-pill-text) / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.flipIcon {
+  width: var(--flip-pill-icon);
+  height: var(--flip-pill-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--card-image-duration);
+}
+
+/* Without JavaScript the buttons can't turn the card: on desktop it still turns on hover. */
+.card:not([data-flip]) .flip {
+  display: none;
+}
+
+/* The way back only shows when reached with the keyboard. */
+.flipBack:not(:focus-visible) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The back: the service's name and a checked list, with lines between the items. */
+.backTitle {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: var(--flip-back-title);
+  line-height: 1.1;
+  letter-spacing: var(--services-accent-tracking);
+  /* Breaks its lines like the design (not balanced). */
+  text-wrap: wrap;
+}
+
+.includes {
+  --check-circle: var(--violet);
+  --check-line: var(--flip-line);
+  margin: var(--flip-list-margin);
+  padding: 0;
+  list-style: none;
+}
+
+.lime .includes {
+  --check-circle: var(--ink);
+  --check-line: var(--flip-line-lime);
+}
+
+.includes li {
+  position: relative;
+  padding: var(--flip-item-padding);
+  border-bottom: var(--flip-line-width) solid var(--check-line);
+  font-weight: 600;
+  font-size: var(--flip-item-text);
+  line-height: 1.35;
+}
+
+.includes li:first-child {
+  border-top: var(--flip-line-width) solid var(--check-line);
+}
+
+.includes li::before,
+.includes li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--flip-check-top);
+  width: var(--flip-check);
+  height: var(--flip-check);
+  border-radius: 50%;
+}
+
+.includes li::before {
+  background: var(--check-circle);
+}
+
+/* The lime check, drawn with a mask so the color comes from the tokens. */
+.includes li::after {
+  background: var(--lime);
+  mask: var(--flip-check-mark) center / var(--flip-check-mark-size) no-repeat;
+}
+
+.backButton {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/*
+ * Desktop and tablet: the card turns around (0.85 s, with a small bounce at the end). Each
+ * face hides once it turns away, so the keyboard and screen readers only reach the one that
+ * shows; the front hides halfway through the turn, when it is already edgewise.
+ */
+@media (min-width: 901px) {
+  .card {
+    perspective: var(--flip-perspective);
+  }
+
+  .inner {
+    transform-style: preserve-3d;
+    transition: transform var(--flip-duration) var(--flip-ease);
+  }
+
+  .front,
+  .back {
+    backface-visibility: hidden;
+  }
+
+  .back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    transform: rotateY(180deg);
+    visibility: hidden;
+    transition: visibility 0s var(--flip-half);
+  }
+
+  .card[data-flipped] .inner {
+    transform: rotateY(180deg);
+  }
+
+  .card[data-flipped] .front {
+    visibility: hidden;
+    transition: visibility 0s var(--flip-half);
+  }
+
+  .card[data-flipped] .back {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Next to the back's button, so it doesn't cover the title. */
+  .flipBack:focus-visible {
+    top: auto;
+    bottom: var(--flip-back-pill-bottom);
+  }
+}
+
+@media (min-width: 901px) and (hover: hover) {
+  .card:hover .inner {
+    transform: rotateY(180deg);
+  }
+
+  .card:hover .front {
+    visibility: hidden;
+    transition: visibility 0s var(--flip-half);
+  }
+
+  .card:hover .back {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .card:hover .flipIcon {
+    transform: rotate(180deg);
+  }
 }
 
 .visual {
@@ -244,10 +441,130 @@
   }
 }
 
-/* With reduced motion there is no movement. */
+/*
+ * Mobile, as in the design: the three cards together and compact (image, title and button in
+ * a row). The button opens what the service includes under the card; without JavaScript the
+ * list is always open.
+ */
+@media (max-width: 900px) {
+  .grid {
+    max-width: none;
+    gap: var(--flip-mobile-gap);
+    margin-top: var(--flip-mobile-top);
+  }
+
+  /* As in the design, the cards don't lift on mobile. */
+  .card::before,
+  .card:hover::before,
+  .card:focus-within::before {
+    transform: translate(var(--flip-mobile-plate), var(--flip-mobile-plate))
+      rotate(var(--flip-mobile-plate-tilt));
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+
+  .inner {
+    display: block;
+  }
+
+  .front {
+    display: grid;
+    grid-template-columns: var(--flip-mobile-image) 1fr;
+    grid-template-rows: auto auto;
+    column-gap: var(--flip-mobile-column-gap);
+    row-gap: var(--flip-mobile-row-gap);
+    align-items: center;
+    padding: var(--flip-mobile-padding);
+  }
+
+  .front .visual {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    height: var(--flip-mobile-image);
+    border-radius: var(--flip-mobile-image-radius);
+  }
+
+  .front .image {
+    max-height: var(--flip-mobile-image-max);
+  }
+
+  .front .cardTitle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 0;
+    font-size: var(--flip-mobile-title);
+    line-height: 1.08;
+  }
+
+  .front .text,
+  .front .button,
+  .backTitle,
+  .flipBack {
+    display: none;
+  }
+
+  .flip {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: start;
+    padding: var(--flip-mobile-pill-padding);
+    box-shadow: none;
+    font-size: var(--flip-mobile-pill-text);
+  }
+
+  .back {
+    display: none;
+    padding: var(--flip-mobile-back-padding);
+  }
+
+  .card:not([data-flip]) .back,
+  .card[data-flipped] .back {
+    display: flex;
+  }
+
+  .card:not([data-flip]) .front,
+  .card[data-flipped] .front {
+    border-radius: var(--card-radius) var(--card-radius) 0 0;
+  }
+
+  .card:not([data-flip]) .back,
+  .card[data-flipped] .back {
+    border-radius: 0 0 var(--card-radius) var(--card-radius);
+  }
+
+  .card[data-flipped] .flipIcon {
+    transform: rotate(180deg);
+  }
+
+  .includes {
+    margin: var(--flip-mobile-list-margin);
+  }
+
+  .includes li {
+    padding: var(--flip-mobile-item-padding);
+    font-size: var(--flip-mobile-item-text);
+  }
+
+  .includes li::before,
+  .includes li::after {
+    top: var(--flip-mobile-check-top);
+  }
+}
+
+/* With reduced motion there is no movement: the card changes side at once. */
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card::before,
+  .inner,
+  .front,
+  .back,
+  .flipIcon,
   .image,
   .root[data-reveal="visible"] .reveal {
     transition: none;
