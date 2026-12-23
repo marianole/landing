@@ -58,7 +58,7 @@ function ColumnIcon({ side }: { side: TeamColumn["side"] }) {
 
 /**
  * Home page Team section ("Experiencia"), as in sketch v31: programming and design side by
- * side, a closing line, three counters and the places the team has worked. All the text is
+ * side, a closing line and three counters. All the text is
  * in the server HTML and visible without JavaScript.
  */
 export function Team() {
@@ -130,16 +130,6 @@ export function Team() {
             {team.closing.rest}
           </p>
           <TeamCounters counters={team.counters} />
-          <div className={[styles.places, styles.reveal].join(" ")}>
-            <p className={styles.placesLabel}>{team.experience.label}</p>
-            <ul className={styles.placesList}>
-              {team.experience.places.map((place) => (
-                <li key={place} className={styles.place}>
-                  {place}
-                </li>
-              ))}
-            </ul>
-          </div>
         </RevealOnView>
       </div>
     </Section>
