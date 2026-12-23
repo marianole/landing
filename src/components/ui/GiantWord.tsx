@@ -21,7 +21,10 @@ export function GiantWord({ text }: Props) {
   return (
     <RevealOnView className={styles.reveal} threshold={0} margin={revealBand}>
       <div className={styles.giant} aria-hidden="true">
-        {text}
+        {/* One element per letter: the word is decorative and too faint on purpose to be read as text. */}
+        {Array.from(text).map((letter, i) => (
+          <span key={`${letter}-${i}`}>{letter}</span>
+        ))}
       </div>
     </RevealOnView>
   );
