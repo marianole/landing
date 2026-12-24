@@ -45,7 +45,7 @@ La clave del anti-robots que empieza con `NEXT_PUBLIC_` es **pública**: se ve e
 
 ### En Cloudflare: las 5 claves privadas de la web
 
-Necesitan existir el Worker `landing`, que se crea con la primera publicación (paso 3). Después, en **Workers & Pages → landing → Settings → Variables and Secrets → Add**, cargá cada una con el tipo **Secret**:
+Necesitan existir el Worker `wowi`, que se crea con la primera publicación (paso 3). Después, en **Workers & Pages → wowi → Settings → Variables and Secrets → Add**, cargá cada una con el tipo **Secret**:
 
 | Nombre | De dónde sale |
 |---|---|
@@ -63,7 +63,7 @@ Si una clave se filtra, **rotala**: creá una nueva (en Google, en Turnstile o e
 
 1. Con los 3 datos de GitHub cargados, sumá cualquier cambio a `main`, o volvé a correr las pruebas del último cambio desde **Actions** → **ci** → **Re-run all jobs**.
 2. Cuando termina, en **Actions** se ven dos pasos: `ci` (las pruebas) y `deploy` (la publicación).
-3. Cloudflare te da la dirección de la web. Termina en `workers.dev`, por ejemplo `landing.tu-cuenta.workers.dev`. Está en **Workers & Pages → landing → Settings → Domains & Routes**.
+3. Cloudflare te da la dirección de la web. Termina en `workers.dev`, por ejemplo `wowi.tu-cuenta.workers.dev`. Está en **Workers & Pages → wowi → Settings → Domains & Routes**.
 4. Cargá las 5 claves privadas del paso 2.
 
 ## 4. El anti-robots (Turnstile) tiene que conocer la dirección de la web
@@ -76,8 +76,8 @@ El anti-robots solo funciona en las direcciones que tenga anotadas. Sin eso, el 
 ## 5. Versiones y cómo volver atrás
 
 - **Cada publicación es una versión.** Se numera por fecha: `v2026.12.17.1` es la primera del 17/12/2026, `v2026.12.17.2` la segunda de ese día. Están en GitHub, en **Releases**, con la lista de cambios que entraron desde la versión anterior.
-- **El historial de publicaciones** está en GitHub, en **Deployments** (entorno `production`). En Cloudflare, en **Workers & Pages → landing → Deployments**, cada publicación lleva el mismo número de versión.
-- **Si una versión sale mal:** en **Workers & Pages → landing → Deployments**, elegí la versión anterior y tocá **Rollback**. La web vuelve a esa versión en segundos. Después se arregla el problema con una propuesta de cambio, como siempre, y la próxima publicación sale con el arreglo.
+- **El historial de publicaciones** está en GitHub, en **Deployments** (entorno `production`). En Cloudflare, en **Workers & Pages → wowi → Deployments**, cada publicación lleva el mismo número de versión.
+- **Si una versión sale mal:** en **Workers & Pages → wowi → Deployments**, elegí la versión anterior y tocá **Rollback**. La web vuelve a esa versión en segundos. Después se arregla el problema con una propuesta de cambio, como siempre, y la próxima publicación sale con el arreglo.
 - **Si más adelante querés aprobar cada publicación a mano:** en el repositorio, **Settings → Environments → production → Required reviewers**, agregate. GitHub va a esperar tu OK antes de publicar.
 
 ## 6. Más adelante: el dominio propio
@@ -85,7 +85,7 @@ El anti-robots solo funciona en las direcciones que tenga anotadas. Sin eso, el 
 Cuando compres el dominio:
 
 1. Sumalo a tu cuenta de Cloudflare: **Add a domain**. Seguí los pasos para que Cloudflare maneje el dominio.
-2. En **Workers & Pages → landing → Settings → Domains & Routes → Add → Custom domain**, escribí el dominio (por ejemplo `tu-dominio.com.ar`). Si querés, repetilo con `www.`.
+2. En **Workers & Pages → wowi → Settings → Domains & Routes → Add → Custom domain**, escribí el dominio (por ejemplo `tu-dominio.com.ar`). Si querés, repetilo con `www.`.
 3. En **Turnstile** → tu widget → **Hostname management**, sumá el dominio nuevo (y el `www.`, si lo usás). La dirección `workers.dev` la podés dejar o sacar.
 4. Avisá en el proyecto para cargar el dominio en la configuración de la web. Hasta entonces, la ficha para Google (la dirección principal y el mapa del sitio) apunta a una dirección provisoria.
 
