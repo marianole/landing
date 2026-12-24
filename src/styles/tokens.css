@@ -50,6 +50,12 @@
   /* Page background fade between sections (approved exception (e) in diseno.md, sketch v31). */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --page-fade: 0.8s;
+  /*
+   * The sketch's springy curve with a big overshoot, shared by the Hero fan's hover and the
+   * Team icons (approved exceptions (a) and (p)). The other bounces are single-use and keep
+   * their own token next to their section.
+   */
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
 
   /* Arrow button */
   --button-arrow: 44px;
@@ -135,7 +141,7 @@
   --fan-fade: 0.5s;
   --fan-bounce: cubic-bezier(0.3, 1.35, 0.5, 1);
   --fan-hover: 0.4s;
-  --fan-hover-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --fan-hover-bounce: var(--ease-spring);
   --fan-hover-lift: -28px;
   --fan-hover-scale: 1.07;
   --fan-float: 3.4s;
@@ -423,7 +429,7 @@
   --team-icon-tilt: -12deg;
   --team-icon-scale: 1.08;
   --team-enter-ease: cubic-bezier(0.2, 1, 0.3, 1);
-  --team-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --team-spring: var(--ease-spring);
   --team-roll-ease: cubic-bezier(0.16, 0.9, 0.25, 1);
   --team-roll: 2.2s;
 

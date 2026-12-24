@@ -1,11 +1,12 @@
 import { site } from "@/config/site";
+import type { SectionTitleText } from "./types";
 
 /** Process section copy on the home page ("Así arranca tu proyecto"). */
 export const projectProcess = {
   /** Giant background word (decorative, not read aloud; shown in uppercase). */
   background: "Proceso",
   /** The title: `highlight` goes in Hilo Bold, in violet. */
-  title: { start: "Así arranca tu", highlight: "proyecto." },
+  title: { start: "Así arranca tu", highlight: "proyecto." } satisfies SectionTitleText,
   /** The steps, in order. One is always open; the first one on load. */
   steps: [
     { title: "Charlamos", text: "Nos contás qué hacés y qué necesitás. Sin compromiso." },

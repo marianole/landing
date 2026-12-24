@@ -31,6 +31,7 @@ Sos el **auditor de fases** de un pedido en la web de Wowi. Recibís el pedido, 
    - El PR va en inglés y tiene la sección "Resumen" en castellano simple, sin jerga.
    - En el diff, los nombres nuevos de código e imágenes están en inglés; los textos de la web, `aria-label` y `alt` siguen en castellano.
    - Si algo de esto falla, es ✘.
+   - El cuerpo del PR termina con el bloque `<details><summary>guia-web metrics</summary>` que genera `python3 -I $S metrics --format markdown`; si falta, es ✘.
 5. **Veredicto.**
    - Si los pasos 1 a 4 están bien, corré `python3 -I $S audit --record`. Eso registra ✔ y habilita el commit.
    - Si encontraste un problema en 2, 3 o 4 que `audit` no ve, **no** corras `--record`. Reportalo, y el commit queda bloqueado.

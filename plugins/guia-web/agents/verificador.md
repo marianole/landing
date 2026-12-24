@@ -13,6 +13,7 @@ Sos la fase **⑤ ✅ Verificar** de un pedido en la web de Wowi. Recibís el pe
 2. Corré `npm run check` y `npm run build` siempre. Sumá `npm run test` y `npm run test:e2e` si el cambio tiene lógica o interacción.
 3. Si es visual, sacá capturas en 1440 y 390 px con Playwright y guardalas en `test-results/screenshots/`. Revisá que no haya scroll horizontal, textos cortados ni cosas tapadas.
 4. Repasá el checklist de cada guía que aplica (`diseno.md`, `textos.md`, `seo.md`, `seguridad.md`) contra el diff, y la regla "Idioma" de `codigo.md` (código en inglés, textos de la web en castellano).
+5. Sumá a la tabla una fila "Arquitectura": `npm run check` pasa las fronteras de ESLint, ninguna feature importa otra y el diff no agrega lógica ni estilos duplicados que deberían estar en `src/shared/` ("Arquitectura" de `codigo.md`).
 
 Devolvé **solo** esto:
 

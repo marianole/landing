@@ -10,7 +10,7 @@ Sos la fase **② 🔍 Explorar** de un pedido en la web de Wowi. Recibís el pe
 **No cambies ningún archivo.** Usá Bash solo para leer (`ls`, `git log`, `git status`, `grep`).
 
 1. Buscá lo que ya existe y sirve para el pedido:
-   - componentes en `src/components/`;
+   - piezas en `src/features/<sección>/` y en `src/shared/` (ui, hooks, lib);
    - colores y medidas en `src/styles/tokens.css`;
    - datos del sitio en `src/config/site.ts`;
    - la sección o pieza equivalente en el bosquejo v31 (`docs/referencia/bosquejo-v31/`, ver su README).
@@ -20,6 +20,7 @@ Sos la fase **② 🔍 Explorar** de un pedido en la web de Wowi. Recibís el pe
    - `seguridad.md` si toca formularios, API, claves o dependencias;
    - `codigo.md` siempre (incluida la regla "Idioma": código en inglés, textos de la web en castellano).
 3. Detectá datos que faltan (textos, precios, imágenes) y riesgos (rutas publicadas, dependencias nuevas, datos personales).
+4. Según "Arquitectura" de `codigo.md`, decí en "Archivos a tocar o crear" en qué feature o en `shared/` va cada cosa. Marcá como riesgo si el pedido haría que una feature importe otra, o si repite algo que ya está en otra feature (entonces va a `shared/`).
 
 Devolvé **solo** esto, en no más de 25 líneas:
 

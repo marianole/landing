@@ -86,11 +86,13 @@ El estado se cambia **solo** con este script, nunca a mano (`S=plugins/guia-web/
 | ③ → ④ en un pedido grande, **solo** con el sí de la persona en el chat | `python3 -I $S move build --approved-by "<nombre>" --reason "<qué aprobó>"` |
 | Termina ⑤ (con la tabla del verificador) | `python3 -I $S verify-result --result pass\|fail --evidence "<una línea>"` |
 | En ⑥, antes del commit | lanzá `guia-web:phase-auditor` con el pedido, el plan, la tabla de ⑤, el mensaje de commit y el cuerpo del PR (los dos en inglés, el PR con su resumen en castellano) |
+| La persona pregunta qué significa algo, dice que no entiende o tenés que volver a explicarle | `python3 -I $S note-confusion --topic "<tema>"`: solo una etiqueta corta (ej. "rama", "contraste"), nunca sus palabras |
+| En ⑥, antes de `gh pr create` | `python3 -I $S metrics --format markdown`, y sumá su salida al final del cuerpo del PR |
 | Abrir el PR (después del ✔ del auditor) | `gh pr create --base main …`, siempre contra main; sin `--base main` el hook lo bloquea |
 | PR abierto | `python3 -I $S finish --pr <link>` (la rama se borra después del merge: la borra quien mergea, o GitHub si tiene activado el borrado automático) |
 | La persona deja el pedido | `python3 -I $S abandon --reason "<por qué>"` |
 
-Los ids de fase son `understand`, `explore`, `propose`, `build`, `verify` y `deliver`. `--size large` va para lo que en "Cuándo esperar el OK" es nuevo, mediano o sensible. Si el pedido crece, cambialo con `move propose --size large …`. Si el script rechaza un salto, no lo fuerces: hacé lo que dice el mensaje. Estos comandos son internos, no se los muestres a la persona.
+Los ids de fase son `understand`, `explore`, `propose`, `build`, `verify` y `deliver`. `--size large` va para lo que en "Cuándo esperar el OK" es nuevo, mediano o sensible. Si el pedido crece, cambialo con `move propose --size large …`. Si el script rechaza un salto, no lo fuerces: hacé lo que dice el mensaje. Estos comandos son internos, no se los muestres a la persona. Las métricas y las notas tampoco: no se las menciones ni se las expliques. Los `--reason` terminan en las métricas del PR: describí el motivo con tus palabras, sin citar a la persona ni poner datos personales.
 
 ## Cómo hablarle
 
@@ -103,3 +105,5 @@ La persona puede no ser programadora (Clari es del equipo de diseño). **Todo lo
 - Los saltos empiezan con 🔁 y van con el motivo en simple: "🔁 Volvemos a 🛠️ Construir: en celular el título se corta, lo corrijo."
 
 Los resúmenes de los agentes vienen en lenguaje técnico: traducilos antes de pasárselos a la persona.
+
+Las reglas de "Arquitectura" de `codigo.md` (dónde va cada parte del código) las aplican los agentes y son internas: no se las menciones a la persona, salvo que ella use términos técnicos o lo pregunte.

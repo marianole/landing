@@ -13,19 +13,37 @@
 
 ```
 src/
-  app/                 rutas (page.tsx, layout.tsx, sitemap.ts, robots.ts, api/)
-  components/
-    ui/                piezas del sistema de diseño (Button, Card, Section…)
-    sections/          secciones de la portada (Hero, Services, Experience…)
+  app/                 rutas (page.tsx, layout.tsx, sitemap.ts, robots.ts, api/); arma la página con las features
+  features/            una carpeta por sección o parte del sitio, con sus piezas, estilos y pruebas
+    hero/ about/ services/ process/ team/ reviews/ faq/ contact/
+    layout/            Header y Footer
     booking/           la agenda (el único lugar con estado complejo)
+      components/      BookingCard, Turnstile
+      lib/             esquemas Zod, horarios, respuestas (lo que usan el navegador y el servidor)
+      server/          Google Calendar, Turnstile y límite de pedidos (solo servidor)
+  shared/              lo que usan dos o más features
+    ui/                piezas del sistema de diseño (Button, Section, SectionTitle, RevealOnView…)
+    hooks/             hooks de React (usePrefersReducedMotion, useInView)
+    lib/               utilidades sin React (cx…)
   content/             textos de cada sección y página (home.ts, services.ts…)
   config/site.ts       nombre, dominio, contacto, redes
-  lib/                 utilidades y esquemas Zod
   styles/              tokens.css, globals.css
   fonts/               Hilo (woff) y Barlow
 public/img/            fieltro, mascota y fotos en WebP o AVIF (felt-easel.webp, mascot-waving.webp…)
 tests/                 e2e de Playwright
 ```
+
+## Arquitectura
+
+El código se ordena por **features** (una por sección o parte del sitio) y una carpeta **shared** con lo que se repite. Las dependencias van en un solo sentido: `app` → `features` → `shared`.
+
+- `app/` solo arma: importa las features y las combina. Si una sección necesita una pieza de otra (Contacto muestra la agenda), `app/page.tsx` se la pasa como `children` o como una prop con la pieza ya armada.
+- Una feature **nunca** importa otra feature, ni nada de `app/`. Puede usar `shared/`, `content/`, `config/` y `styles/`.
+- `shared/` no conoce el sitio: recibe los datos por props y nunca importa `@/content`, `@/features` ni `@/app`.
+- Si algo se repite dos veces en features distintas, se lleva a `shared/`. Si lo usa una sola feature, se queda en esa feature.
+- Entre carpetas se importa con el alias `@/`, no con `../`. Dentro de una misma carpeta vale `./`.
+- ESLint hace cumplir estas reglas con `no-restricted-imports` (en `eslint.config.mjs`): si una importación cruza una frontera, `npm run check` falla.
+- La agenda (`features/booking`) es el único lugar donde, si crece, se pueden sumar capas propias (dominio, aplicación, infraestructura). El resto del sitio no las necesita.
 
 ## Reglas
 

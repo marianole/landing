@@ -1,0 +1,23 @@
+/*
+ * The paragraph under a section title, with Services' measures by default. A section changes
+ * them with the --section-lead-* variables (not by overriding these properties).
+ */
+.lead {
+  position: relative;
+  max-width: var(--section-lead-max, var(--services-lead-max));
+  margin-top: var(--section-lead-top, var(--services-lead-top));
+  font-size: var(--section-lead-size, var(--services-lead));
+  line-height: var(--section-lead-leading, 1.4);
+}
+
+.lavender {
+  color: var(--lavender);
+}
+
+.violet-gray {
+  color: var(--violet-gray);
+}
+
+.ink {
+  color: var(--ink);
+}

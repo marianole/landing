@@ -1,3 +1,5 @@
+import type { SectionTitleText } from "./types";
+
 /** A paragraph split in parts; the `strong` ones go in bold. */
 export type RichText = readonly { text: string; strong?: boolean }[];
 
@@ -6,10 +8,7 @@ export const team = {
   /** Giant background word (decorative, not read aloud; shown in uppercase). */
   background: "Equipo",
   /** The title comes in word by word, on one line on desktop; the highlight goes in violet. */
-  title: {
-    words: ["Un", "equipo", "detrás", "de"],
-    highlight: ["cada", "web."],
-  },
+  title: { start: "Un equipo detrás de", highlight: "cada web." } satisfies SectionTitleText,
   lead: "Diseño y programación trabajan juntos, desde el primer boceto hasta que tu web está online.",
   columns: [
     {

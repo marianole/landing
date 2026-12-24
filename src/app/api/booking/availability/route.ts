@@ -1,8 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { clientIp, createRateLimiter } from "@/lib/booking/rate-limit";
-import { monthQuerySchema } from "@/lib/booking/schema";
-import { candidateSlots, freeSlots, monthRange } from "@/lib/booking/slots";
-import { busyIntervals, CalendarNotConfiguredError, errorCode } from "@/lib/google-calendar";
+import { clientIp, createRateLimiter } from "@/features/booking/server/rate-limit";
+import { monthQuerySchema } from "@/features/booking/lib/schema";
+import { candidateSlots, freeSlots, monthRange } from "@/features/booking/lib/slots";
+import {
+  busyIntervals,
+  CalendarNotConfiguredError,
+  errorCode,
+} from "@/features/booking/server/google-calendar";
 
 const noStore = { "Cache-Control": "no-store" };
 /** 30 requests per IP every 10 minutes: plenty for browsing a few months. */

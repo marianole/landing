@@ -1,0 +1,67 @@
+/*
+ * Section title, as in sketch v31: Barlow 900, following the section (or page) tone.
+ * Each section sets its size and tracking with --section-title-size and
+ * --section-title-tracking (Services' by default). Plain wrapping, as in the sketch.
+ */
+.title {
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: var(--section-title-size, var(--services-title));
+  line-height: 0.95;
+  letter-spacing: var(--section-title-tracking, var(--services-title-tracking));
+  color: inherit;
+  text-wrap: wrap;
+}
+
+.white {
+  color: var(--white);
+}
+
+.ink {
+  color: var(--ink);
+}
+
+/* The accent: the last words in Hilo Bold. */
+.accent {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: var(--services-accent-tracking);
+}
+
+.lime {
+  color: var(--lime);
+}
+
+.violet {
+  color: var(--violet);
+}
+
+/* The bar under the title (Process). */
+.bar::after {
+  content: "";
+  display: block;
+  width: var(--section-bar-width);
+  height: var(--section-bar-height);
+  margin-top: var(--section-bar-top);
+  border-radius: var(--section-bar-radius);
+  background: var(--lime);
+}
+
+.barViolet::after {
+  background: var(--violet);
+}
+
+/*
+ * Desktop, as in the sketch (901 px and up): a section may shrink its title to the content
+ * width with --section-title-size-desktop, and most titles stay on one line.
+ */
+@media (min-width: 901px) {
+  .title {
+    font-size: var(--section-title-size-desktop, var(--section-title-size, var(--services-title)));
+  }
+
+  .oneLine {
+    white-space: nowrap;
+  }
+}
