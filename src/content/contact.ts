@@ -1,4 +1,5 @@
 import { home } from "./home";
+import type { SectionTitleText } from "./types";
 
 /** A slot as people read it: "lunes", 5, "enero", "10:00". */
 export type SlotWords = { weekday: string; day: number; month: string; time: string };
@@ -10,7 +11,7 @@ export const contact = {
   /** Giant background word (decorative, not read aloud; shown in uppercase). */
   background: "Hablemos",
   /** The title: `highlight` goes in Hilo Bold violet. */
-  title: { start: "Contanos", highlight: "tu idea." },
+  title: { start: "Contanos", highlight: "tu idea." } satisfies SectionTitleText,
   lead: "Una charla sin cargo para orientarte. Te respondemos nosotros.",
   meta: "30 minutos por videollamada",
   /** What the first talk covers. The icons are decorative. */

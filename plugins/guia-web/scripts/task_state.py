@@ -12,6 +12,9 @@ Usage (from the repo root):
   task_state.py audit [--record]        check the trail against the graph (phase-auditor)
   task_state.py finish --pr <url>       close the request once the PR is open
   task_state.py abandon --reason "<why>"
+  task_state.py note-confusion --topic "<short label>" [--phase <id>]
+                                        the person did not understand something (label only)
+  task_state.py metrics [--format markdown|json]   how the request went (for the PR body)
   task_state.py status                  one-line summary (hooks)
   task_state.py check-graph             graph.json is valid and matches the diagram in skills/tarea
   task_state.py guard                   PreToolUse hook (hook JSON on stdin)
@@ -286,6 +289,7 @@ def cmd_verify_result(root, graph, args):
     if not active(st) or st["phase"] != "verify":
         return fail("El resultado de la verificación se registra en %s." % label(graph, "verify"))
     st["verify"] = {"result": args.result, "evidence": args.evidence, "at": now()}
+    st.setdefault("verify_log", []).append({"result": args.result, "at": st["verify"]["at"]})
     save_state(root, st)
     print("✔ Verificación registrada: %s." % ("✔" if args.result == "pass" else "✘"))
     return 0
@@ -339,6 +343,147 @@ def cmd_abandon(root, graph, args):
     st["history"].append({"from": st["phase"], "to": None, "reason": args.reason, "at": now()})
     save_state(root, st)
     print("✔ Pedido dejado de lado.")
+    return 0
+
+TOPIC_MAX = 60
+REASON_MAX = 80
+
+
+def one_line(text, limit):
+    """Collapse whitespace (newlines included) and truncate to `limit` chars."""
+    text = " ".join(str(text or "").split())
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+
+
+def cmd_note_confusion(root, graph, args):
+    st = load_state(root)
+    if not active(st):
+        return fail("No hay un pedido en curso.")
+    topic = one_line(args.topic, TOPIC_MAX)
+    if not topic:
+        return fail("El tema no puede estar vacío.")
+    phase = args.phase or st["phase"]
+    if phase not in nodes(graph):
+        return fail("No existe la fase %r. Fases: %s." % (phase, ", ".join(nodes(graph))))
+    st.setdefault("confusions", []).append({"topic": topic, "phase": phase, "at": now()})
+    save_state(root, st)
+    print("✔ Anotado.")
+    return 0
+
+
+def parse_time(value):
+    try:
+        return datetime.datetime.fromisoformat(value) if value else None
+    except (TypeError, ValueError):
+        return None
+
+
+def duration(seconds):
+    if seconds is None:
+        return "n/a"
+    minutes = int(seconds // 60)
+    if minutes < 1:
+        return "<1m"
+    hours, minutes = divmod(minutes, 60)
+    days, hours = divmod(hours, 24)
+    if days:
+        return "%dd %02dh %02dm" % (days, hours, minutes)
+    return "%dh %02dm" % (hours, minutes) if hours else "%dm" % minutes
+
+
+def compute_metrics(graph, st, current=None):
+    """Counts and times of a request, from its recorded history (no free text but reasons)."""
+    current = current or datetime.datetime.now().replace(microsecond=0)
+    hist = st.get("history", [])
+    end = parse_time(st.get("finished_at")) or current
+    start = parse_time(st.get("started_at")) or (parse_time(hist[0].get("at")) if hist else None)
+
+    def count(frm, to):
+        return sum(1 for h in hist if h.get("from") == frm and h.get("to") == to)
+
+    phase_seconds, phase_visits = {}, {}
+    for i, h in enumerate(hist):
+        pid = h.get("to")
+        if pid is None:
+            continue
+        phase_visits[pid] = phase_visits.get(pid, 0) + 1
+        t0 = parse_time(h.get("at"))
+        t1 = parse_time(hist[i + 1].get("at")) if i + 1 < len(hist) else end
+        if t0 and t1:
+            phase_seconds[pid] = phase_seconds.get(pid, 0) + max(0, (t1 - t0).total_seconds())
+    order = [n["id"] for n in graph["nodes"]]
+    per_phase = [
+        {"phase": pid, "visits": phase_visits[pid], "seconds": phase_seconds.get(pid)}
+        for pid in order + sorted(set(phase_visits) - set(order)) if pid in phase_visits
+    ]
+    vlog = st.get("verify_log", [])
+    restarts = sum(1 for h in hist[1:] if h.get("to") == "understand" and h.get("from") not in (None, "explore"))
+    return {
+        "size": st.get("size"),
+        "done": bool(st.get("done")),
+        "abandoned": bool(st.get("abandoned")),
+        "total_seconds": (end - start).total_seconds() if start else None,
+        "per_phase": per_phase,
+        "plan_revisions": count("propose", "propose"),
+        "missing_info": count("explore", "understand"),
+        "request_changed": restarts,
+        "verify_to_build": count("verify", "build"),
+        "deliver_to_build": count("deliver", "build"),
+        "plan_changes": count("build", "propose") + count("verify", "propose"),
+        "verify_runs": len(vlog),
+        "verify_fails": sum(1 for v in vlog if v.get("result") == "fail"),
+        "approved": any(h.get("approved_by") for h in hist),
+        "confusions": [{"topic": one_line(c.get("topic"), TOPIC_MAX), "phase": c.get("phase")}
+                       for c in st.get("confusions", [])],
+        "timeline": [
+            {"at": h.get("at"), "from": h.get("from"), "to": h.get("to"), "reason": one_line(h.get("reason"), REASON_MAX)}
+            for h in hist
+        ],
+    }
+
+
+def html_text(text):
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def render_metrics(m):
+    out = ["<details>", "<summary>guia-web metrics</summary>", ""]
+    status = "abandoned" if m["abandoned"] else ("finished" if m["done"] else "in progress")
+    out.append("- Size: %s · status: %s · plan approved: %s" % (m["size"], status, "yes" if m["approved"] else "no"))
+    out.append("- Total time: %s" % duration(m["total_seconds"]))
+    if m["per_phase"]:
+        out.append("- Time per phase: " + " · ".join(
+            "%s %s%s" % (p["phase"], duration(p["seconds"]), " (×%d)" % p["visits"] if p["visits"] > 1 else "")
+            for p in m["per_phase"]))
+    out.append("- Plan revisions (propose → propose): %d" % m["plan_revisions"])
+    out.append("- Missing info from the person (explore → understand): %d" % m["missing_info"])
+    out.append("- Request changed midway (→ understand): %d" % m["request_changed"])
+    out.append("- Build ↔ verify loops (verify → build): %d" % m["verify_to_build"])
+    out.append("- PR change requests (deliver → build): %d" % m["deliver_to_build"])
+    out.append("- Plan changes (build/verify → propose): %d" % m["plan_changes"])
+    out.append("- Verify runs: %d · failed: %d" % (m["verify_runs"], m["verify_fails"]))
+    out.append("- Confusion notes: %d" % len(m["confusions"]))
+    for c in m["confusions"]:
+        out.append("  - %s (%s)" % (html_text(c["topic"]), c["phase"]))
+    out.append("")
+    out.append("Timeline:")
+    out.append("")
+    for t in m["timeline"]:
+        at = (t["at"] or "")[11:16] or "--:--"
+        out.append("- %s %s → %s: %s" % (at, t["from"] or "start", t["to"] or "end", html_text(t["reason"])))
+    out.extend(["", "</details>"])
+    return "\n".join(out)
+
+
+def cmd_metrics(root, graph, args):
+    st = load_state(root)
+    if st is None:
+        return fail("No hay ningún pedido registrado en %s." % STATE_REL)
+    m = compute_metrics(graph, st)
+    if args.format == "json":
+        print(json.dumps(m, ensure_ascii=False, indent=2))
+    else:
+        print(render_metrics(m))
     return 0
 
 
@@ -605,6 +750,11 @@ def main():
     f.add_argument("--pr", required=True)
     ab = sub.add_parser("abandon")
     ab.add_argument("--reason", required=True)
+    nc = sub.add_parser("note-confusion")
+    nc.add_argument("--topic", required=True)
+    nc.add_argument("--phase")
+    mt = sub.add_parser("metrics")
+    mt.add_argument("--format", choices=("markdown", "json"), default="markdown")
     sub.add_parser("status")
     sub.add_parser("check-graph")
     sub.add_parser("guard")
@@ -615,6 +765,7 @@ def main():
         "start": cmd_start, "move": cmd_move, "verify-result": cmd_verify_result,
         "audit": cmd_audit, "finish": cmd_finish, "abandon": cmd_abandon,
         "status": cmd_status, "check-graph": cmd_check_graph, "guard": cmd_guard,
+        "note-confusion": cmd_note_confusion, "metrics": cmd_metrics,
     }
     if args.cmd in ("guard", "check-graph"):
         return handlers[args.cmd](None, graph, args)

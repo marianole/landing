@@ -1,14 +1,15 @@
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Faq } from "@/components/sections/Faq";
-import { Footer } from "@/components/sections/Footer";
-import { Header } from "@/components/sections/Header";
-import { Hero } from "@/components/sections/Hero";
-import { Process } from "@/components/sections/Process";
-import { Reviews } from "@/components/sections/Reviews";
-import { Services } from "@/components/sections/Services";
-import { Team } from "@/components/sections/Team";
-import { PageTone } from "@/components/ui/PageTone";
+import { About } from "@/features/about/About";
+import { BookingCard } from "@/features/booking/components/BookingCard";
+import { Contact } from "@/features/contact/Contact";
+import { Faq } from "@/features/faq/Faq";
+import { Footer } from "@/features/layout/Footer";
+import { Header } from "@/features/layout/Header";
+import { Hero } from "@/features/hero/Hero";
+import { Process } from "@/features/process/Process";
+import { Reviews } from "@/features/reviews/Reviews";
+import { Services } from "@/features/services/Services";
+import { Team } from "@/features/team/Team";
+import { PageTone } from "@/shared/ui/PageTone";
 
 export default function Home() {
   return (
@@ -22,7 +23,7 @@ export default function Home() {
         <Team />
         <Reviews />
         <Faq />
-        <Contact />
+        <Contact booking={<BookingCard />} />
       </main>
       <Footer />
       <PageTone />

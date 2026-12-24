@@ -1,0 +1,55 @@
+/* FAQ section ("Preguntas"), as in sketch v31. */
+
+/* The container measures the content width for the giant word. */
+.root {
+  --giant-ratio: var(--giant-ratio-faq);
+  --giant-lift: calc(var(--faq-giant-top) - var(--giant-top));
+  --giant-overlap: 0px;
+  container-type: inline-size;
+  /* The sketch's bottom padding: the section adds --sec-pad, this adds the rest. */
+  padding-bottom: calc(var(--faq-bottom) - var(--sec-pad));
+}
+
+/*
+ * Approved exception (u) in diseno.md: the title (SectionTitle) fully in Barlow 900 (no Hilo),
+ * one line on desktop, as in the sketch, with its own size and tracking.
+ */
+.title {
+  --section-title-size: var(--faq-title);
+  --section-title-tracking: var(--faq-title-tracking);
+  margin-top: var(--faq-title-top);
+}
+
+/* The lead (SectionLead), with FAQ's own spacing and size. */
+.lead {
+  --section-lead-top: var(--faq-lead-top);
+  --section-lead-size: var(--faq-lead);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--faq-gap);
+  align-items: center;
+  margin-top: var(--faq-grid-top);
+}
+
+.mascot {
+  display: flex;
+  justify-content: center;
+}
+
+.image {
+  width: var(--faq-mascot);
+  max-width: 100%;
+  height: auto;
+}
+
+/* As in the sketch (900 px): one column, the mascot centered above the questions. */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--faq-gap-single);
+  }
+}

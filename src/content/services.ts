@@ -1,4 +1,5 @@
 import { home } from "./home";
+import type { SectionTitleText } from "./types";
 
 /** Services section copy on the home page. */
 export const services = {
@@ -8,10 +9,7 @@ export const services = {
    * The title comes in word by word, on one line on desktop; the highlight goes in lime.
    * Approved exception to textos.md: the title says "tu marca" as in sketch v31.
    */
-  title: {
-    words: ["Qué", "podemos", "hacer", "por"],
-    highlight: ["tu", "marca."],
-  },
+  title: { start: "Qué podemos hacer por", highlight: "tu marca." } satisfies SectionTitleText,
   lead: "Elegí por dónde empezar. En la primera charla vemos juntos qué te conviene.",
   /** The button that turns each card around to show what it includes (approved exception (x)). */
   flip: {

@@ -1,0 +1,336 @@
+/* Team section ("Experiencia"), as in sketch v31. */
+
+/* The section ends with the sketch's bottom padding (the Section already adds --sec-pad). */
+.root {
+  margin-bottom: calc(var(--team-bottom) - var(--sec-pad));
+}
+
+/* The container measures the content width for the giant word and the one-line title. */
+.head {
+  --giant-ratio: var(--giant-ratio-team);
+  --giant-max: var(--giant-max-team);
+  --giant-lift: var(--giant-lift-team);
+  --giant-overlap: var(--team-giant-gap);
+  container-type: inline-size;
+}
+
+/*
+ * As in Services and Process, the title (SectionTitle) is Barlow 900 with the last words in
+ * Hilo Bold (violet). On desktop it stays on one line and shrinks so it never overflows.
+ */
+.title {
+  /* Timing of the words coming in (RevealWord), as in the sketch. */
+  --word-duration: 0.9s;
+  --word-stagger: 60ms;
+  --section-title-size-desktop: min(var(--services-title), calc(100cqi / var(--team-title-ratio)));
+}
+
+/* The lead (SectionLead): full width and the body line height, as in the sketch. */
+.lead {
+  --section-lead-max: none;
+  --section-lead-leading: 1.5;
+}
+
+/* Two columns, centered, as in the sketch. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--team-columns-gap);
+  max-width: var(--team-columns-max);
+  margin: var(--team-columns-top) auto 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--team-pill-gap);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--team-icon);
+  height: var(--team-icon);
+  border-radius: 50%;
+  background: var(--violet);
+  color: var(--lime);
+}
+
+.design .icon {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.icon svg {
+  width: var(--team-icon-glyph);
+  height: var(--team-icon-glyph);
+}
+
+.pill {
+  display: grid;
+  place-items: center;
+  width: var(--team-pill-width);
+  height: var(--team-icon);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--lavender);
+}
+
+.design .pill {
+  background: var(--lime-soft);
+}
+
+.image {
+  width: auto;
+  height: var(--team-pill-image);
+}
+
+.columnTitle {
+  margin-top: var(--team-column-title-top);
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: var(--team-column-title);
+  line-height: 1;
+  letter-spacing: var(--services-title-tracking);
+  color: var(--ink);
+}
+
+.subtitle {
+  margin-top: var(--team-subtitle-top);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: var(--team-subtitle);
+  line-height: 1.2;
+  color: var(--violet);
+}
+
+.text {
+  max-width: var(--team-text-max);
+  margin: var(--team-text-top) auto 0;
+  font-size: var(--team-text);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.text strong {
+  font-weight: 700;
+}
+
+/* Closing line and counters. */
+.closing {
+  margin-top: var(--team-closing-top);
+  text-align: center;
+}
+
+.closingText {
+  max-width: var(--team-closing-max);
+  margin-inline: auto;
+  font-weight: 800;
+  font-size: var(--team-closing);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+/* Approved exception (s) in diseno.md: "Juntos" in the sketch's green, on cream. */
+.together {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--lime-deep);
+}
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: var(--team-counters-max);
+  margin: var(--team-counters-top) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--team-counter-gap);
+  padding: var(--team-counter-padding);
+  border-left: var(--border-thick) solid var(--team-divider);
+}
+
+.counter:first-child {
+  border-left: 0;
+}
+
+.number {
+  font-weight: 900;
+  font-size: var(--team-counter);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--violet);
+}
+
+/*
+ * Approved exception (q) in diseno.md: the odometer. Each digit is a strip of 0 to 9 (three
+ * times) behind a one-digit window; by default it rests on its final digit.
+ */
+.digits {
+  display: inline-flex;
+  align-items: flex-start;
+  height: 1em;
+  overflow: hidden;
+}
+
+.digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(-1em * (20 + var(--digit))));
+}
+
+.strip > span {
+  height: 1em;
+}
+
+.suffix {
+  display: inline-block;
+  /* As in the sketch: the suffix keeps the normal line height, so it sits a bit lower. */
+  line-height: 1.2;
+}
+
+/* With JavaScript, off screen: back to zero, at once. */
+[data-counter="start"] .strip {
+  transform: none;
+}
+
+/* On screen: rolls to the final digit, one digit after the other. */
+[data-counter="rolling"] .strip {
+  transition: transform var(--team-roll) var(--team-roll-ease) calc(var(--i) * 0.15s);
+}
+
+.counterLabel {
+  font-weight: 600;
+  font-size: var(--team-counter-label);
+  line-height: 1.2;
+  color: var(--violet-gray);
+}
+
+/*
+ * Reveal on view. Everything is visible from the start: it only hides when JavaScript
+ * sets data-reveal="waiting", and comes back with "visible".
+ */
+[data-reveal="waiting"] .reveal {
+  opacity: 0;
+  transform: translateY(var(--team-enter-y));
+}
+
+[data-reveal="visible"] .reveal {
+  transition:
+    opacity 0.9s var(--ease) var(--delay, 0s),
+    transform 0.9s var(--ease) var(--delay, 0s);
+}
+
+.closing > .reveal:nth-child(2) {
+  --delay: 0.1s;
+}
+
+/* Approved exception (p) in diseno.md: the columns come in from the sides, tilted. */
+.column[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--team-enter-x))) rotate(calc(-1 * var(--team-enter-tilt)));
+}
+
+.design[data-reveal="waiting"] {
+  transform: translateX(var(--team-enter-x)) rotate(var(--team-enter-tilt));
+}
+
+.column[data-reveal="visible"] {
+  transition:
+    opacity 0.8s,
+    transform 1s var(--team-enter-ease);
+}
+
+.column[data-reveal="visible"] .columnTitle {
+  animation: team-rise 0.8s 0.25s both;
+}
+
+@keyframes team-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--team-title-rise));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The icon turns with the mouse over the column (or the focus inside it). */
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    transition: transform 0.6s var(--team-spring);
+  }
+
+  .column:hover .icon,
+  .column:focus-within .icon {
+    transform: rotate(var(--team-icon-tilt)) scale(var(--team-icon-scale));
+  }
+}
+
+@media (min-width: 901px) {
+  .lead {
+    --section-lead-size: var(--team-lead);
+  }
+}
+
+/* As in the sketch: one column up to 1180 px. */
+@media (max-width: 1180px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .column[data-reveal="waiting"],
+  .design[data-reveal="waiting"] {
+    transform: translateY(var(--team-enter-y));
+  }
+
+  .counters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--team-counters-gap-single);
+  }
+
+  .counter {
+    padding-top: var(--team-counter-padding-single);
+    border-left: 0;
+    border-top: var(--border-thick) solid var(--team-divider-single);
+    /* As in the sketch: a thin line under each counter too. */
+    border-bottom: var(--border) solid var(--team-divider-under);
+  }
+
+  .counter:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* With reduced motion nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .place {
+    transition: none;
+  }
+}

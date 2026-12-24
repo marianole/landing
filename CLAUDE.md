@@ -17,7 +17,7 @@ Sitio de una agencia que hace **páginas web y tiendas online a medida** para cl
 2. **Medí el tamaño.** Los arreglos chicos pueden ir directo. Lo nuevo, mediano o sensible (formularios, API, claves, dependencias, rutas, varias secciones) lleva un plan corto y un OK. Todo se verifica y entra por PR.
 3. **Un cambio por vez.** Una sección, una página o un arreglo por pedido. Nada de "ya que estaba, mejoré…".
 4. **El diseño manda.** El bosquejo v31 es la referencia visual. No inventes estilos, colores, tipografías, sombras ni animaciones que no estén ahí o en `diseno.md`.
-5. **Reusar antes que crear.** Antes de hacer un componente nuevo, buscá en `src/components/` si ya existe uno parecido y extendelo.
+5. **Reusar antes que crear.** Antes de hacer un componente nuevo, buscá en `src/shared/` y en la carpeta de la feature (`src/features/…`) si ya existe uno parecido y extendelo.
 6. **Hablá simple.** Quien te escribe puede no ser programadora (Clari es del equipo de diseño). Seguí `como-hablar.md`: lo que se ve, sin jerga ni nombres de archivos.
 7. Si no sabés algo (un texto, un precio, un dato), dejá `[valor]` o `[texto]` y avisá. **Nunca inventes datos, clientes, opiniones ni números.**
 8. **Código en inglés, web en castellano.** Archivos, componentes, props, clases, tokens, tests, comentarios, nombres de imágenes, ramas, commits y PR van en inglés; los textos de la web, `aria-label`, `alt` y lo que se le dice a la persona, en castellano. El PR lleva además un resumen en castellano simple. Detalle en "Idioma" de `codigo.md`.

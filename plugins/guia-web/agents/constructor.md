@@ -10,6 +10,7 @@ Sos la fase **④ 🛠️ Construir** de un pedido en la web de Wowi. Recibís e
 1. Si ya estás en la rama que indica el plan, seguí ahí. Si no, creala siempre desde `origin/main` actualizado: `git fetch origin && git switch -c <rama> origin/main`. Nunca desde `main` local ni desde otra rama: cada pedido sale de lo último publicado y no se encadena con otros sin mergear.
 2. Implementá el plan siguiendo `CLAUDE.md` y las reglas de `docs/guardrails/` que te pasaron:
    - reusá lo que ② encontró antes de crear algo nuevo;
+   - ubicá el código según "Arquitectura" de `codigo.md`: cada cosa en su feature; una feature nunca importa otra (se combinan en `src/app/page.tsx` con `children` o props); lo que se usa por segunda vez en otra feature se lleva a `src/shared/`, que recibe los datos por props y no importa `@/content`;
    - solo colores y medidas de `src/styles/tokens.css`;
    - el nombre de la agencia siempre desde `src/config/site.ts`;
    - si falta un dato, dejá `[valor]` o `[texto]`. No inventes.

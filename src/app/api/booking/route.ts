@@ -1,14 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { clientIp, createRateLimiter } from "@/lib/booking/rate-limit";
-import { bookingApiSchema, turnstileTokenSchema } from "@/lib/booking/schema";
-import { freeSlots, slotEnd } from "@/lib/booking/slots";
+import { clientIp, createRateLimiter } from "@/features/booking/server/rate-limit";
+import { bookingApiSchema, turnstileTokenSchema } from "@/features/booking/lib/schema";
+import { freeSlots, slotEnd } from "@/features/booking/lib/slots";
 import {
   busyIntervals,
   CalendarNotConfiguredError,
   errorCode,
   createMeeting,
-} from "@/lib/google-calendar";
-import { TurnstileNotConfiguredError, verifyTurnstile } from "@/lib/turnstile";
+} from "@/features/booking/server/google-calendar";
+import { TurnstileNotConfiguredError, verifyTurnstile } from "@/features/booking/server/turnstile";
 
 const noStore = { "Cache-Control": "no-store" };
 /** 5 requests per IP every 10 minutes. */
