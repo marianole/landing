@@ -11,47 +11,55 @@ import { RevealOnView } from "./RevealOnView";
 /** Max icon width of the rows (`--contact-row-icon-width`), to request the right size. */
 const iconWidth = 96;
 
-const icons = {
-  whatsapp: (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
-    </svg>
-  ),
-  email: (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="M3 7l9 6 9-6" />
-    </svg>
-  ),
-  instagram: (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-    </svg>
-  ),
-} satisfies Record<string, ReactNode>;
+/** Width of the felt icons in the "¿Preferís escribirnos?" links (`--contact-write-felt-icon`). */
+const writeFeltWidth = 32;
+
+/** Instagram has no felt icon yet, so it keeps the design's small line icon (exception (v)). */
+const instagramIcon = (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+  </svg>
+);
+
+/** Renders a felt image as the icon of a "¿Preferís escribirnos?" link. */
+function feltIcon(src: string, width: number, height: number): ReactNode {
+  return (
+    <Image
+      src={src}
+      width={width}
+      height={height}
+      alt=""
+      sizes={`${writeFeltWidth}px`}
+      loading="lazy"
+      className={styles.writeFelt}
+    />
+  );
+}
 
 /** The "¿Preferís escribirnos?" links. A value still in brackets shows as text, not a link. */
 const writeLinks = [
-  { key: "whatsapp", text: contact.write.whatsapp, href: whatsappUrl(), icon: icons.whatsapp },
-  { key: "email", text: site.email, href: emailUrl(), icon: icons.email },
-  { key: "instagram", text: site.social.instagram, href: instagramUrl(), icon: icons.instagram },
+  {
+    key: "whatsapp",
+    text: contact.write.whatsapp,
+    href: whatsappUrl(),
+    icon: feltIcon("/img/felt-chat-bubbles.webp", 412, 326),
+  },
+  {
+    key: "email",
+    text: site.email,
+    href: emailUrl(),
+    icon: feltIcon("/img/felt-envelope.webp", 387, 311),
+  },
+  { key: "instagram", text: site.social.instagram, href: instagramUrl(), icon: instagramIcon },
 ];
 
 /**

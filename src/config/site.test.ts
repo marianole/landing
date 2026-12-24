@@ -13,10 +13,14 @@ describe("site", () => {
 });
 
 describe("contact links", () => {
+  it("link to WhatsApp and email once the values are set", async () => {
+    const { emailUrl, whatsappUrl } = await import("./site");
+    expect(whatsappUrl()).toBe("https://wa.me/5491127770564");
+    expect(emailUrl()).toBe("mailto:hola@wowi.com.ar");
+  });
+
   it("are null while the values are placeholders", async () => {
-    const { emailUrl, instagramUrl, whatsappUrl } = await import("./site");
-    expect(whatsappUrl()).toBeNull();
-    expect(emailUrl()).toBeNull();
+    const { instagramUrl } = await import("./site");
     expect(instagramUrl()).toBeNull();
   });
 });

@@ -170,6 +170,12 @@ a.writeLink:focus-visible {
   height: var(--contact-write-icon);
 }
 
+.writeFelt {
+  flex: none;
+  width: var(--contact-write-felt-icon);
+  height: auto;
+}
+
 @media (min-width: 901px) {
   .title {
     white-space: nowrap;

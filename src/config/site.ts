@@ -5,9 +5,9 @@
 export const site = {
   name: "Wowi",
   domain: "[dominio]",
-  email: "[hola@xxxx.com.ar]",
+  email: "hola@wowi.com.ar",
   /** WhatsApp number with country and area code (digits only once defined). */
-  whatsapp: "[whatsapp]",
+  whatsapp: "5491127770564",
   social: {
     instagram: "[@xxxx]",
   },
