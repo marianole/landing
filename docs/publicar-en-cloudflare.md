@@ -43,7 +43,7 @@ En la pestaña **Variables**:
 
 La clave del anti-robots que empieza con `NEXT_PUBLIC_` es **pública**: se ve en la web, y está bien que así sea. Por eso va como variable y no como secreto. Se usa al armar la web: si la cambiás, se aplica en la próxima publicación.
 
-### En Cloudflare: las 5 claves privadas de la web
+### En Cloudflare: las 6 claves privadas de la web
 
 Necesitan existir el Worker `wowi`, que se crea con la primera publicación (paso 3). Después, en **Workers & Pages → wowi → Settings → Variables and Secrets → Add**, cargá cada una con el tipo **Secret**:
 
@@ -53,6 +53,7 @@ Necesitan existir el Worker `wowi`, que se crea con la primera publicación (pas
 | `GOOGLE_CLIENT_SECRET` | En el mismo lugar que la anterior |
 | `GOOGLE_REFRESH_TOKEN` | Se genera una vez, con la cuenta de Google del calendario |
 | `GOOGLE_CALENDAR_ID` | Google Calendar → configuración del calendario → **ID del calendario** |
+| `GOOGLE_BUSY_CALENDAR_IDS` | La dirección del calendario de la otra persona del equipo, que lo comparte con "ver solo libre/ocupado" (ver "Conectar la agenda con Google Calendar") |
 | `TURNSTILE_SECRET_KEY` | Panel de Cloudflare → **Turnstile** → tu widget → **Secret Key** |
 
 GitHub nunca ve estas claves, y se conservan aunque se vuelva a publicar la web. Hasta que las cargues, la web se ve igual, pero la agenda no puede mostrar horarios ni guardar turnos.
@@ -64,7 +65,7 @@ Si una clave se filtra, **rotala**: creá una nueva (en Google, en Turnstile o e
 1. Con los 3 datos de GitHub cargados, sumá cualquier cambio a `main`, o volvé a correr las pruebas del último cambio desde **Actions** → **ci** → **Re-run all jobs**.
 2. Cuando termina, en **Actions** se ven dos pasos: `ci` (las pruebas) y `deploy` (la publicación).
 3. Cloudflare te da la dirección de la web. Termina en `workers.dev`, por ejemplo `wowi.tu-cuenta.workers.dev`. Está en **Workers & Pages → wowi → Settings → Domains & Routes**.
-4. Cargá las 5 claves privadas del paso 2.
+4. Cargá las 6 claves privadas del paso 2.
 
 ## 4. El anti-robots (Turnstile) tiene que conocer la dirección de la web
 
