@@ -20,7 +20,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "1.21.1",
+    "@opennextjs/cloudflare": "1.21.2",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
