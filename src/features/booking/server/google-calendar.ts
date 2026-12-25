@@ -1,6 +1,7 @@
 import "server-only";
+import { site } from "@/config/site";
 import { contact } from "@/content/contact";
-import { TIME_ZONE, type Interval } from "@/features/booking/lib/slots";
+import { DURATION_MINUTES, TIME_ZONE, type Interval } from "@/features/booking/lib/slots";
 
 /**
  * Google Calendar access for the booking calendar, with plain fetch (no Google SDK).
@@ -35,6 +36,8 @@ type Config = {
   clientSecret: string;
   refreshToken: string;
   calendarId: string;
+  /** Other team calendars whose busy times also block a slot (never shown to anyone). */
+  busyCalendarIds: string[];
 };
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -51,7 +54,16 @@ function config(): Config {
     clientSecret,
     refreshToken,
     calendarId: process.env.GOOGLE_CALENDAR_ID || "primary",
+    busyCalendarIds: parseCalendarIds(process.env.GOOGLE_BUSY_CALENDAR_IDS),
   };
+}
+
+/** A comma-separated list of calendar ids, trimmed and without empty entries. */
+export function parseCalendarIds(value: string | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter((id) => id.length > 0);
 }
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
@@ -99,33 +111,40 @@ async function calendarFetch(cfg: Config, path: string, body: unknown): Promise<
   return response.json();
 }
 
-/** The busy intervals of the agency's calendar between two instants. */
+/**
+ * The busy intervals of the agency's calendar and of the other team calendars between two
+ * instants. Fails closed: if any calendar is missing from Google's answer or can't be read,
+ * it throws, so the site never offers a slot where someone on the team may be busy.
+ */
 export async function busyIntervals(range: Interval): Promise<Interval[]> {
   const cfg = config();
+  const ids = [...new Set([cfg.calendarId, ...cfg.busyCalendarIds])];
   const data = await calendarFetch(cfg, "/freeBusy", {
     timeMin: range.start.toISOString(),
     timeMax: range.end.toISOString(),
     timeZone: TIME_ZONE,
-    items: [{ id: cfg.calendarId }],
+    items: ids.map((id) => ({ id })),
   });
   const calendars =
     typeof data === "object" && data !== null && "calendars" in data ? data.calendars : null;
-  const calendar =
-    typeof calendars === "object" && calendars !== null
-      ? (calendars as Record<string, unknown>)[cfg.calendarId]
-      : null;
-  if (typeof calendar !== "object" || calendar === null) {
+  if (typeof calendars !== "object" || calendars === null) {
     throw new CalendarRequestError("freebusy_invalid");
   }
-  if ("errors" in calendar && Array.isArray(calendar.errors) && calendar.errors.length > 0) {
-    throw new CalendarRequestError("freebusy_calendar_error");
-  }
-  const busy = "busy" in calendar && Array.isArray(calendar.busy) ? calendar.busy : [];
-  return busy.flatMap((item: unknown) => {
-    if (typeof item !== "object" || item === null) return [];
-    const { start, end } = item as { start?: unknown; end?: unknown };
-    if (typeof start !== "string" || typeof end !== "string") return [];
-    return [{ start: new Date(start), end: new Date(end) }];
+  return ids.flatMap((id) => {
+    const calendar = (calendars as Record<string, unknown>)[id];
+    if (typeof calendar !== "object" || calendar === null) {
+      throw new CalendarRequestError("freebusy_calendar_error");
+    }
+    if ("errors" in calendar && Array.isArray(calendar.errors) && calendar.errors.length > 0) {
+      throw new CalendarRequestError("freebusy_calendar_error");
+    }
+    const busy = "busy" in calendar && Array.isArray(calendar.busy) ? calendar.busy : [];
+    return busy.flatMap((item: unknown) => {
+      if (typeof item !== "object" || item === null) return [];
+      const { start, end } = item as { start?: unknown; end?: unknown };
+      if (typeof start !== "string" || typeof end !== "string") return [];
+      return [{ start: new Date(start), end: new Date(end) }];
+    });
   });
 }
 
@@ -138,29 +157,46 @@ export type Meeting = {
   idea?: string;
 };
 
-/**
- * Creates the meeting in the agency's calendar, with a Meet link and an email invite.
- * Resolves only when Google answers with the new event's id and status "confirmed": anything
- * else throws, so the site never says "¡Listo!" for a meeting that isn't in the calendar.
- */
-export async function createMeeting(meeting: Meeting): Promise<void> {
-  const cfg = config();
+/** The invite text: plain paragraphs joined with a blank line; the idea only when given. */
+export function meetingDescription(meeting: Pick<Meeting, "name" | "whatsapp" | "idea">): string {
   const { calendarEvent } = contact;
-  const description = [
+  const details = [
+    calendarEvent.detailsTitle,
     `${calendarEvent.whatsapp}: ${meeting.whatsapp}`,
     meeting.idea ? `${calendarEvent.idea}: ${meeting.idea}` : null,
   ]
     .filter(Boolean)
     .join("\n");
+  return [
+    calendarEvent.greeting(meeting.name),
+    calendarEvent.about(DURATION_MINUTES),
+    calendarEvent.join,
+    calendarEvent.reschedule(site.whatsappDisplay),
+    details,
+  ].join("\n\n");
+}
+
+/**
+ * Creates the meeting in the agency's calendar, with a Meet link and an email invite for the
+ * booker and the team group.
+ * Resolves only when Google answers with the new event's id and status "confirmed": anything
+ * else throws, so the site never says "¡Listo!" for a meeting that isn't in the calendar.
+ */
+export async function createMeeting(meeting: Meeting): Promise<void> {
+  const cfg = config();
   const event = await calendarFetch(
     cfg,
     `/calendars/${encodeURIComponent(cfg.calendarId)}/events?conferenceDataVersion=1&sendUpdates=all`,
     {
-      summary: calendarEvent.summary(meeting.name),
-      description,
+      summary: contact.calendarEvent.summary(meeting.name),
+      description: meetingDescription(meeting),
       start: { dateTime: meeting.start.toISOString(), timeZone: TIME_ZONE },
       end: { dateTime: meeting.end.toISOString(), timeZone: TIME_ZONE },
-      attendees: [{ email: meeting.email, displayName: meeting.name }],
+      // The booker and the team group get the invite. Guests can't edit the event (its
+      // description has the booker's WhatsApp) nor invite others.
+      attendees: [{ email: meeting.email, displayName: meeting.name }, { email: site.email }],
+      guestsCanModify: false,
+      guestsCanInviteOthers: false,
       conferenceData: {
         createRequest: {
           requestId: crypto.randomUUID(),

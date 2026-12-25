@@ -8,6 +8,8 @@ export const site = {
   email: "hola@wowi.com.ar",
   /** WhatsApp number with country and area code (digits only once defined). */
   whatsapp: "5491127770564",
+  /** The same WhatsApp number, formatted for people to read (for example, in the meeting invite). */
+  whatsappDisplay: "+54 9 11 2777-0564",
   social: {
     instagram: "[@xxxx]",
   },

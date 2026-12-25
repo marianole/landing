@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import { home } from "./home";
 import type { SectionTitleText } from "./types";
 
@@ -117,11 +118,21 @@ export const contact = {
     title: "¿Preferís escribirnos?",
     whatsapp: "WhatsApp",
   },
-  /** The event created in the agency's Google Calendar. */
+  /**
+   * The event created in the agency's Google Calendar, and the invite the person gets.
+   * The description is plain text: its paragraphs are joined with a blank line.
+   */
   calendarEvent: {
-    summary: (name: string) => `Charla con ${name}`,
+    summary: (name: string) => `Charla con ${site.name} · ${name}`,
+    greeting: (name: string) => `¡Hola, ${name}! Qué bueno que agendaste esta charla.`,
+    about: (minutes: number) =>
+      `Vamos a charlar unos ${minutes} minutos por videollamada sobre tu web. Es sin cargo y no hace falta preparar nada: con que nos cuentes tu idea alcanza.`,
+    join: "Para entrar, tocá el link de Google Meet de esta invitación.",
+    reschedule: (agencyWhatsapp: string) =>
+      `Si te surge algo y no llegás, escribinos por WhatsApp al ${agencyWhatsapp} y buscamos otro horario.`,
+    detailsTitle: "Lo que nos contaste",
     whatsapp: "WhatsApp",
-    idea: "Qué tiene en mente",
+    idea: "Lo que tenés en mente",
   },
 } as const;
 
