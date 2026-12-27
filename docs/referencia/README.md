@@ -1,4 +1,14 @@
-# Referencia de diseño: bosquejo v31
+# Referencia de diseño
+
+## wowi-web (27/12/2026)
+
+La última versión aprobada de la landing de Wowi, que mandó el equipo de diseño el 27/12/2026:
+
+- `wowi-web-2712/index.html`: un solo archivo con todas sus imágenes y tipografías adentro; se abre en el navegador tal cual.
+
+También es una referencia visual, no código para copiar. Las reglas de `docs/guardrails/` siguen mandando (por ejemplo, la web no usa la palabra "programamos", que aparece en una respuesta de Preguntas del diseño). Que esta versión reemplace al bosquejo v31 como referencia en `diseno.md` y `CLAUDE.md` es un cambio aparte, que decide quien revisa.
+
+## Bosquejo v31
 
 Una copia del diseño aprobado ("XXXX — bosquejo v31", del artifact de diseño) para usar mientras se construye:
 
