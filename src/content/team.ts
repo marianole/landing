@@ -16,11 +16,14 @@ export const team = {
       title: "Programación",
       subtitle: "Que todo funcione.",
       text: [
+        { text: "Desde 2020 hacemos plataformas que usan miles de personas por día: " },
         {
-          text: "Un equipo especializado en desarrollo y programación desde 2020, con formación de ",
+          text: "pagos con el celular para una billetera virtual, el carrito de compras de una app de delivery y los pedidos de un servicio de emergencias médicas",
+          strong: true,
         },
-        { text: "Técnico en Desarrollo de Apps Móviles (UNLaM)", strong: true },
-        { text: "." },
+        {
+          text: ". También hicimos la web de un centro de psicología y un juego interactivo para una conferencia de psicólogos.",
+        },
       ],
       image: { src: "/img/felt-code.webp", width: 491, height: 352 },
     },
