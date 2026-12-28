@@ -23,6 +23,8 @@ Ya confirmados: Mariano desarrolla desde 2020 (6 años de experiencia), tiene 8 
 
 Confirmados por Mariano el 16/12/2026: en la primera charla damos un valor de referencia. El dominio y todos los archivos quedan a nombre del cliente y, si quiere, nos encargamos de los trámites. Hay un plan mensual para cambios y actualizaciones (precio: `[valor]`). Las fechas de cada etapa corren desde que tenemos los textos y las fotos del cliente. Si le falta algo (logo, fotos, textos), lo ayudamos a armarlo.
 
+Confirmados por Mariano el 28/12/2026: las plataformas en las que trabajamos las usan miles de personas por día. Para Centro Psicosol, además de la web, hicimos un juego interactivo para una conferencia de psicólogos.
+
 ## Dónde viven los textos
 
 Todos en `src/content/` (un archivo por sección o página), no escritos dentro de los componentes. Así se pueden revisar y cambiar sin tocar el diseño.
