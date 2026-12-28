@@ -2,6 +2,10 @@
 
 Plugin local de Claude Code que vive en este repo y se activa solo cuando alguien abre el proyecto (después de confiar en la carpeta).
 
+**Sin pasos de instalación.** Los hooks (lo que corre al abrir la sesión, con cada mensaje y antes de cada comando) están en `.claude/settings.json` del repo, no en `hooks/hooks.json` (que queda vacío para que no corran dos veces). Llaman a los scripts con `"$CLAUDE_PROJECT_DIR"/plugins/guia-web/scripts/…`, así que siempre corren desde la copia del proyecto que está abierta (también en los worktrees de la app de escritorio) y se leen de nuevo en cada mensaje, aunque la charla haya empezado antes del cambio. Así no dependen de que el marketplace `xxxx-local` esté registrado ni de la copia guardada del plugin (con versión fija 1.0.0), que puede apuntar a otra carpeta o quedar vieja.
+
+**Alternativa si el plugin no cargó o es viejo:** con cada mensaje, `scripts/cada-pedido.sh` le indica a Claude que, si la skill `guia-web:tarea` no está disponible, lea `skills/tarea/SKILL.md` (y las otras skills de `skills/` cuando apliquen) y la siga igual; y que, si faltan los agentes, use un agente general-purpose cuyo prompt empiece con el contenido de `agents/<nombre>.md`. Al abrir la sesión, `scripts/inicio.sh` revisa (sin bloquear nada y en silencio si todo está bien) si el plugin cargado es el de esta copia y, si no, se lo avisa a Claude. La persona no tiene que hacer nada.
+
 - **Al empezar cada sesión:** le cuenta a Claude en qué rama está y le avisa si es `main`.
 - **Con cada mensaje que escribís, diga lo que diga:** le recuerda a Claude que use la skill `tarea` para asistirte (`scripts/cada-pedido.sh`).
 - **Antes de cada comando o edición:** bloquea lo inseguro:
@@ -46,4 +50,4 @@ Plugin local de Claude Code que vive en este repo y se activa solo cuando alguie
 
 **Lenguaje:** Claude le habla a la persona en castellano y sin jerga técnica, porque puede no ser programadora. Las reglas y el glosario están en `docs/guardrails/como-hablar.md`. El código, las ramas, los commits y los PR van en inglés ("Idioma" en `docs/guardrails/codigo.md`).
 
-Las reglas en sí están en `docs/guardrails/`. Para cambiar el plugin: editar esta carpeta y correr `/reload-plugins` en Claude Code. Para probarlo: `claude plugin validate ./plugins/guia-web`.
+Las reglas en sí están en `docs/guardrails/`. Para cambiar el plugin: editar esta carpeta. Los hooks y la alternativa de arriba toman los cambios en el próximo mensaje; para que la skill y los agentes registrados también los tomen, correr `/reload-plugins` en Claude Code. Para probarlo: `claude plugin validate ./plugins/guia-web`.
