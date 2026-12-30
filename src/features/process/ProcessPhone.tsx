@@ -31,7 +31,10 @@ export function ProcessPhone() {
     <div className={styles.frame}>
       <div className={styles.phone}>
         <div className={cx(styles.screen, styles.call)}>
-          <div className={styles.status}>{call.status}</div>
+          <div className={styles.status}>
+            <span className={styles.recording} />
+            {call.status}
+          </div>
           <div className={styles.video}>
             {mascot(call.image, 140, styles.videoImage)}
             <span className={styles.videoName}>{call.name}</span>
