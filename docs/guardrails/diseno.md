@@ -63,6 +63,10 @@ Aprobadas por la persona el 22/12/2026, solo para el Hero. No valen para otras s
 - **(a) Abanico de tarjetas.** Debajo del título, las siete tarjetas de "Modalidad de trabajo" se abren detrás de Wowi cuando esa zona entra en pantalla, con un rebote chico, y se vuelven a cerrar al salir. En compu se abren como un abanico (1 s) por encima de la cabeza de Wowi; abiertas, flotan despacio, subiendo y bajando unos 12 px cada 3,4 s, un poco desfasadas, y con el mouse encima una tarjeta se pone adelante de las otras, sube y crece un poco, con un rebote chico (0,4 s), y deja de flotar. En celular van en filas arriba de Wowi, apenas inclinadas, y aparecen una detrás de otra (0,8 s), sin flotar. Todo como en el diseño, fuera de la regla de 150 a 250 ms. Cerradas, las tarjetas no se ven: por eso, sin JavaScript o con movimiento reducido el abanico se ve abierto desde el inicio y quieto.
 - **(b) Medidas del Hero por debajo de las reglas.** Como en el diseño, el título ocupa la primera pantalla, centrado, y en celular mide unos 39 px (la palabra que se escribe queda en Hilo Bold por debajo de los 48 px de la regla), para que "Hacemos la web de" entre en un renglón. Las tarjetas del abanico tienen el título en Barlow 800 de 17 px y una frase de 13 px debajo; en celular son más chicas, con el título en 10,5 px y sin la frase (queda solo para los lectores de pantalla).
 
+Aprobada por la persona el 30/12/2026, solo para el título del Hero.
+
+- **(z) Título del Hero como en el diseño "wowi-web" (27/12/2026).** "Hacemos la web de" va en Barlow 900, no en Hilo; solo la palabra que se escribe ("tu negocio.", "tu consultorio.", etc.) va en Hilo Bold, en tinta sobre el recuadro lima, que ya no va inclinado. La palabra se borra y se escribe letra por letra, como antes, con los tiempos del diseño (empieza a los 2,2 s, cada letra en 85 ms, se borra en 38 ms por letra y queda completa 1,9 s). Al lado hay un cursor tinta que titila una vez por segundo. Con movimiento reducido la palabra no cambia y el cursor queda quieto; sin JavaScript se ve "tu negocio." y el cursor titila igual. El H1 completo sigue en la página para Google y los lectores de pantalla.
+
 Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras secciones.
 
 - **(c) Palabras que caen.** En la frase de Conocenos, las palabras arrancan invisibles y caen inclinadas, con un rebote chico, a medida que se scrollea. Sin JavaScript o con movimiento reducido, la frase se ve entera desde el inicio y no se mueve.
@@ -129,10 +133,6 @@ Aprobadas por la persona el 22/12/2026, solo para Servicios. No valen para otras
   - **En celular**, como en el diseño, las tres tarjetas van juntas y compactas (imagen, botón y título en una fila, sin el texto del frente) y el botón abre la lista debajo de la tarjeta. Sin JavaScript la lista se ve abierta; en compu, sin JavaScript la tarjeta gira solo con el mouse encima.
   - **Medidas por debajo de las reglas.** El botón "Ver qué incluye" es una pastilla tinta de 12,5 px (12 px en celular), en Barlow 700, con un ícono de línea de dos flechas que giran; en celular toda la tarjeta se puede tocar, así que el toque sigue siendo grande. La lista va en Barlow 600 de 15,5 px (15 px en celular), y cada punto lleva un círculo violeta (tinta en la tarjeta lima) con un tilde lima de línea. El nombre del servicio en el dorso va en Hilo Bold de 24 a 30 px, sin equilibrar sus renglones.
   - Con movimiento reducido la tarjeta cambia de lado de golpe, sin girar.
-
-Aprobada por la persona el 30/12/2026, solo para el título del Hero.
-
-- **(z) Título del Hero como en el diseño "wowi-web" (27/12/2026).** "Hacemos la web de" va en Barlow 900, no en Hilo; solo la palabra que se escribe ("tu negocio.", "tu consultorio.", etc.) va en Hilo Bold, en tinta sobre el recuadro lima, que ya no va inclinado. La palabra se borra y se escribe letra por letra, como antes, con los tiempos del diseño (empieza a los 2,2 s, cada letra en 85 ms, se borra en 38 ms por letra y queda completa 1,9 s). Al lado hay un cursor tinta que titila una vez por segundo. Con movimiento reducido la palabra no cambia y el cursor queda quieto; sin JavaScript se ve "tu negocio." y el cursor titila igual. El H1 completo sigue en la página para Google y los lectores de pantalla.
 
 ## Checklist de cada sección
 
