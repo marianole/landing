@@ -395,11 +395,8 @@
   --team-columns-top: 76px;
   --team-columns-max: 1240px;
   --team-columns-gap: 90px;
-  --team-icon: 84px;
-  --team-icon-glyph: 34px;
-  --team-pill-width: 200px;
-  --team-pill-image: 76px;
-  --team-pill-gap: 10px;
+  --team-image: 120px;
+  --team-image-shadow: drop-shadow(0 16px 18px color-mix(in srgb, var(--ink) 25%, transparent));
   --team-column-title: clamp(36px, 3.6vw, 56px);
   --team-column-title-top: 26px;
   --team-subtitle: 26px;
@@ -407,7 +404,7 @@
   --team-text: 19.5px;
   --team-text-top: 14px;
   --team-text-max: 40ch;
-  --team-closing-top: 150px;
+  --team-closing-top: 90px;
   --team-closing: clamp(30px, 3.6vw, 56px);
   --team-closing-max: 24ch;
   --team-counters-top: 56px;
@@ -426,10 +423,7 @@
   --team-enter-tilt: 3deg;
   --team-enter-y: 40px;
   --team-title-rise: 24px;
-  --team-icon-tilt: -12deg;
-  --team-icon-scale: 1.08;
   --team-enter-ease: cubic-bezier(0.2, 1, 0.3, 1);
-  --team-spring: var(--ease-spring);
   --team-roll-ease: cubic-bezier(0.16, 0.9, 0.25, 1);
   --team-roll: 2.2s;
 
@@ -631,12 +625,10 @@
     --phone-height: 360px;
     /* Team on mobile, as in the sketch. */
     --team-columns-top: 56px;
-    --team-icon: 68px;
-    --team-pill-width: 150px;
-    --team-pill-image: 60px;
+    --team-image: 96px;
     --team-column-title: 34px;
     --team-text: 17px;
-    --team-closing-top: 110px;
+    --team-closing-top: 70px;
   }
 }
 

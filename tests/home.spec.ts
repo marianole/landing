@@ -1067,6 +1067,13 @@ test.describe("Team", () => {
     await expect(page.locator("#experiencia").getByText("Experiencia en")).toHaveCount(0);
   });
 
+  test("the columns show only their felt objects, without line icons", async ({ page }) => {
+    const columns = page.locator("#experiencia h3").locator("..");
+    await expect(columns).toHaveCount(2);
+    await expect(columns.locator("svg")).toHaveCount(0);
+    await expect(columns.locator("img")).toHaveCount(2);
+  });
+
   test("screen readers read the final numbers, never zero", async ({ page }) => {
     const section = page.locator("#experiencia");
     await section.scrollIntoViewIfNeeded();

@@ -47,49 +47,16 @@
   text-align: center;
 }
 
+/* As in the design "wowi-web" (27/12/2026): only the felt object, with a soft shadow. */
 .top {
   display: flex;
-  align-items: center;
-  gap: var(--team-pill-gap);
-}
-
-.icon {
-  display: grid;
-  place-items: center;
-  width: var(--team-icon);
-  height: var(--team-icon);
-  border-radius: 50%;
-  background: var(--violet);
-  color: var(--lime);
-}
-
-.design .icon {
-  background: var(--lime);
-  color: var(--ink);
-}
-
-.icon svg {
-  width: var(--team-icon-glyph);
-  height: var(--team-icon-glyph);
-}
-
-.pill {
-  display: grid;
-  place-items: center;
-  width: var(--team-pill-width);
-  height: var(--team-icon);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-  background: var(--lavender);
-}
-
-.design .pill {
-  background: var(--lime-soft);
+  justify-content: center;
 }
 
 .image {
   width: auto;
-  height: var(--team-pill-image);
+  height: var(--team-image);
+  filter: var(--team-image-shadow);
 }
 
 .columnTitle {
@@ -275,18 +242,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* The icon turns with the mouse over the column (or the focus inside it). */
-@media (prefers-reduced-motion: no-preference) {
-  .icon {
-    transition: transform 0.6s var(--team-spring);
-  }
-
-  .column:hover .icon,
-  .column:focus-within .icon {
-    transform: rotate(var(--team-icon-tilt)) scale(var(--team-icon-scale));
   }
 }
 
