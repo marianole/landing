@@ -9,11 +9,11 @@ type Props = {
   className?: string;
 };
 
-/** Typing timings from sketch v31, in milliseconds. */
-const timings = { type: 75, erase: 38, pauseFull: 1700, pauseEmpty: 300 };
+/** Typing timings from the design "wowi-web" (27/12/2026), in milliseconds. */
+const timings = { start: 2200, type: 85, erase: 38, pauseFull: 1900, pauseEmpty: 0 };
 
 /**
- * The Hero's rotating word, with the sketch's typing effect.
+ * The Hero's rotating word, typed letter by letter as in the design.
  * Starts with the last phrase complete. With reduced motion it doesn't change.
  * Visual only: the text for screen readers is complete in the H1.
  */
@@ -55,7 +55,7 @@ export function RotatingWord({ phrases, className }: Props) {
       timer = window.setTimeout(step, timings.erase);
     }
 
-    timer = window.setTimeout(step, timings.pauseFull);
+    timer = window.setTimeout(step, timings.start);
     return () => {
       window.clearTimeout(timer);
       setText(phrases[last] ?? "");

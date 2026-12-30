@@ -24,7 +24,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Tipografía
 
-- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (b), (d), (i), (j), (l), (t), (u), (v) y (x) de abajo).
+- **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (b), (d), (i), (j), (l), (t), (u), (v), (x) y (z) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
 - **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo las tarjetas del abanico de la excepción (b), los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t), las etiquetas chicas de Contacto de la excepción (v), la lista y el botón de las tarjetas de Servicios de la excepción (x) y los textos del pie de la excepción (y)).
 - Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t), (u), (v) y (x) de abajo) y párrafos con `text-wrap: pretty`.
@@ -46,12 +46,12 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
 - Monospace como decoración (la etiqueta "30 minutos por videollamada" de la excepción (v) va en Barlow).
-- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t), (v), (w) y (x) de abajo).
+- Movimiento sin función: rebotes, elásticos, cursores propios, inclinación 3D, marquesinas automáticas, puntos que laten (salvo las excepciones (a), (c), (h), (k), (p), (q), (t), (v), (w), (x) y (z) de abajo).
 - Mostrar código o animaciones "de programación".
 
 ## Movimiento
 
-- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en el Hero, (a); en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v); en las palabras gigantes de fondo, (w); en Servicios, (x)).
+- Lo que ya anima el bosquejo (la palabra que cambia en el hero, las entradas al scrollear y el cambio de color del fondo entre secciones) se mantiene. No se suman efectos nuevos, salvo las excepciones aprobadas de abajo (en el Hero, (a) y (z); en Proceso, (k), (m) y (n); en Equipo, (p) y (q); en Opiniones, (t); en Preguntas, (u); en Contacto, (v); en las palabras gigantes de fondo, (w); en Servicios, (x)).
 - El contenido está **visible desde el inicio**: la animación parte de un estado ya visible y nunca deja algo en opacidad 0 si el JavaScript falla (ver las excepciones (a) y (c) de abajo: si el JavaScript no corre, el abanico se ve abierto y la frase se ve entera).
 - Transiciones de interfaz de 150 a 250 ms, con salida suave (salvo las excepciones (a), (e), (h), (n), (p), (q), (u), (v), (w) y (x) de abajo).
 - Con `prefers-reduced-motion: reduce` no hay desplazamientos ni la palabra cambia sola.
@@ -61,7 +61,11 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 Aprobadas por la persona el 22/12/2026, solo para el Hero. No valen para otras secciones. El Hero sigue el archivo de diseño "wowi-web" en lugar del bosquejo v31: reemplazan a la órbita que giraba y a sus tarjetas de vidrio (aprobadas el 14/12/2026).
 
 - **(a) Abanico de tarjetas.** Debajo del título, las siete tarjetas de "Modalidad de trabajo" se abren detrás de Wowi cuando esa zona entra en pantalla, con un rebote chico, y se vuelven a cerrar al salir. En compu se abren como un abanico (1 s) por encima de la cabeza de Wowi; abiertas, flotan despacio, subiendo y bajando unos 12 px cada 3,4 s, un poco desfasadas, y con el mouse encima una tarjeta se pone adelante de las otras, sube y crece un poco, con un rebote chico (0,4 s), y deja de flotar. En celular van en filas arriba de Wowi, apenas inclinadas, y aparecen una detrás de otra (0,8 s), sin flotar. Todo como en el diseño, fuera de la regla de 150 a 250 ms. Cerradas, las tarjetas no se ven: por eso, sin JavaScript o con movimiento reducido el abanico se ve abierto desde el inicio y quieto.
-- **(b) Medidas del Hero por debajo de las reglas.** Como en el diseño, el título ocupa la primera pantalla, centrado, y en celular mide unos 39 px (en Hilo Bold, por debajo de los 48 px de la regla), para que "Hacemos la web de" entre en un renglón. Las tarjetas del abanico tienen el título en Barlow 800 de 17 px y una frase de 13 px debajo; en celular son más chicas, con el título en 10,5 px y sin la frase (queda solo para los lectores de pantalla).
+- **(b) Medidas del Hero por debajo de las reglas.** Como en el diseño, el título ocupa la primera pantalla, centrado, y en celular mide unos 39 px (la palabra que se escribe queda en Hilo Bold por debajo de los 48 px de la regla), para que "Hacemos la web de" entre en un renglón. Las tarjetas del abanico tienen el título en Barlow 800 de 17 px y una frase de 13 px debajo; en celular son más chicas, con el título en 10,5 px y sin la frase (queda solo para los lectores de pantalla).
+
+Aprobada por la persona el 30/12/2026, solo para el título del Hero.
+
+- **(z) Título del Hero como en el diseño "wowi-web" (27/12/2026).** "Hacemos la web de" va en Barlow 900, no en Hilo; solo la palabra que se escribe ("tu negocio.", "tu consultorio.", etc.) va en Hilo Bold, en tinta sobre el recuadro lima, que ya no va inclinado. La palabra se borra y se escribe letra por letra, como antes, con los tiempos del diseño (empieza a los 2,2 s, cada letra en 85 ms, se borra en 38 ms por letra y queda completa 1,9 s). Al lado hay un cursor tinta que titila una vez por segundo. Con movimiento reducido la palabra no cambia y el cursor queda quieto; sin JavaScript se ve "tu negocio." y el cursor titila igual. El H1 completo sigue en la página para Google y los lectores de pantalla.
 
 Aprobadas por la persona el 14/12/2026, solo para Conocenos. No valen para otras secciones.
 

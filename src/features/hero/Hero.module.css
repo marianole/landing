@@ -9,14 +9,19 @@
   text-align: center;
 }
 
+/*
+ * Approved exception (z) in diseno.md: as in the design "wowi-web" (27/12/2026), "Hacemos la
+ * web de" is in Barlow 900 and only the typed word is in Hilo Bold.
+ */
 .title {
   position: relative;
   z-index: 3;
   padding-bottom: 0.06em;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-weight: 900;
   font-size: var(--hero-title);
-  line-height: 0.94;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
   white-space: nowrap;
 }
 
@@ -27,15 +32,19 @@
   justify-items: center;
   align-items: start;
   min-height: 1.05em;
-  margin-top: 0.04em;
+  margin-top: 0.11em;
   color: var(--violet);
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .reserve,
 .patch {
   grid-area: 1 / 1;
-  padding: 0.02em 0.2em 0.08em;
-  margin-left: -0.06em;
+  padding: 0.02em 0.24em 0.06em;
+  /* The lime patch is about 1.2 times the title size tall, as in the design. */
+  line-height: 1.12;
 }
 
 .reserve {
@@ -46,13 +55,44 @@
   content: attr(data-phrase);
 }
 
+/* Room for the cursor. */
+.reserve::after {
+  content: "";
+  display: inline-block;
+  width: calc(var(--hero-caret-width) + var(--hero-caret-gap));
+}
+
 .patch {
   display: inline-block;
-  border-radius: 0.18em;
+  border-radius: 0.16em;
   background: var(--lime);
   color: var(--ink);
-  transform: rotate(-1.5deg);
   box-shadow: var(--patch-shadow);
+}
+
+/* The typing cursor after the word, blinking once a second as in the design. */
+.caret {
+  display: inline-block;
+  width: var(--hero-caret-width);
+  height: 0.9em;
+  margin-left: var(--hero-caret-gap);
+  border-radius: 2px;
+  background: var(--ink);
+  vertical-align: -0.125em;
+  animation: caret-blink var(--hero-caret-blink) steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* With reduced motion the cursor stays still. */
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
 }
 
 .word:empty::after {

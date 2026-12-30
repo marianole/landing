@@ -103,6 +103,10 @@
   --hero-intro: clamp(20px, 1.9vw, 28px);
   --hero-intro-max: 34ch;
   --hero-buttons-gap: 14px;
+  /* Typing cursor of the Hero word (design "wowi-web", exception (z)) */
+  --hero-caret-width: 0.07em;
+  --hero-caret-gap: 0.05em;
+  --hero-caret-blink: 1s;
   --patch-shadow: 0 16px 26px -16px color-mix(in srgb, var(--ink) 40%, transparent);
 
   /* Hero fan (approved exception (a) in diseno.md). Every card hangs from one point,
