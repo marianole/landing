@@ -20,6 +20,7 @@ export function Hero() {
             ))}
             <span className={styles.patch}>
               <RotatingWord phrases={hero.phrases} className={styles.word} />
+              <span className={styles.caret} />
             </span>
           </span>
         </h1>

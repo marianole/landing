@@ -330,6 +330,27 @@ test.describe("home", () => {
     await expect(word).toHaveText("tu negocio.");
   });
 
+  test("with reduced motion the heading cursor stays still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const caret = page.locator("h1 [aria-hidden='true'] [class*='caret']");
+    await expect(caret).toBeVisible();
+    await expect(caret).toHaveCSS("animation-name", "none");
+  });
+
+  test("the heading starts in Barlow 900 and the typed word is in Hilo", async ({ page }) => {
+    const fonts = await page.locator("h1").evaluate((heading) => {
+      const word = heading.querySelector("[aria-hidden='true']");
+      return {
+        title: [getComputedStyle(heading).fontFamily, getComputedStyle(heading).fontWeight],
+        word: word ? getComputedStyle(word).fontFamily : "",
+      };
+    });
+    expect(fonts.title[0]).toMatch(/barlow/i);
+    expect(fonts.title[1]).toBe("900");
+    expect(fonts.word).toMatch(/hilo/i);
+  });
+
   test("the mascot is a still image, not focusable and without animation", async ({ page }) => {
     const mascot = page.getByRole("img", { name: /nuestro erizo de peluche/ });
     await expect(mascot).toBeVisible();
