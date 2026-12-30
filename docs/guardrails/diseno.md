@@ -26,7 +26,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 - **Hilo** (propia) para títulos: **Bold** desde 48 px y **Regular** para títulos chicos, desde 32 px (salvo las excepciones (b), (d), (i), (j), (l), (t), (u), (v) y (x) de abajo).
 - **Hilo Puntada** (la costura) solo sobre una palabra suelta grande, desde 96 px, y una sola vez por pantalla.
-- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo las tarjetas del abanico de la excepción (b), los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t), las etiquetas chicas de Contacto de la excepción (v) y la lista y el botón de las tarjetas de Servicios de la excepción (x)).
+- **Barlow** para párrafos, botones, formularios y todo lo demás. Cuerpo desde 16 px, con interlineado de 1,5 (salvo las tarjetas del abanico de la excepción (b), los textos de adorno del celular de la excepción (k), el rubro de las opiniones de la excepción (t), las etiquetas chicas de Contacto de la excepción (v), la lista y el botón de las tarjetas de Servicios de la excepción (x) y los textos del pie de la excepción (y)).
 - Largo de línea de los párrafos: entre 60 y 75 caracteres. Títulos con `text-wrap: balance` (salvo las excepciones (i), (j), (l), (t), (u), (v) y (x) de abajo) y párrafos con `text-wrap: pretty`.
 - Nada de estirar, inclinar ni contornear las letras.
 
@@ -129,6 +129,14 @@ Aprobadas por la persona el 22/12/2026, solo para Servicios. No valen para otras
   - **En celular**, como en el diseño, las tres tarjetas van juntas y compactas (imagen, botón y título en una fila, sin el texto del frente) y el botón abre la lista debajo de la tarjeta. Sin JavaScript la lista se ve abierta; en compu, sin JavaScript la tarjeta gira solo con el mouse encima.
   - **Medidas por debajo de las reglas.** El botón "Ver qué incluye" es una pastilla tinta de 12,5 px (12 px en celular), en Barlow 700, con un ícono de línea de dos flechas que giran; en celular toda la tarjeta se puede tocar, así que el toque sigue siendo grande. La lista va en Barlow 600 de 15,5 px (15 px en celular), y cada punto lleva un círculo violeta (tinta en la tarjeta lima) con un tilde lima de línea. El nombre del servicio en el dorso va en Hilo Bold de 24 a 30 px, sin equilibrar sus renglones.
   - Con movimiento reducido la tarjeta cambia de lado de golpe, sin girar.
+
+Aprobada por la persona el 30/12/2026, solo para el pie de página.
+
+- **(y) Pie como en el diseño "wowi-web".** El pie sigue el archivo de diseño "wowi-web" (27/12/2026): fondo tinta, el logo en su versión clara (80 px de alto) con una frase debajo, los links a Servicios, Experiencia, Preguntas frecuentes y Contacto, y el © con el año. En celular va todo en una columna.
+  - **Frase.** El diseño dice "Diseñamos y programamos páginas web a medida."; como `textos.md` no permite "programamos", va "Hacemos páginas web y tiendas online a medida." (aprobado por la persona el 30/12/2026).
+  - **Medidas por debajo de las reglas.** La frase y los links van en Barlow de 15 px (los links en 700, blancos, y lima con el mouse encima, en 0,3 s, fuera de la regla de 150 a 250 ms), y el © en Barlow 500 de 12 px (el diseño usa una letra monoespaciada que no cargamos). Frase y © van en lavanda.
+  - **Toques en celular.** En celular cada link mide 44 px de alto, así que quedan más separados que en el diseño.
+  - El foco del teclado va en lima, porque el violeta no se ve sobre tinta.
 
 ## Checklist de cada sección
 

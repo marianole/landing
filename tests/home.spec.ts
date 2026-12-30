@@ -1149,3 +1149,48 @@ test.describe("Team", () => {
     expect(serious).toEqual([]);
   });
 });
+
+test.describe("Footer", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("the footer has the logo, the line, the section links and the year", async ({ page }) => {
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer.getByRole("link", { name: "Wowi, Ir al inicio" })).toHaveAttribute(
+      "href",
+      "#inicio",
+    );
+    await expect(footer.getByText("Hacemos páginas web y tiendas online a medida.")).toBeVisible();
+    const links = footer.getByRole("navigation", { name: "Secciones" }).getByRole("link");
+    await expect(links).toHaveText([
+      "Servicios",
+      "Experiencia",
+      "Preguntas frecuentes",
+      "Contacto",
+    ]);
+    const targets = await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+    expect(targets).toEqual(["#servicios", "#experiencia", "#preguntas", "#contacto"]);
+    for (const target of targets) await expect(page.locator(target ?? "")).toHaveCount(1);
+    await expect(footer.getByText(`© ${new Date().getFullYear()} Wowi`)).toBeVisible();
+  });
+
+  test("the footer links are big enough to tap on mobile", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) > 900, "Checked on mobile");
+    const links = page.getByRole("contentinfo").getByRole("navigation").getByRole("link");
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("the footer has no serious accessibility problems", async ({ page }) => {
+    await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
+    const result = await new AxeBuilder({ page }).include("footer").analyze();
+    const serious = result.violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(serious).toEqual([]);
+  });
+});

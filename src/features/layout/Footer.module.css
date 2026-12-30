@@ -1,5 +1,92 @@
+/* Page footer, as in the design "wowi-web" (27/12/2026). Approved exception (y) in diseno.md. */
 .footer {
   min-height: var(--height-footer);
+  padding: var(--footer-padding);
   background: var(--ink);
-  color: var(--sand);
+  color: var(--white);
+}
+
+/* Logo and line, links, and © in three columns (one on mobile), in the wide content box. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: var(--footer-gap);
+  align-items: start;
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding-inline: var(--gutter-wide);
+}
+
+.logo {
+  display: flex;
+  width: fit-content;
+  border-radius: var(--footer-focus-radius);
+}
+
+.logoImage {
+  width: auto;
+  height: var(--footer-logo-height);
+}
+
+.tagline {
+  margin-top: var(--footer-tagline-top);
+  color: var(--lavender);
+  font-size: var(--footer-text);
+  line-height: 1.6;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--footer-nav-gap);
+}
+
+.link {
+  color: var(--white);
+  font-weight: 700;
+  font-size: var(--footer-text);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color var(--footer-hover);
+}
+
+.link:hover {
+  color: var(--lime);
+}
+
+/* Violet focus doesn't show on ink: lime here. */
+.logo:focus-visible,
+.link:focus-visible {
+  outline-color: var(--lime);
+}
+
+.copyright {
+  color: var(--lavender);
+  font-weight: 500;
+  font-size: var(--footer-small);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--footer-gap-single);
+  }
+
+  /* Touch size of at least 44 px on mobile: the links are taller, with no gap between them. */
+  .nav {
+    gap: 0;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
 }

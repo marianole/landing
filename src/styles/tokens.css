@@ -80,6 +80,18 @@
   --height-extra: 1120px;
   --height-footer: 180px;
 
+  /* Footer, as in the design "wowi-web" (27/12/2026; approved exception (y)) */
+  --footer-padding: 44px 0 46px;
+  --footer-gap: 40px;
+  --footer-gap-single: 24px;
+  --footer-logo-height: 80px;
+  --footer-tagline-top: 12px;
+  --footer-text: 15px;
+  --footer-small: 12px;
+  --footer-nav-gap: 10px;
+  --footer-hover: 0.3s;
+  --footer-focus-radius: 8px;
+
   /* Hero, as in the design "wowi-web" (22/12/2026): title, intro and buttons fill the first
      screen, centered. */
   --hero-top: 130px;
