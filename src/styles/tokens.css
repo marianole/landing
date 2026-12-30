@@ -18,6 +18,11 @@
    * knowing its low contrast on cream).
    */
   --lime-deep: #8cc010;
+  /*
+   * The design's call red, only for the recording dot and the hang-up button of the phone in
+   * Process (approved by the person on 30/12/2026, exception (k) in diseno.md).
+   */
+  --call-red: #e5484d;
 
   /* Typefaces (the next/font variables are set on <html>) */
   --font-headings: var(--font-hilo), system-ui, sans-serif;
@@ -383,6 +388,9 @@
   --phone-image-big: 170px;
   --phone-heart-height: 113px;
   --phone-gap-small: 6px;
+  --phone-recording-dot: 8px;
+  --phone-recording-ring: 8px;
+  --phone-recording-pulse: 1.4s;
   --phone-box-padding: 10px;
   --phone-row-padding: 7px 9px;
   --phone-label-padding: 2px 6px;

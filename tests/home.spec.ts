@@ -671,6 +671,15 @@ test.describe("home", () => {
     }
   });
 
+  test("the call shows a red recording dot that is still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    const dot = page.locator("#proceso [class*='recording']");
+    await expect(dot).toHaveCount(1);
+    await expect(dot).toHaveCSS("background-color", "rgb(229, 72, 77)");
+    await expect(dot).toHaveCSS("animation-name", "none");
+  });
+
   test("with reduced motion Process has no transitions or animations", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();

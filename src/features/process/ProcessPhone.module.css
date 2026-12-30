@@ -112,6 +112,9 @@
 
 /* Step 1: video call */
 .status {
+  display: flex;
+  align-items: center;
+  gap: var(--phone-gap-small);
   font-weight: 600;
   font-size: var(--phone-text-small);
   line-height: 1;
@@ -195,7 +198,16 @@
 }
 
 .controls .end {
-  background: var(--violet);
+  background: var(--call-red);
+}
+
+/* The recording dot of the call, as in the design "wowi-web" (exception (k)). */
+.recording {
+  flex-shrink: 0;
+  width: var(--phone-recording-dot);
+  height: var(--phone-recording-dot);
+  border-radius: 50%;
+  background: var(--call-red);
 }
 
 /* Step 2: budget */
@@ -426,6 +438,10 @@
       transform var(--phone-screen-move) var(--ease);
   }
 
+  .recording {
+    animation: recording var(--phone-recording-pulse) infinite;
+  }
+
   [data-step="0"] .call .first {
     animation: enter var(--phone-enter) 0.6s both;
   }
@@ -488,6 +504,18 @@
 
   [data-step="5"] .support .second {
     animation: enter var(--phone-enter) 1.2s both;
+  }
+}
+
+/* A lime ring that opens and fades around the recording dot. */
+@keyframes recording {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 60%, transparent);
+  }
+
+  50%,
+  100% {
+    box-shadow: 0 0 0 var(--phone-recording-ring) transparent;
   }
 }
 
