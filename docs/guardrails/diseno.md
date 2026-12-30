@@ -32,7 +32,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 ## Imágenes
 
-- Objetos e íconos son **de fieltro**. La mascota es **Wowi**, un erizo de peluche con púas violetas. Todos van con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (r), (v) y (x) de abajo).
+- Objetos e íconos son **de fieltro**. La mascota es **Wowi**, un erizo de peluche con púas violetas. Todos van con fondo transparente. No usar íconos de línea genéricos, emojis ni mockups de pantalla (salvo las excepciones (k), (v) y (x) de abajo).
 - La referencia de la mascota es la página "Mascota" del archivo de diseño (Wowi y sus poses), que reemplaza a la mascota del bosquejo v31.
 - Formato WebP o AVIF con `next/image`, con ancho y alto declarados y `alt` que describa la imagen. Las decorativas llevan `alt=""`.
 - Solo fotos reales del equipo, y Clari nunca aparece.
@@ -96,9 +96,9 @@ Aprobadas por la persona el 15/12/2026, solo para Proceso. No valen para otras s
 
 Aprobadas por la persona el 16/12/2026, solo para Equipo. No valen para otras secciones.
 
-- **(p) Columnas que entran de los costados.** Las columnas de Programación y de Diseño entran desde los costados, corridas e inclinadas (unos 90 px y 3°), cuando se ve un 30 % de cada una; en celular suben desde abajo. Su título sube un poco después. Con el mouse encima, el círculo del ícono gira y crece un poco, con un rebote chico (unos 0,6 s), como en el bosquejo. Duran de 0,8 a 1 s, fuera de la regla de 150 a 250 ms. Sin JavaScript se ven quietas desde el inicio; con movimiento reducido no se mueve nada.
+- **(p) Columnas que entran de los costados.** Las columnas de Programación y de Diseño entran desde los costados, corridas e inclinadas (unos 90 px y 3°), cuando se ve un 30 % de cada una; en celular suben desde abajo. Su título sube un poco después. Duran de 0,8 a 1 s, fuera de la regla de 150 a 250 ms. Sin JavaScript se ven quietas desde el inicio; con movimiento reducido no se mueve nada.
 - **(q) Contadores que corren.** Los números (6, 8+ y 100%) corren como un cuentakilómetros hasta su valor (unos 2,2 s, un dígito detrás del otro) cuando se ve un 60 % de cada uno, y vuelven a cero al salir de la pantalla. El número final está siempre en la página y es lo que leen los lectores de pantalla; sin JavaScript o con movimiento reducido se ve el número final, quieto.
-- **(r) Íconos de línea.** Los círculos de las columnas llevan los íconos de línea del bosquejo ("<>" y una paleta), al lado de los objetos de fieltro. (La línea "Experiencia en" con los lugares donde trabajó el equipo se sacó el 22/12/2026, como en el diseño "wowi-web final".)
+- **(r) Solo objetos de fieltro.** Desde el 30/12/2026, como en el diseño "wowi-web" (27/12/2026), las columnas muestran solo su objeto de fieltro, más grande y con una sombra suave, sin los círculos con íconos de línea del bosquejo ni la pastilla de color detrás. (La línea "Experiencia en" con los lugares donde trabajó el equipo se sacó el 22/12/2026, como en el diseño "wowi-web final".)
 - **(s) "Juntos" en verde sobre crema.** "Juntos" va en Hilo Bold en el verde del bosquejo (`--lime-deep`, #8CC010) sobre crema, aprobado sabiendo que su contraste es bajo (unos 2:1). El resto de la frase va en tinta.
 
 Aprobadas por la persona el 16/12/2026, solo para Opiniones. No valen para otras secciones.
