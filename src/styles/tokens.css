@@ -645,8 +645,8 @@
     --process-step-title-open: 30px;
     /* The sketch goes down to 15.5 px; kept at 16 px, the minimum in diseno.md. */
     --process-step-text: 16px;
+    /* Narrower phone, but as tall as on desktop, so every screen and its mascot fit. */
     --phone-width: 210px;
-    --phone-height: 360px;
     /* Team on mobile, as in the sketch. */
     --team-columns-top: 56px;
     --team-image: 96px;
