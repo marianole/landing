@@ -110,6 +110,15 @@
   height: var(--phone-image-big);
 }
 
+/* On mobile the mascot shrinks only if a screen runs out of room, so it is never cut off. */
+@media (max-width: 900px) {
+  .mascot,
+  .mascotBig {
+    flex-shrink: 1;
+    min-height: 0;
+  }
+}
+
 /* Step 1: video call */
 .status {
   display: flex;
