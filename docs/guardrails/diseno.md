@@ -42,7 +42,7 @@ Nunca: lima sobre crema (`--lime` sobre `--cream`, 1,6:1; salvo el instante de l
 
 - Etiquetas o "chips" arriba de un título (eyebrows).
 - Numeración tipo 01 / 02 / 03, salvo que el orden sea información necesaria.
-- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo la sombra de la excepción (f) de abajo).
+- Texto con degradé, vidrio esmerilado, blur decorativo, brillos o halos (salvo las sombras de las excepciones (f) y (aa) de abajo).
 - Bordes de color a un costado de tarjetas o avisos (la barrita del paso abierto de Proceso no es una tarjeta: ver la excepción (m)).
 - Grillas de tarjetas idénticas con ícono, título y texto como estructura de una sección nueva (salvo las excepciones (g) y (v) de abajo).
 - Tarjetas dentro de tarjetas.
@@ -142,6 +142,10 @@ Aprobada por la persona el 30/12/2026, solo para el pie de página.
   - **Medidas por debajo de las reglas.** La frase y los links van en Barlow de 15 px (los links en 700, blancos, y lima con el mouse encima, en 0,3 s, fuera de la regla de 150 a 250 ms), y el © en Barlow 500 de 12 px (el diseño usa una letra monoespaciada que no cargamos). Frase y © van en lavanda.
   - **Toques en celular.** En celular cada link mide 44 px de alto, así que quedan más separados que en el diseño.
   - El foco del teclado va en lima, porque el violeta no se ve sobre tinta.
+
+Aprobada por la persona el 31/12/2026, solo para Preguntas. No vale para otras secciones.
+
+- **(aa) Sombra de la mascota en Preguntas.** Como en el diseño "wowi-web" (27/12/2026), debajo de Wowi hay una sombra ovalada y suave en el piso, en tinta, pegada a sus pies y bien difuminada, del mismo tamaño en compu y en celular (como Wowi). Es una excepción a "halos", igual que la sombra del Hero de la excepción (f). Es decorativa y no se mueve.
 
 ## Checklist de cada sección
 
