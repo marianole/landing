@@ -485,6 +485,19 @@
   --faq-gap: 64px;
   --faq-gap-single: 36px;
   --faq-mascot: 300px;
+  /* Soft oval shadow under the mascot (approved exception (aa) in diseno.md), based on the
+     design "wowi-web" (27/12/2026): centered under its feet and very soft. Same size on
+     mobile, where the mascot keeps its 300 px. */
+  --faq-floor-width: 220px;
+  --faq-floor-height: 40px;
+  --faq-floor-margin: -34px 0 0 50px;
+  --faq-floor-shadow: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ink) 34%, transparent),
+    color-mix(in srgb, var(--ink) 14%, transparent) 40%,
+    color-mix(in srgb, var(--ink) 4%, transparent) 75%,
+    transparent
+  );
   --faq-list-gap: 9px;
   --faq-radius: 18px;
   --faq-border: 1.5px;

@@ -37,10 +37,24 @@
 
 .mascot {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Soft oval shadow on the floor, under the mascot (approved exception (aa) in diseno.md). */
+.mascot::after {
+  content: "";
+  width: var(--faq-floor-width);
+  height: var(--faq-floor-height);
+  margin: var(--faq-floor-margin);
+  border-radius: 50%;
+  background: var(--faq-floor-shadow);
+  pointer-events: none;
 }
 
 .image {
+  position: relative;
+  z-index: 1;
   width: var(--faq-mascot);
   max-width: 100%;
   height: auto;
